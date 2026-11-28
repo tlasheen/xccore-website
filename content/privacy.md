@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 28 November 2026
+Effective date: 29 November 2026
 
 ---
 
@@ -23,6 +23,9 @@ Effective date: 28 November 2026
 - **My Sites' wind forecasts:** for each flying site you save, the app
   sends the site's coordinates to Open-Meteo to get its forecast; nothing
   else, and no account.
+- **Sharing a site** (since 1.0.16) happens only when you tap Share this
+  site: a file with only that site's name, position and settings goes to
+  the app you choose; XC Core itself sends nothing.
 - **The app is free, with no purchases.** Every mode, XC included, is
   free; XC mode is free for a limited time.
 
@@ -136,6 +139,8 @@ All of this is processed **on your phone only** and never sent to us.
   alerted about. The sites are in Settings → Import & export settings;
   the forecasts and alert days are not. Alerts are notifications made on
   the phone itself; nothing is sent to us or through a push service.
+- A shared site file you add to My Sites (since version 1.0.16) is kept
+  as one of your sites, like a site you made yourself.
 - Your flight recordings (IGC files) and flight log: every flight
   recorded, with the names you give takeoff sites.
 - A raw sensor log, only if you switch it on (Settings → General →
@@ -201,6 +206,16 @@ only on this device.
   where you live or fly; nothing else: no name, no account, no
   identifier. Open-Meteo's terms and privacy policy apply to what it
   receives.
+- **Sharing a site** (My Sites, since 1.0.16), only when you tap Share
+  this site: the app makes a file, "<site name>.tarek", and hands it to
+  the app you choose in your phone's share menu (a chat or mail app, for
+  example); XC Core sends nothing itself. The file holds only that site's
+  name, position and settings (wind direction and tolerance, speed range,
+  gust tolerance, unit, rain, daylight, flying window): not whether its
+  alerts are on, not whether it is your preferred site, and nothing about
+  you or your phone. Whoever receives it sees where the site is. Opening
+  such a file with XC Core asks "Add to My Sites?" first; nothing is
+  added without your Add, and nothing is sent back to whoever shared it.
 - **Sharing a flight**, only when you choose to: through your phone's
   share menu to the app you pick (a flight file: IGC, or KML for Google
   Earth). An IGC file holds the track and, if you entered them under Pilot

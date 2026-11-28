@@ -64,7 +64,7 @@
 <main id="main">
 <div class="narrow legal section">
 <h1 id="xc-core-privacy-policy-and-terms-of-service">XC Core: Privacy Policy and Terms of Service</h1>
-<p>Effective date: 28 November 2026</p>
+<p>Effective date: 29 November 2026</p>
 <hr>
 <h2 id="privacy-policy">Privacy Policy</h2>
 <h3 id="in-short">In short</h3>
@@ -80,6 +80,9 @@ The app <strong>downloads maps and terrain</strong> from the providers listed be
 </li>
 <li>
 <strong>My Sites' wind forecasts:</strong> for each flying site you save, the app sends the site's coordinates to Open-Meteo to get its forecast; nothing else, and no account.
+</li>
+<li>
+<strong>Sharing a site</strong> (since 1.0.16) happens only when you tap Share this site: a file with only that site's name, position and settings goes to the app you choose; XC Core itself sends nothing.
 </li>
 <li>
 <strong>The app is free, with no purchases.</strong> Every mode, XC included, is free; XC mode is free for a limited time.
@@ -149,6 +152,9 @@ Map areas and terrain you download for use without a mobile signal.
 My Sites (since version 1.0.14), if you save sites: each site's name, place on the map and the conditions you set (wind direction, speeds, gusts, rain, daylight, flying window, alerts, preferred); each site's last forecast with the time it was fetched; and the days you were alerted about. The sites are in Settings → Import &amp; export settings; the forecasts and alert days are not. Alerts are notifications made on the phone itself; nothing is sent to us or through a push service.
 </li>
 <li>
+A shared site file you add to My Sites (since version 1.0.16) is kept as one of your sites, like a site you made yourself.
+</li>
+<li>
 Your flight recordings (IGC files) and flight log: every flight recorded, with the names you give takeoff sites.
 </li>
 <li>
@@ -173,6 +179,9 @@ The last version file of the update check, and when it was checked.
 </li>
 <li>
 <strong>Wind forecasts for My Sites</strong>, only for the sites you save: the site's latitude and longitude (rounded to about 10 m) go to <a href="https://open-meteo.com/en/terms">Open-Meteo</a> (api.open-meteo.com, over HTTPS) with the list of weather models and values asked for. This happens when the app opens or comes back to the screen and when you open My Sites (at most once an hour per site, unless you tap Refresh), and, when a site's alerts are on, in the background a few times a day (on iPhone, when iOS lets it run). Open-Meteo sees your IP address, as with any web request, and the site's coordinates, which may be near where you live or fly; nothing else: no name, no account, no identifier. Open-Meteo's terms and privacy policy apply to what it receives.
+</li>
+<li>
+<strong>Sharing a site</strong> (My Sites, since 1.0.16), only when you tap Share this site: the app makes a file, "&lt;site name&gt;.tarek", and hands it to the app you choose in your phone's share menu (a chat or mail app, for example); XC Core sends nothing itself. The file holds only that site's name, position and settings (wind direction and tolerance, speed range, gust tolerance, unit, rain, daylight, flying window): not whether its alerts are on, not whether it is your preferred site, and nothing about you or your phone. Whoever receives it sees where the site is. Opening such a file with XC Core asks "Add to My Sites?" first; nothing is added without your Add, and nothing is sent back to whoever shared it.
 </li>
 <li>
 <strong>Sharing a flight</strong>, only when you choose to: through your phone's share menu to the app you pick (a flight file: IGC, or KML for Google Earth). An IGC file holds the track and, if you entered them under Pilot &amp; equipment, your name and your wing. A route badge you share or save is a picture with the route's name, the waypoints' names and times and the distance, and, unless you switch on "Hide positions and map", the waypoints' positions and a drawing of your track (no map from a map provider).
