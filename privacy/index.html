@@ -79,6 +79,9 @@ XC Core has <strong>no accounts, no analytics, no advertising and no tracking</s
 The app <strong>downloads maps and terrain</strong> from the providers listed below. Like any website, they see your internet address (IP address) and which map area is asked for. Terrain is also downloaded by itself where you are, so the terrain server learns roughly where you are (you can switch this off).
 </li>
 <li>
+<strong>My Sites' wind forecasts:</strong> for each flying site you save, the app sends the site's coordinates to Open-Meteo to get its forecast; nothing else, and no account.
+</li>
+<li>
 <strong>The app is free, with no purchases.</strong> Every mode, XC included, is free; XC mode is free for a limited time.
 </li></ul>
 <h3 id="who-is-responsible">Who is responsible</h3>
@@ -143,6 +146,9 @@ A waypoint route, if you enter one: the positions you type or paste, the names y
 Map areas and terrain you download for use without a mobile signal.
 </li>
 <li>
+My Sites (since version 1.0.14), if you save sites: each site's name, place on the map and the conditions you set (wind direction, speeds, gusts, rain, daylight, flying window, alerts, preferred); each site's last forecast with the time it was fetched; and the days you were alerted about. The sites are in Settings → Import &amp; export settings; the forecasts and alert days are not. Alerts are notifications made on the phone itself; nothing is sent to us or through a push service.
+</li>
+<li>
 Your flight recordings (IGC files) and flight log: every flight recorded, with the names you give takeoff sites.
 </li>
 <li>
@@ -164,6 +170,9 @@ The last version file of the update check, and when it was checked.
 </li>
 <li>
 <strong>Update check:</strong> when the app starts or comes back to the screen, on the ground only and at most every 6 hours, it downloads a small version file and its signature from GitHub Pages. GitHub sees your IP address, as with any web request; the app sends nothing. To update, the app opens the store it came from: Google Play (its in-app update) in the Google Play version, XC Core's page in AppGallery in the AppGallery version, the App Store on iPhone (when you tap Update, the app asks Apple's public lookup, itunes.apple.com, for XC Core's App Store page; Apple sees your IP address and the app's identifier).
+</li>
+<li>
+<strong>Wind forecasts for My Sites</strong>, only for the sites you save: the site's latitude and longitude (rounded to about 10 m) go to <a href="https://open-meteo.com/en/terms">Open-Meteo</a> (api.open-meteo.com, over HTTPS) with the list of weather models and values asked for. This happens when the app opens or comes back to the screen and when you open My Sites (at most once an hour per site, unless you tap Refresh), and, when a site's alerts are on, in the background a few times a day (on iPhone, when iOS lets it run). Open-Meteo sees your IP address, as with any web request, and the site's coordinates, which may be near where you live or fly; nothing else: no name, no account, no identifier. Open-Meteo's terms and privacy policy apply to what it receives.
 </li>
 <li>
 <strong>Sharing a flight</strong>, only when you choose to: through your phone's share menu to the app you pick (a flight file: IGC, or KML for Google Earth). An IGC file holds the track and, if you entered them under Pilot &amp; equipment, your name and your wing. A route badge you share or save is a picture with the route's name, the waypoints' names and times and the distance, and, unless you switch on "Hide positions and map", the waypoints' positions and a drawing of your track (no map from a map provider).
@@ -226,6 +235,9 @@ On iPhone, Settings → XC Core in the Settings app is where each permission (Lo
 You can switch off the automatic terrain download (Settings → General → Terrain), and then download terrain yourself for the areas you choose.
 </li>
 <li>
+In Settings → My Sites you can switch a site's alerts off or delete the site; with no sites, nothing is sent to Open-Meteo. The alerts' notifications can also be switched off in your phone's settings.
+</li>
+<li>
 Settings → General → Import &amp; export settings writes all your settings to a file only when you tap Export, and hands it to the app you choose in the share menu; nothing is sent by XC Core itself. The file can hold your name and wing, your remembered landing point and route, and your external vario's Bluetooth address, so keep it as private as your settings.
 </li>
 <li>
@@ -261,7 +273,7 @@ Carry the instruments that the law, your club or your competition requires. Use 
 <h3 id="4-your-licence-to-use-the-app">4. Your licence to use the app</h3>
 <p>We give you a personal, non-exclusive, non-transferable right to use XC Core on the devices you own or control, under these terms and the terms of the store you got it from. XC Core includes open-source software under its own licences, listed in the app (Settings → General → About). Apart from what those licences or the law allow, you may not copy, modify or redistribute the app.</p>
 <h3 id="5-maps-terrain-and-other-services">5. Maps, terrain and other services</h3>
-<p>Maps and terrain come from third parties (map data © OpenStreetMap contributors; map style © OpenTopoMap, CC-BY-SA; terrain heights from SRTM and other sources through the Terrain Tiles dataset on Amazon Web Services). We do not control them and cannot promise that they are available, complete or correct.</p>
+<p>Maps and terrain come from third parties (map data © OpenStreetMap contributors; map style © OpenTopoMap, CC-BY-SA; terrain heights from SRTM and other sources through the Terrain Tiles dataset on Amazon Web Services). My Sites' wind forecasts come from Open-Meteo (weather data by Open-Meteo.com, CC BY 4.0, from the weather models named in the app). A forecast is not a guarantee: the day colours and alerts only compare the forecast with the limits you set; judge the conditions at the site yourself. We do not control these services and cannot promise that they are available, complete or correct.</p>
 <h3 id="6-updates-and-changes">6. Updates and changes</h3>
 <p>We may update the app, change or remove features, and require a newer version of the app. You then have 7 days to update, unless the update fixes a safety problem. An outdated app is asked to update only on the ground and with an internet connection, never during a flight, and a failed check never blocks anything. We may change these terms; the effective date above shows the latest version.</p>
 <h3 id="7-no-warranty">7. No warranty</h3>

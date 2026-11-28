@@ -20,6 +20,9 @@ Effective date: 28 November 2026
   map area is asked for. Terrain is also downloaded by itself where you
   are, so the terrain server learns roughly where you are (you can switch
   this off).
+- **My Sites' wind forecasts:** for each flying site you save, the app
+  sends the site's coordinates to Open-Meteo to get its forecast; nothing
+  else, and no account.
 - **The app is free, with no purchases.** Every mode, XC included, is
   free; XC mode is free for a limited time.
 
@@ -126,6 +129,13 @@ All of this is processed **on your phone only** and never sent to us.
   comment line for each waypoint reached or skipped (its number and the
   time, not its name).
 - Map areas and terrain you download for use without a mobile signal.
+- My Sites (since version 1.0.14), if you save sites: each site's name,
+  place on the map and the conditions you set (wind direction, speeds,
+  gusts, rain, daylight, flying window, alerts, preferred); each site's
+  last forecast with the time it was fetched; and the days you were
+  alerted about. The sites are in Settings → Import & export settings;
+  the forecasts and alert days are not. Alerts are notifications made on
+  the phone itself; nothing is sent to us or through a push service.
 - Your flight recordings (IGC files) and flight log: every flight
   recorded, with the names you give takeoff sites.
 - A raw sensor log, only if you switch it on (Settings → General →
@@ -179,6 +189,18 @@ only on this device.
   the App Store on iPhone (when you tap Update, the app asks Apple's
   public lookup, itunes.apple.com, for XC Core's App Store page; Apple
   sees your IP address and the app's identifier).
+- **Wind forecasts for My Sites**, only for the sites you save: the
+  site's latitude and longitude (rounded to about 10 m) go to
+  [Open-Meteo](https://open-meteo.com/en/terms) (api.open-meteo.com,
+  over HTTPS) with the list of weather models and values asked for. This
+  happens when the app opens or comes back to the screen and when you
+  open My Sites (at most once an hour per site, unless you tap Refresh),
+  and, when a site's alerts are on, in the background a few times a day
+  (on iPhone, when iOS lets it run). Open-Meteo sees your IP address, as
+  with any web request, and the site's coordinates, which may be near
+  where you live or fly; nothing else: no name, no account, no
+  identifier. Open-Meteo's terms and privacy policy apply to what it
+  receives.
 - **Sharing a flight**, only when you choose to: through your phone's
   share menu to the app you pick (a flight file: IGC, or KML for Google
   Earth). An IGC file holds the track and, if you entered them under Pilot
@@ -273,6 +295,9 @@ may complain to your data protection authority.
   permission (Location, Motion & Fitness, Bluetooth, Photos) is changed.
 - You can switch off the automatic terrain download (Settings → General →
   Terrain), and then download terrain yourself for the areas you choose.
+- In Settings → My Sites you can switch a site's alerts off or delete
+  the site; with no sites, nothing is sent to Open-Meteo. The alerts'
+  notifications can also be switched off in your phone's settings.
 - Settings → General → Import & export settings writes all your settings
   to a file only when you tap Export, and hands it to the app you choose
   in the share menu; nothing is sent by XC Core itself. The file can hold
@@ -347,8 +372,12 @@ redistribute the app.
 Maps and terrain come from third parties (map data © OpenStreetMap
 contributors; map style © OpenTopoMap, CC-BY-SA; terrain heights from SRTM
 and other sources through the Terrain Tiles dataset on Amazon Web
-Services). We do not control them and cannot promise that they are
-available, complete or correct.
+Services). My Sites' wind forecasts come from Open-Meteo (weather data by
+Open-Meteo.com, CC BY 4.0, from the weather models named in the app). A
+forecast is not a guarantee: the day colours and alerts only compare the
+forecast with the limits you set; judge the conditions at the site
+yourself. We do not control these services and cannot promise that they
+are available, complete or correct.
 
 ### 6. Updates and changes
 
