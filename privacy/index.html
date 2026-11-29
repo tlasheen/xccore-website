@@ -99,10 +99,10 @@ The app <strong>downloads maps and terrain</strong> from the providers listed be
 <strong>Motion and pressure sensors</strong> (barometer, accelerometer, gyroscope, at a high rate): the vario's climb and sink. On iPhone, iOS asks for "Motion &amp; Fitness" before the barometer can be read.
 </li>
 <li>
-<strong>Bluetooth</strong> (only if you use an external vario, Settings → General → Sensors → External vario): the app searches for Bluetooth instruments nearby and shows their names, connects to the one you choose, and reads what it sends: pressure, climb, temperature, battery and, if it has one, its GPS position. These are used like the phone's own sensors. On Android 12 and later the app asks for the "Nearby devices" permission when you search, on iPhone for "Bluetooth"; it never uses the search to find where you are. On iPhone only Bluetooth Low Energy instruments can be used.
+<strong>Bluetooth</strong> (only if you use an external vario, Menu → Settings → Sensors and devices → Bluetooth vario and GPS): the app searches for Bluetooth instruments nearby and shows their names, connects to the one you choose, and reads what it sends: pressure, climb, temperature, battery and, if it has one, its GPS position. These are used like the phone's own sensors. On Android 12 and later the app asks for the "Nearby devices" permission when you search, on iPhone for "Bluetooth"; it never uses the search to find where you are. On iPhone only Bluetooth Low Energy instruments can be used.
 </li>
 <li>
-<strong>A Huawei watch</strong> (only if you switch it on, Settings → General → Huawei watch, in a version of XC Core that has the watch link): the app sends the flight's numbers to XC Core's app on your watch once a second (climb, altitude, height, speed, flight time) and its warnings, through the Huawei Health app and Bluetooth. A track you record on the watch alone (its GPS positions and altitudes) comes back the same way and is saved in your flight log.
+<strong>A Huawei watch</strong> (only if you switch it on, Menu → Settings → Sensors and devices → Huawei watch, in a version of XC Core that has the watch link): the app sends the flight's numbers to XC Core's app on your watch once a second (climb, altitude, height, speed, flight time) and its warnings, through the Huawei Health app and Bluetooth. A track you record on the watch alone (its GPS positions and altitudes) comes back the same way and is saved in your flight log.
 </li>
 <li>
 <strong>Sound and headsets:</strong> the app plays the vario's beeps, warnings and spoken calls. It checks whether a headset is connected (its type and name) to choose the volume for a headset or the phone's speaker, and it reads the headset's button while the app is in use. The app does not use the microphone.
@@ -149,16 +149,19 @@ A waypoint route, if you enter one: the positions you type or paste, the names y
 Map areas and terrain you download for use without a mobile signal.
 </li>
 <li>
-My Sites (since version 1.0.14), if you save sites: each site's name, place on the map and the conditions you set (wind direction, speeds, gusts, rain, daylight, flying window, alerts, preferred); each site's last forecast with the time it was fetched; and the days you were alerted about. The sites are in Settings → Import &amp; export settings; the forecasts and alert days are not. Alerts are notifications made on the phone itself; nothing is sent to us or through a push service.
+My Sites (since version 1.0.14), if you save sites: each site's name, place on the map and the conditions you set (wind direction, speeds, gusts, rain, daylight, flying window, alerts, preferred); each site's last forecast with the time it was fetched; and the days you were alerted about. The sites are in Menu → Flights and export → Import &amp; export settings; the forecasts and alert days are not. Alerts are notifications made on the phone itself; nothing is sent to us or through a push service.
 </li>
 <li>
 A shared site file you add to My Sites (since version 1.0.16) is kept as one of your sites, like a site you made yourself.
 </li>
 <li>
+Files opened or shared with XC Core (since version 1.0.17): so that a site file from a chat or mail app opens even when that app drops its name or type, your phone lists XC Core for files of any type. XC Core reads a file only when you choose it there, checks whether it is an XC Core site, and keeps nothing unless it is a site you then add.
+</li>
+<li>
 Your flight recordings (IGC files) and flight log: every flight recorded, with the names you give takeoff sites.
 </li>
 <li>
-A raw sensor log, only if you switch it on (Settings → General → Sensors), and a replay flag log, only if you use the flag button in a replay.
+A raw sensor log, only if you switch it on (Menu → Settings → Sensors and devices → Phone sensors), and a replay flag log, only if you use the flag button in a replay.
 </li>
 <li>
 The last version file of the update check, and when it was checked.
@@ -172,7 +175,7 @@ The last version file of the update check, and when it was checked.
 <strong>Map tiles</strong>, from the map style you choose: <a href="https://opentopomap.org/about">OpenTopoMap</a> or <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap</a> (OpenStreetMap Foundation). Each request contains your IP address, the app's name and the map tile asked for, which shows roughly which area you are looking at, usually near where you are.
 </li>
 <li>
-<strong>Terrain heights</strong>, from the <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles open dataset</a> on Amazon Web Services: when you download terrain for an area, and by itself when the flight screen gets a GPS position where your phone has no terrain yet (the area of one degree of latitude and longitude, about 110 km across, that you are in; switch this off in Settings → General → Terrain → Download terrain automatically). Each request contains your IP address and the area downloaded, so the terrain server learns roughly where you are: which area of one degree, not your position.
+<strong>Terrain heights</strong>, from the <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles open dataset</a> on Amazon Web Services: when you download terrain for an area, and by itself when the flight screen gets a GPS position where your phone has no terrain yet (the area of one degree of latitude and longitude, about 110 km across, that you are in; switch this off in Menu → Settings → Offline areas → Download terrain automatically). Each request contains your IP address and the area downloaded, so the terrain server learns roughly where you are: which area of one degree, not your position.
 </li>
 <li>
 <strong>Update check:</strong> when the app starts or comes back to the screen, on the ground only and at most every 6 hours, it downloads a small version file and its signature from GitHub Pages. GitHub sees your IP address, as with any web request; the app sends nothing. To update, the app opens the store it came from: Google Play (its in-app update) in the Google Play version, XC Core's page in AppGallery in the AppGallery version, the App Store on iPhone (when you tap Update, the app asks Apple's public lookup, itunes.apple.com, for XC Core's App Store page; Apple sees your IP address and the app's identifier).
@@ -187,7 +190,7 @@ The last version file of the update check, and when it was checked.
 <strong>Sharing a flight</strong>, only when you choose to: through your phone's share menu to the app you pick (a flight file: IGC, or KML for Google Earth). An IGC file holds the track and, if you entered them under Pilot &amp; equipment, your name and your wing. A route badge you share or save is a picture with the route's name, the waypoints' names and times and the distance, and, unless you switch on "Hide positions and map", the waypoints' positions and a drawing of your track (no map from a map provider).
 </li>
 <li>
-<strong>Reporting a problem with a flight</strong>, only when you choose to (Settings → About, or a flight's details in the Flight log): the app makes one zip file with the flight's IGC file (see above: the track, and your name and wing if you entered them), the app's log from 10 minutes before takeoff to 10 minutes after landing, your note, the app's version, the phone's (or watch's) model and system version and the main settings (no names, no routes, no landing point, no device addresses). It shows you every file in it first, then opens your e-mail app with the zip attached, addressed to XC Core's support address (tlasheen@gmail.com). Nothing is sent until you send that e-mail yourself; we use the report only to find and fix the problem, and delete it when it is no longer needed.
+<strong>Reporting a problem with a flight</strong>, only when you choose to (Menu → About, or a flight's details in the Flight log): the app makes one zip file with the flight's IGC file (see above: the track, and your name and wing if you entered them), the app's log from 10 minutes before takeoff to 10 minutes after landing, your note, the app's version, the phone's (or watch's) model and system version and the main settings (no names, no routes, no landing point, no device addresses). It shows you every file in it first, then opens your e-mail app with the zip attached, addressed to XC Core's support address (tlasheen@gmail.com). Nothing is sent until you send that e-mail yourself; we use the report only to find and fix the problem, and delete it when it is no longer needed.
 </li>
 <li>
 <strong>Claiming a flight on XContest</strong>, only when you tap Claim on XContest:
@@ -196,7 +199,7 @@ The last version file of the update check, and when it was checked.
 <strong>Directly from the app</strong> (where your version offers it): the app sends to XContest (www.xcontest.org, over HTTPS) the flight's IGC file (your track with its positions, times and altitudes, and your name and wing if you entered them under Pilot &amp; equipment); what you choose on the claim screen (public or not, the class, the glider and its category, the engine, and XContest's own questions); your XContest username and password, over an encrypted connection (HTTPS) and to XContest only, as XContest requires. XC Core's own key for XContest's service goes with each request, so XContest knows which app is asking.
 </li>
 <li>
-<strong>"Remember my XContest login"</strong> (off unless you switch it on) keeps your username and password encrypted on the phone with a key in the Android Keystore (on iPhone in the Keychain, this device only), never in a backup, and sent nowhere but to XContest. "Forget my XContest login" (Settings → Pilot &amp; equipment) deletes it. Without it, the login is kept in memory only while the app runs.
+<strong>"Remember my XContest login"</strong> (off unless you switch it on) keeps your username and password encrypted on the phone with a key in the Android Keystore (on iPhone in the Keychain, this device only), never in a backup, and sent nowhere but to XContest. "Forget my XContest login" (Menu → Settings → Pilot and equipment) deletes it. Without it, the login is kept in memory only while the app runs.
 </li>
 <li>
 A claim made without a network waits on the phone (the flight's id and your choices) and is sent when the phone is online again.
@@ -217,7 +220,7 @@ Once there, the flight and your login are XContest's, under XContest's privacy p
 <h3 id="your-choices">Your choices</h3>
 <ul>
 <li>
-Settings → General → Permissions lists every permission XC Core uses, why, and whether it is allowed, with a button to the phone's settings.
+Menu → Settings → Sensors and devices → Permissions lists every permission XC Core uses, why, and whether it is allowed, with a button to the phone's settings.
 </li>
 <li>
 You can take back the location permission in your phone's settings at any time. The flight screen needs it: without it the vario does not start.
@@ -229,25 +232,25 @@ To stop XC Core (and its use of your location) with the screen off, close it: sw
 You can switch the app's notifications off in your phone's settings; the app keeps working.
 </li>
 <li>
-You can switch off full brightness, Do Not Disturb and the volume in flight (Settings → General → Display), and take back the Do Not Disturb access in your phone's settings.
+You can switch off full brightness, Do Not Disturb and the volume in flight (Menu → Settings → Screen layout → Display), and take back the Do Not Disturb access in your phone's settings.
 </li>
 <li>
-You can forget the external vario (Settings → General → Sensors → External vario) and take back the Bluetooth ("Nearby devices") permission in your phone's settings; the phone's own sensors are used.
+You can forget the external vario (Menu → Settings → Sensors and devices → Bluetooth vario and GPS) and take back the Bluetooth ("Nearby devices") permission in your phone's settings; the phone's own sensors are used.
 </li>
 <li>
-You can switch off "Send to the watch" (Settings → General → Huawei watch) and take back XC Core's permission in the Huawei Health app. (The watch links are on Android only.)
+You can switch off "Send to the watch" (Menu → Settings → Sensors and devices → Huawei watch) and take back XC Core's permission in the Huawei Health app. (The watch links are on Android only.)
 </li>
 <li>
 On iPhone, Settings → XC Core in the Settings app is where each permission (Location, Motion &amp; Fitness, Bluetooth, Photos) is changed.
 </li>
 <li>
-You can switch off the automatic terrain download (Settings → General → Terrain), and then download terrain yourself for the areas you choose.
+You can switch off the automatic terrain download (Menu → Settings → Offline areas ), and then download terrain yourself for the areas you choose.
 </li>
 <li>
-In Settings → My Sites you can switch a site's alerts off or delete the site; with no sites, nothing is sent to Open-Meteo. The alerts' notifications can also be switched off in your phone's settings.
+In Menu → My Sites you can switch a site's alerts off or delete the site; with no sites, nothing is sent to Open-Meteo. The alerts' notifications can also be switched off in your phone's settings.
 </li>
 <li>
-Settings → General → Import &amp; export settings writes all your settings to a file only when you tap Export, and hands it to the app you choose in the share menu; nothing is sent by XC Core itself. The file can hold your name and wing, your remembered landing point and route, and your external vario's Bluetooth address, so keep it as private as your settings.
+Menu → Flights and export → Import &amp; export settings writes all your settings to a file only when you tap Export, and hands it to the app you choose in the share menu; nothing is sent by XC Core itself. The file can hold your name and wing, your remembered landing point and route, and your external vario's Bluetooth address, so keep it as private as your settings.
 </li>
 <li>
 You can delete map areas, terrain and logs in the app, or everything by uninstalling it.
@@ -280,7 +283,7 @@ Carry the instruments that the law, your club or your competition requires. Use 
 <h3 id="3-the-app-is-free">3. The app is free</h3>
 <p>The app is free to download and use, with no purchases inside it. Every mode is free: Speed, Soaring, XC and PPG, and all safety features. XC mode is free for a limited time. If we ever decide to charge for a feature, we will say so in the app and update these terms first; nothing is ever charged without you choosing to buy it, and the safety features stay free.</p>
 <h3 id="4-your-licence-to-use-the-app">4. Your licence to use the app</h3>
-<p>We give you a personal, non-exclusive, non-transferable right to use XC Core on the devices you own or control, under these terms and the terms of the store you got it from. XC Core includes open-source software under its own licences, listed in the app (Settings → General → About). Apart from what those licences or the law allow, you may not copy, modify or redistribute the app.</p>
+<p>We give you a personal, non-exclusive, non-transferable right to use XC Core on the devices you own or control, under these terms and the terms of the store you got it from. XC Core includes open-source software under its own licences, listed in the app (Menu → About). Apart from what those licences or the law allow, you may not copy, modify or redistribute the app.</p>
 <h3 id="5-maps-terrain-and-other-services">5. Maps, terrain and other services</h3>
 <p>Maps and terrain come from third parties (map data © OpenStreetMap contributors; map style © OpenTopoMap, CC-BY-SA; terrain heights from SRTM and other sources through the Terrain Tiles dataset on Amazon Web Services). My Sites' wind forecasts come from Open-Meteo (weather data by Open-Meteo.com, CC BY 4.0, from the weather models named in the app). A forecast is not a guarantee: the day colours and alerts only compare the forecast with the limits you set; judge the conditions at the site yourself. We do not control these services and cannot promise that they are available, complete or correct.</p>
 <h3 id="6-updates-and-changes">6. Updates and changes</h3>
