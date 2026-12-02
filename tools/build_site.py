@@ -106,7 +106,7 @@ T = {
         "nav": {"home": "Home", "features": "Features", "watches": "Watches & sensors",
                 "beta": "Join the beta", "contact": "Contact", "privacy": "Privacy policy and terms"},
         "skip": "Skip to content", "menu": "Menu", "main_nav": "Main",
-        "lang_nav": "Language",
+        "lang_nav": "Language", "support": "Support:",
         "safety": "XC Core is a flight aid, not a certified instrument. Its readings and "
                   "suggestions can be wrong: keep watch outside, fly within your skills "
                   "and make your own decisions.",
@@ -125,7 +125,7 @@ T = {
                 "beta": "انضم إلى التجربة", "contact": "تواصل معنا",
                 "privacy": "سياسة الخصوصية والشروط"},
         "skip": "انتقل إلى المحتوى", "menu": "القائمة", "main_nav": "القائمة الرئيسية",
-        "lang_nav": "اللغة",
+        "lang_nav": "اللغة", "support": "الدعم:",
         "safety": "XC Core أداة مساعدة في الطيران، وليس جهازًا معتمدًا. قراءاته واقتراحاته "
                   "قد تخطئ: راقب ما حولك، وطِر في حدود مهاراتك، واتخذ قراراتك بنفسك.",
         "fine": "© 2026 طارق لاشين. لا ملفات تعريف ارتباط (cookies) ولا تحليلات ولا أدوات "
@@ -454,7 +454,9 @@ def frame(lang, key, path, title, description, body):
                 '<button type="button" data-dismiss>لا، شكرًا</button></div></div>' % alt["ar"])
     footer_links = "".join('<li><a href="%s">%s</a></li>' % (url(lang, p), html.escape(t["nav"][k]))
                            for k, p, _ in PAGES if k != "home")
-    return """<!doctype html>
+    # The contact page is plain HTML and CSS: no script at all.
+    script = "" if key in NO_SCRIPT else '\n<script src="/assets/js/site.js" defer></script>'
+    page = """<!doctype html>
 <html lang="{lang}" dir="{dir}">
 <head>
 <meta charset="utf-8">
@@ -481,8 +483,7 @@ def frame(lang, key, path, title, description, body):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>{preload_ar}
-<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/site.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css">{script}
 </head>
 <body>
 <a class="skip" href="#main">{skip}</a>
@@ -519,6 +520,7 @@ def frame(lang, key, path, title, description, body):
 {switch}
 </div>
 <p class="safety">{safety}</p>
+<p class="support">{support} <a href="mailto:{email}" dir="ltr">{email}</a></p>
 <ul>{footer_links}</ul>
 <p class="fine">{fine}</p>
 </div>
@@ -533,7 +535,44 @@ def frame(lang, key, path, title, description, body):
            skip=t["skip"], hint=hint, home=t["root"], main_nav=t["main_nav"],
            nav=nav_items(lang, key), switch=lang_switch(lang, path),
            switch_menu=lang_switch(lang, path), menu=t["menu"], menu_icon=icon("menu"),
-           body=body, safety=t["safety"], footer_links=footer_links, fine=t["fine"])
+           body=body, safety=t["safety"], footer_links=footer_links, fine=t["fine"],
+           script=script, support=t["support"], email=EMAIL)
+    return keep_email(page)
+
+
+# Pages served without any script.
+NO_SCRIPT = {"contact"}
+
+
+def keep_email(page):
+    """Marks every mailto link so Cloudflare, in front of GitHub Pages,
+    leaves it alone: its "email address obfuscation" otherwise rewrites
+    the link to /cdn-cgi/l/email-protection#..., which needs a script of
+    Cloudflare's to work and answers 404 without it (the broken Contact
+    page of 2026-12-02)."""
+    return re.sub(r'(?<!<!--email_off-->)(<a href="mailto:[^"]*"[^>]*>[^<]*</a>)',
+                  r"<!--email_off-->\1<!--/email_off-->", page)
+
+
+def internal_links(files):
+    """Every link, image and sitemap entry on the site that points at a
+    file the site doesn't have, as (target, page) pairs."""
+    missing = []
+    for rel, text in sorted(files.items()):
+        refs = re.findall(r'(?:href|src|srcset|poster)="([^"]+)"', text)
+        refs += [m for m in re.findall(r"<loc>%s([^<]*)</loc>" % re.escape(SITE), text)]
+        for ref in refs:
+            for part in ref.split(","):
+                target = part.strip().split(" ")[0]
+                if target.startswith(SITE):
+                    target = target[len(SITE):] or "/"
+                if not target.startswith("/") or target.startswith("//"):
+                    continue
+                target = target.split("#")[0].split("?")[0]
+                local = target.lstrip("/") + ("index.html" if target.endswith("/") else "")
+                if local not in files and not os.path.isfile(os.path.join(ROOT, local)):
+                    missing.append((target, rel))
+    return missing
 
 
 def build():
@@ -587,6 +626,10 @@ def main(argv):
                 with open(p, "w", encoding="utf-8", newline="\n") as fh:
                     fh.write(text)
     ok = True
+    files_by_url = dict((rel.replace(os.sep, "/"), text) for rel, text in files.items())
+    for target, page in internal_links(files_by_url):
+        print("Broken link: %s on %s" % (target, page))
+        ok = False
     if not arabic_policy_current():
         print("The Arabic privacy policy was translated from an older English text: "
               "translate the changes into content/ar/privacy.md, then run with "

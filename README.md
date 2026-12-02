@@ -24,11 +24,21 @@ This repository holds only the website. The app's code is elsewhere.
 | `assets/fonts/` | Sora (subset to Latin) and Cairo (subset to Arabic), both SIL Open Font Licence (`OFL.txt`, `OFL-Cairo.txt`), self-hosted |
 | `tools/` | `build_site.py` (the pages), `make_assets.py` (images and fonts), `make_topo.py` (the contour pattern) |
 
+## Email links and Cloudflare
+
+The site is served through Cloudflare, whose "email address obfuscation"
+rewrites `mailto:` links to `/cdn-cgi/l/email-protection#...`; that only
+works with a Cloudflare script and answers 404 without it (the broken
+Contact page of 2026-12-02). The build wraps every `mailto:` link in
+`<!--email_off-->...<!--/email_off-->`, which Cloudflare leaves alone, and
+every page's footer shows the support address. The contact page carries
+no script at all.
+
 ## Changing the site
 
 ```sh
 python tools/build_site.py           # after editing content/ or the frame
-python tools/build_site.py --check   # what CI runs: pages up to date, Arabic policy current
+python tools/build_site.py --check   # what CI runs: pages up to date, no broken internal links, Arabic policy current
 ```
 
 Every change goes into both languages. Content tokens are listed at the top
