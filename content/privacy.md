@@ -91,7 +91,13 @@ All of this is processed **on your phone only** and never sent to us.
   with the screen off.
 - **Notifications** (Android): a silent notification while XC Core runs
   with the screen off and while a flight is recorded, on the lock screen
-  too.
+  too. My Sites' wind alerts (since 1.0.21) are set on the phone for an
+  evening time between 18:00 and 21:00 and shown by the phone itself
+  then (on Android also after a restart, which is why the app asks to
+  run at start-up); nothing goes through a push service.
+- **Network state** (since 1.0.21): whether the phone is on Wi-Fi or
+  mobile data, so a site's offline map is downloaded on Wi-Fi only
+  (unless you allow mobile data). Only on the phone; nothing is sent.
 - **Brightness** (Android and iPhone), **Do Not Disturb and volume**
   (Android only; iOS lets no app change them, so on iPhone the app
   reminds you to switch on a Focus and turn the volume up): while a flight is
@@ -147,9 +153,13 @@ All of this is processed **on your phone only** and never sent to us.
   place on the map and the conditions you set (wind direction, speeds,
   gusts, rain, daylight, flying window, alerts, preferred); each site's
   last forecast with the time it was fetched; and the days you were
-  alerted about. The sites are in Menu → Flights and export → Import & export settings;
-  the forecasts and alert days are not. Alerts are notifications made on
-  the phone itself; nothing is sent to us or through a push service.
+  alerted about, and when each site's forecast was last checked. Since
+  version 1.0.21 also each site's offline map: the topo map and terrain
+  around it, kept as an offline area named after the site, with the
+  radius you chose. The sites are in Menu → Flights and export → Import &
+  export settings; the forecasts, alert days and offline maps are not.
+  Alerts are notifications made on the phone itself; nothing is sent to
+  us or through a push service.
 - A shared site file you add to My Sites (since version 1.0.16) is kept
   as one of your sites, like a site you made yourself.
 - Files opened or shared with XC Core (since version 1.0.17): so that a
@@ -182,6 +192,8 @@ watch, in its own storage:
   5, 10, 15 or 30 seconds, or stay on one screen). The answer is kept on
   the watch for the next flight and sent to your phone, where you can
   change it (Menu → Settings → Sensors and devices, under the watch);
+- the map tiles its map page loaded (since 1.0.20), so the map shows
+  again without a connection; they are replaced as the cache fills;
 - the flights it records (IGC files: positions, times and altitudes, and
   the pilot's name and wing in the header) until you delete them from
   the watch, which it allows once they are saved on your phone;
@@ -217,7 +229,16 @@ only on this device.
   [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
   (OpenStreetMap Foundation). Each request contains your IP address, the
   app's name and the map tile asked for, which shows roughly which area
-  you are looking at, usually near where you are.
+  you are looking at, usually near where you are. Your watch's map page
+  (since 1.0.20) asks the same map provider for the tiles around you,
+  through its own or the phone's connection, with the same details.
+- **Offline maps of your sites** (My Sites, since 1.0.21): after you save
+  a site, the OpenTopoMap tiles and the terrain within 5 km of it (10,
+  20, 30 or 50 km if you choose) are downloaded once, on Wi-Fi unless you
+  allow mobile data, and again only if the site moves or you choose a
+  larger radius. Those servers see your IP address and the area around
+  the site, as for any map area you download. OpenStreetMap's own tiles
+  and satellite pictures are never downloaded for this.
 - **Terrain heights**, from the
   [Terrain Tiles open dataset](https://registry.opendata.aws/terrain-tiles/)
   on Amazon Web Services: when you download terrain for an area, and by
@@ -388,7 +409,10 @@ may complain to your data protection authority.
   ), and then download terrain yourself for the areas you choose.
 - In Menu → My Sites you can switch a site's alerts off or delete
   the site; with no sites, nothing is sent to Open-Meteo. The alerts'
-  notifications can also be switched off in your phone's settings.
+  notifications can also be switched off in your phone's settings. On a
+  site's tab you can delete its offline map (it is then not downloaded
+  again unless you tap Download), choose its radius, and allow or stop
+  downloads on mobile data (off by default).
 - Menu → Flights and export → Import & export settings writes all your settings
   to a file only when you tap Export, and hands it to the app you choose
   in the share menu; nothing is sent by XC Core itself. The file can hold
