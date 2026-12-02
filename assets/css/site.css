@@ -307,11 +307,14 @@ main { display: block; }
 .feature h2 { margin-block-start: 0; font-size: clamp(1.5rem, 4.6vw, 2.1rem); }
 .feature .phone-wrap { width: min(70vw, 270px); justify-self: center; }
 .feature ul { padding-inline-start: 1.2em; }
+.phone-wrap.solo { width: min(70vw, 270px); margin: 36px auto; }
 @media (min-width: 820px) {
   .feature { grid-template-columns: 1fr 300px; gap: 64px; }
   .feature .phone-wrap { width: 270px; }
   .feature.flip { grid-template-columns: 300px 1fr; }
   .feature.flip .phone-wrap { order: -1; }
+  /* A feature whose screenshot hasn't come yet: the text alone */
+  .feature:not(:has(.phone-wrap)) { grid-template-columns: minmax(0, 46rem); }
 }
 
 /* Gentle fade-in on scroll: CSS scroll-driven animation where supported */

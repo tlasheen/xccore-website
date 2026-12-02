@@ -24,7 +24,10 @@ Tokens in the content files:
                                       one slide a line: NAME | CAPTION | ALT
   {{icon NAME}}                       a small inline icon
   {{video}}                           the video block (if assets/video has it)
-  {{play}} {{opt_in}} {{store}} {{email}} {{group_en}}..{{/group_en}}
+  {{play}} {{opt_in}} {{store}} {{email}} {{version}} {{group_en}}..{{/group_en}}
+
+Screenshots go by slot (SCREENS below): a slot without its own image
+shows its old stand-in, or nothing.
 
 The testers' Google Group: set GOOGLE_GROUP_URL below and run again.
 """
@@ -47,40 +50,67 @@ PLAY_OPT_IN = "https://play.google.com/apps/testing/com.tarek.xccore"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.tarek.xccore"
 EMAIL = "tlasheen@gmail.com"
 
+# The app version the site describes, shown in every page's footer.
+APP_VERSION = "1.0.19"
+
+# The screenshot slots (assets/img/<slot>-320/-640 .webp/.jpg, made by
+# tools/make_assets.py --screens). Until a slot's own screenshot is there,
+# its old stand-in is shown; a slot with no stand-in (None) is left out:
+# its phone frame isn't drawn and its carousel slide is skipped. When the
+# new screenshots are in, delete the stand-ins' files and this column.
+SCREENS = {
+    "mode-picker": "modes",
+    "flying-xc": "xc-map",
+    "circling-3d": "thermal-3d",
+    "waypoint": "wp-reached",
+    "route-badge": "badge",
+    "ppg-screen": "ppg",
+    "flights": "flight-log",
+    "sound-settings": "vario-settings",
+    "my-sites": None,
+    "site-forecast": None,
+    "model-compare": None,
+    "sensors-devices": None,
+}
+
 # Page key, path under the language's root, title and description by
 # language.
 PAGES = [
     ("home", "", {
         "en": ("XC Core: hear where the lift is",
-               "XC Core turns your Android phone into a paragliding and paramotor "
-               "vario with a voice coach that talks you into the thermal core. "
-               "Free, no ads, no account."),
+               "XC Core turns your Android phone or iPhone into a paragliding and "
+               "paramotor vario with a voice coach that talks you into the thermal "
+               "core, and a forecast for your own sites. Free, no ads, no account."),
         "ar": ("XC Core: اسمع أين الصعود",
-               "يحوّل XC Core هاتف أندرويد إلى فاريو للطيران الشراعي والباراموتور، "
-               "مع مدرب صوتي يرشدك إلى قلب الثيرمال. مجاني، بلا إعلانات وبلا حساب."),
+               "يحوّل XC Core هاتف أندرويد أو آيفون إلى فاريو للطيران الشراعي "
+               "والباراموتور، مع مدرب صوتي يرشدك إلى قلب الثيرمال وتوقعات لمواقعك. "
+               "مجاني، بلا إعلانات وبلا حساب."),
     }),
     ("features", "features/", {
         "en": ("Features: XC Core",
-               "Four flight modes, a voice thermal coach, a 3D thermal view, waypoint "
-               "routes, offline maps and terrain, IGC logging and XContest, PPG mode "
-               "and screen-off flying."),
+               "Four flight modes, a voice thermal coach, a 3D thermal view, My Sites "
+               "forecasts and alerts, waypoint routes, offline maps, IGC logging and "
+               "XContest, PPG mode, 8 languages."),
         "ar": ("المزايا: XC Core",
-               "أربعة أوضاع طيران، ومدرب صوتي للثيرمال، وعرض ثلاثي الأبعاد، ومسارات "
-               "بنقاط طريق، وخرائط وتضاريس دون اتصال، وتسجيل IGC وXContest، ووضع PPG."),
+               "أربعة أوضاع طيران، ومدرب صوتي للثيرمال، وعرض ثلاثي الأبعاد، وتوقعات "
+               "مواقعك وتنبيهاتها، ومسارات بنقاط طريق، وخرائط دون اتصال، وتسجيل IGC "
+               "وXContest، ووضع PPG، و8 لغات."),
     }),
     ("watches", "watches/", {
         "en": ("Watches and sensors: XC Core",
-               "Which watches and external Bluetooth varios work with XC Core today, "
-               "and what is still being built."),
+               "XC Core on the Apple Watch and Wear OS, the other watches, external "
+               "Bluetooth varios and the phones it runs on."),
         "ar": ("الساعات والحساسات: XC Core",
-               "ما الذي يعمل اليوم مع XC Core من الساعات وأجهزة الفاريو الخارجية عبر "
-               "البلوتوث، وما الذي لا يزال قيد التطوير."),
+               "XC Core على Apple Watch وWear OS، وبقية الساعات، وأجهزة الفاريو "
+               "الخارجية عبر البلوتوث، والهواتف التي يعمل عليها."),
     }),
     ("beta", "beta/", {
         "en": ("Join the beta: XC Core",
-               "How to join XC Core's Android beta on Google Play."),
+               "How to join XC Core's beta: closed testing on Google Play for Android, "
+               "TestFlight for iPhone."),
         "ar": ("انضم إلى التجربة: XC Core",
-               "إزاي تشترك في النسخة التجريبية من XC Core على جوجل بلاي."),
+               "إزاي تشترك في النسخة التجريبية من XC Core: جوجل بلاي للأندرويد، "
+               "وTestFlight للآيفون."),
     }),
     ("contact", "contact/", {
         "en": ("Contact and support: XC Core",
@@ -110,8 +140,10 @@ T = {
         "safety": "XC Core is a flight aid, not a certified instrument. Its readings and "
                   "suggestions can be wrong: keep watch outside, fly within your skills "
                   "and make your own decisions.",
+        "version": "App version %s." % APP_VERSION,
         "fine": "© 2026 Tarek Lasheen. No cookies, no analytics, no trackers on this site. "
-                "Google Play and the Google Play logo are trademarks of Google LLC. Fonts: "
+                "Google Play and the Google Play logo are trademarks of Google LLC. Apple Watch, "
+                "iPhone and TestFlight are trademarks of Apple Inc. Fonts: "
                 "Sora and Cairo (SIL Open Font Licence). Map images in the screenshots: © "
                 "OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).",
         "play_alt": "Get it on Google Play",
@@ -128,9 +160,10 @@ T = {
         "lang_nav": "اللغة", "support": "الدعم:",
         "safety": "XC Core أداة مساعدة في الطيران، وليس جهازًا معتمدًا. قراءاته واقتراحاته "
                   "قد تخطئ: راقب ما حولك، وطِر في حدود مهاراتك، واتخذ قراراتك بنفسك.",
+        "version": "إصدار التطبيق %s." % APP_VERSION,
         "fine": "© 2026 طارق لاشين. لا ملفات تعريف ارتباط (cookies) ولا تحليلات ولا أدوات "
                 "تتبّع في هذا الموقع. Google Play وشعار Google Play علامتان تجاريتان لشركة "
-                "Google LLC. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات "
+                "Google LLC. وApple Watch وiPhone وTestFlight علامات تجارية لشركة Apple Inc. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات "
                 "الشاشة: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).",
         "play_alt": "احصل عليه من Google Play",
         "carousel": "لقطات الشاشة", "prev": "السابق", "next": "التالي",
@@ -178,8 +211,22 @@ def icon(name):
             '%s</svg>' % ICONS[name])
 
 
+def screen(name):
+    """The image to show in screenshot slot [name]: its own once it's in
+    assets/img, else its stand-in (SCREENS); None when there is neither."""
+    if os.path.exists(os.path.join(ROOT, "assets", "img", "%s-640.jpg" % name)):
+        return name
+    return SCREENS.get(name)
+
+
+def waiting_screens():
+    """The slots still showing a stand-in or nothing."""
+    return [n for n in SCREENS if screen(n) != n]
+
+
 def picture(name, alt, sizes="(min-width: 900px) 300px, 74vw", lazy=True):
     """A 9:16 screenshot as WebP with a JPEG fallback."""
+    name = screen(name)
     widths = (320, 640)
     webp = ", ".join("/assets/img/%s-%d.webp %dw" % (name, w, w) for w in widths)
     jpg = ", ".join("/assets/img/%s-%d.jpg %dw" % (name, w, w) for w in widths)
@@ -191,12 +238,16 @@ def picture(name, alt, sizes="(min-width: 900px) 300px, 74vw", lazy=True):
 
 
 def phone(name, alt, lazy=True):
+    """A screenshot in a phone frame; nothing while its slot is empty."""
+    if screen(name) is None:
+        return ""
     return '<div class="phone">%s</div>' % picture(name, alt, lazy=lazy)
 
 
 def carousel(cid, label, body, lang):
     t = T[lang]
     slides = [l.split("|") for l in body.strip().splitlines() if l.strip()]
+    slides = [sl for sl in slides if screen(sl[0].strip()) is not None]
     n = len(slides)
     items, dots = [], []
     for i, (name, caption, alt) in enumerate(slides, 1):
@@ -275,6 +326,9 @@ def expand(text, lang):
     text = text.replace("{{opt_in}}", PLAY_OPT_IN)
     text = text.replace("{{store}}", PLAY_STORE)
     text = text.replace("{{email}}", EMAIL)
+    text = text.replace("{{version}}", APP_VERSION)
+    # A phone slot still empty: no empty frame beside the text.
+    text = re.sub(r'<div class="phone-wrap[^"]*"></div>\s?', "", text)
     if GOOGLE_GROUP_URL:
         msg = {"en": "Join the testers' Google Group:",
                "ar": "ادخل جروب المختبرين على Google Groups:"}[lang]
@@ -522,7 +576,7 @@ def frame(lang, key, path, title, description, body):
 <p class="safety">{safety}</p>
 <p class="support">{support} <a href="mailto:{email}" dir="ltr">{email}</a></p>
 <ul>{footer_links}</ul>
-<p class="fine">{fine}</p>
+<p class="fine">{version} {fine}</p>
 </div>
 </footer>
 </body>
@@ -536,6 +590,7 @@ def frame(lang, key, path, title, description, body):
            nav=nav_items(lang, key), switch=lang_switch(lang, path),
            switch_menu=lang_switch(lang, path), menu=t["menu"], menu_icon=icon("menu"),
            body=body, safety=t["safety"], footer_links=footer_links, fine=t["fine"],
+           version=t["version"],
            script=script, support=t["support"], email=EMAIL)
     return keep_email(page)
 
@@ -643,6 +698,8 @@ def main(argv):
             print("All pages up to date.")
         return 0 if ok else 1
     print("Written: %s" % (", ".join(stale) or "nothing changed"))
+    if waiting_screens():
+        print("Screenshots still to come: " + ", ".join(waiting_screens()))
     return 0
 
 

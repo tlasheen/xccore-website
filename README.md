@@ -1,7 +1,7 @@
 # XC Core website
 
 The website of [XC Core](https://xccore.uk), a paragliding and paramotor
-vario for Android with a voice thermal coach, in **English and Arabic**.
+vario for Android and iPhone with a voice thermal coach, in **English and Arabic**.
 Plain HTML and CSS, with one small optional script; every page works fully
 with JavaScript off. No framework, no cookies, no analytics, no requests to
 other sites. Served by GitHub Pages from `main` at **https://xccore.uk**
@@ -74,6 +74,19 @@ python tools/make_assets.py --screens DIR
 ```
 
 Anything not 9:16 is cut to 9:16 from the centre, never stretched.
+
+The pages use **slots** (`SCREENS` in `tools/build_site.py`):
+`mode-picker`, `flying-xc`, `circling-3d`, `waypoint`, `route-badge`,
+`ppg-screen`, `flights`, `sound-settings`, `my-sites`, `site-forecast`,
+`model-compare`, `sensors-devices`. A slot shows its own image once
+`assets/img/<slot>-640.jpg` exists; until then its old stand-in (the
+2026-11 Android shots: `modes`, `xc-map`, `thermal-3d`, `wp-reached`,
+`badge`, `ppg`, `flight-log`, `vario-settings`), or nothing (no frame, no
+slide) for a new slot. The build lists the slots still waiting. Once all
+are in, delete the stand-ins' files and the column.
+
+**App version:** `APP_VERSION` in `tools/build_site.py`, shown in every
+footer; change it with each release.
 
 **Fonts** (fontTools and brotli):
 

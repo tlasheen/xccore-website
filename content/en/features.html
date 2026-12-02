@@ -3,7 +3,7 @@
 <div class="wrap">
 <span class="eyebrow">Features</span>
 <h1>Everything you need in the air.</h1>
-<p class="lead">All of it is in the Android beta today. The app and its voice are in English.</p>
+<p class="lead">All of it is in the beta today (app version {{version}}), on Android and iPhone, in English, Arabic, French, German, Spanish, Turkish, Portuguese and Chinese.</p>
 </div>
 </section>
 
@@ -13,7 +13,7 @@
 <div>
 <span class="icon">{{icon modes}}</span>
 <h2>Four flight modes</h2>
-<p class="lead">Pick how you fly each time you open the app. It remembers your last choice.</p>
+<p class="lead">Pick how you fly and the flight screen opens at once. The app remembers your last choice.</p>
 <ul>
 <li><strong>Speed:</strong> big height above ground, speed and heading, no map. A turbulence bar and a low-height alarm: a tone, words and a red flashing edge.</li>
 <li><strong>Soaring:</strong> a live lift line ahead, green for lift and red for sink, built from your earlier passes. Kept for each site.</li>
@@ -22,7 +22,7 @@
 </ul>
 <p>Move, resize, add or remove widgets on the ground for each mode, and share a layout as a file.</p>
 </div>
-<div class="phone-wrap">{{phone modes|The mode screen: Speed, Soaring, XC and PPG}}</div>
+<div class="phone-wrap">{{phone mode-picker|The mode screen: Speed, Soaring, XC and PPG}}</div>
 </section>
 
 <section class="feature flip reveal" id="coach">
@@ -34,10 +34,10 @@
 <ul>
 <li>How much it says (Quiet, Normal, Coach) and how often (Low, Medium, High).</li>
 <li>Separate volumes for headset and speaker, switched by itself. Headset drops out? It says so and carries on.</li>
-<li>Your phone's own speech engine, with a check for an offline English voice.</li>
+<li>Your phone's own speech engine, in the app's language when the phone has a voice for it, otherwise in English, with a check for a voice that works offline.</li>
 </ul>
 </div>
-<div class="phone-wrap">{{phone thermal-3d|Circling in the 3D view, with the core marked at plus 2 metres a second}}</div>
+<div class="phone-wrap">{{phone circling-3d|Circling in the 3D view, with the core marked at plus 2 metres a second}}</div>
 </section>
 
 <section class="feature reveal" id="thermal-3d">
@@ -47,7 +47,7 @@
 <p class="lead">See the thermal you're in: your circles coloured by climb, the core at your height and which way it drifts.</p>
 <p>A wind estimate from your circling, shown with its uncertainty and hidden when it isn't reliable. In XC mode it opens by itself when you circle; in Soaring mode, tap Thermal.</p>
 </div>
-<div class="phone-wrap">{{phone thermal-3d|The 3D thermal view: circles coloured by climb, the core and the wind}}</div>
+<div class="phone-wrap">{{phone circling-3d|The 3D thermal view: circles coloured by climb, the core and the wind}}</div>
 </section>
 
 <section class="feature flip reveal" id="routes">
@@ -62,7 +62,7 @@
 <li>After landing, a route badge with your times, square or story-sized. “Hide positions and map” keeps your spots private.</li>
 </ul>
 </div>
-<div class="phone-wrap">{{phone badge|The route complete badge with the waypoint times}}</div>
+<div class="phone-wrap">{{phone route-badge|The route complete badge with the waypoint times}}</div>
 </section>
 
 <section class="feature reveal" id="maps">
@@ -70,12 +70,30 @@
 <span class="icon">{{icon map}}</span>
 <h2>Offline maps and terrain</h2>
 <p class="lead">Topographic maps that work with no signal.</p>
-<p>OpenTopoMap and OpenStreetMap: download a region before you go, its size shown first. Terrain heights (SRTM) download by themselves where you are, so height above ground works offline, and the thermal compass knows which thermals you can reach.</p>
+<p>OpenTopoMap and OpenStreetMap: download a region before you go (Menu → Settings → Offline areas), its size shown first. Terrain heights (SRTM) download by themselves where you are, so height above ground works offline, and the thermal compass knows which thermals you can reach.</p>
+<p>A satellite layer (Esri World Imagery) is one tap away on the flight screen when you have a signal; it's free for a limited time.</p>
 </div>
-<div class="phone-wrap">{{phone xc-map|XC mode gliding on the topographic map with the thermal compass}}</div>
+<div class="phone-wrap">{{phone flying-xc|XC mode gliding on the topographic map with the thermal compass}}</div>
 </section>
 
-<section class="feature flip reveal" id="igc">
+<section class="feature flip reveal" id="sites">
+<div>
+<span class="icon">{{icon soaring}}</span>
+<h2>My Sites: forecasts for your own sites</h2>
+<p class="lead">Save the sites you fly, with the wind each one works in. XC Core tells you which days look flyable.</p>
+<ul>
+<li>For each site: the wind direction on a compass dial with a tolerance, a speed range, the gusts it can take, no rain, daylight only and your flying window. Pick the modes a site is for: Speed, Soaring, XC or PPG.</li>
+<li>The next five days coloured green (it works), amber (close) or red, with the good hours, the rain and the day's highest and lowest temperature.</li>
+<li>A graph comparing ECMWF, GFS, ICON and a regional model for the site, and how well they agree.</li>
+<li>Alerts: a notification when a site turns green, once a day at most.</li>
+<li>Share a site with a friend as a <code>.tarek</code> file; it opens in their XC Core with “Add to My Sites?”.</li>
+</ul>
+<p class="note">Forecasts come from Open-Meteo; only the site's position is sent. A forecast is no guarantee: judge the conditions at the site yourself. My Sites is free for a limited time.</p>
+</div>
+<div class="phone-wrap">{{phone site-forecast|A site's five-day forecast, each day coloured green, amber or red, with the good hours}}</div>
+</section>
+
+<section class="feature reveal" id="igc">
 <div>
 <span class="icon">{{icon igc}}</span>
 <h2>IGC logging and direct XContest claims</h2>
@@ -88,20 +106,20 @@
 </ul>
 <p class="note">XC Core's IGC files aren't signed yet (no G record), so XContest accepts them but scores them at 0 points for now.</p>
 </div>
-<div class="phone-wrap">{{phone flight-log|The flight log with each flight's time, height, climb and distance}}</div>
+<div class="phone-wrap">{{phone flights|The flight log with each flight's time, height, climb and distance}}</div>
 </section>
 
-<section class="feature reveal" id="ppg">
+<section class="feature flip reveal" id="ppg">
 <div>
 <span class="icon">{{icon ppg}}</span>
 <h2>PPG mode</h2>
 <p class="lead">Climb, speed, altitude, flight time and the clock. Big. Nothing else.</p>
 <p>No map, no 3D view, no coach. The climb rate stays steady through engine vibration, and a running engine or taxiing doesn't start a flight. Large buttons. Your paramotor and engine hours go into your pilot details.</p>
 </div>
-<div class="phone-wrap">{{phone ppg|PPG mode with climb, speed, altitude, flight time and clock}}</div>
+<div class="phone-wrap">{{phone ppg-screen|PPG mode with climb, speed, altitude, flight time and clock}}</div>
 </section>
 
-<section class="feature flip reveal" id="screen-off">
+<section class="feature reveal" id="screen-off">
 <div>
 <span class="icon">{{icon screen}}</span>
 <h2>Made for the air, screen off</h2>
@@ -113,16 +131,18 @@
 <li>Quiet on the ground until your flight starts. Set exactly where the climb beep and sink tone begin.</li>
 </ul>
 </div>
-<div class="phone-wrap">{{phone vario-settings|The vario and sound settings: where the climb beeps and the sink tone start}}</div>
+<div class="phone-wrap">{{phone sound-settings|The vario and sound settings: where the climb beeps and the sink tone start}}</div>
 </section>
 
 <section class="section" id="more">
 <h2 class="reveal">And more</h2>
 <ul class="cards reveal">
 <li class="card"><span class="icon">{{icon vario}}</span><h3>A real variometer</h3><p>Barometer, GPS and accelerometer combined, so it reacts to lift at once. Calibrated to sea level by itself, or set QNH. Works on GPS alone on phones without a barometer.</p></li>
-<li class="card"><span class="icon">{{icon bluetooth}}</span><h3>External Bluetooth varios</h3><p>Use a Bluetooth vario's sensors, such as the Stodeus UltraBip. See <a href="/watches/">watches and sensors</a>.</p></li>
-<li class="card"><span class="icon">{{icon phone}}</span><h3>Sensors and permissions</h3><p>A table of your phone's sensors and how good they are, a permissions page, and import or export of all your settings.</p></li>
-<li class="card"><span class="icon">{{icon gift}}</span><h3>Free</h3><p>No ads and no purchases. XC mode is free for a limited time.</p></li>
+<li class="card"><span class="icon">{{icon watch}}</span><h3>Apple Watch and Wear OS</h3><p>A vario on your wrist that records with the phone or flies on its own. See <a href="/watches/">watches and sensors</a>.</p></li>
+<li class="card"><span class="icon">{{icon bluetooth}}</span><h3>External Bluetooth varios</h3><p>Use a Bluetooth vario's sensors, such as the Stodeus UltraBip. See <a href="/watches/#sensors">watches and sensors</a>.</p></li>
+<li class="card"><span class="icon">{{icon chat}}</span><h3>8 languages</h3><p>English, Arabic (right to left), French, German, Spanish, Turkish, Portuguese and Chinese. The app follows your phone, or choose in Menu → Settings → Language.</p></li>
+<li class="card"><span class="icon">{{icon phone}}</span><h3>One Menu for everything</h3><p>Flights and export, My Sites, Flight modes, Settings and About. Settings has a search, a table of your phone's sensors, a permissions page, and import or export of all your settings.</p></li>
+<li class="card"><span class="icon">{{icon gift}}</span><h3>Free</h3><p>No ads and no purchases. XC mode, My Sites and the satellite map are free for a limited time.</p></li>
 </ul>
 </section>
 
@@ -133,13 +153,16 @@
 <h2>See it on screen</h2>
 </div>
 {{carousel feature-shots|Screenshots of XC Core}}
-modes | Four flight modes | The mode screen: Speed, Soaring, XC and PPG
-thermal-3d | 3D thermal view | The 3D thermal view: circles coloured by climb, the core and the wind
-xc-map | XC map and thermal compass | XC mode gliding on the topographic map with the thermal compass
-wp-reached | Waypoint reached | The waypoint reached card over the map
-badge | Route badge | The route complete badge with the waypoint times
-ppg | PPG mode | PPG mode with large numbers
-flight-log | Flight log | The flight log
-vario-settings | Vario and sound | The vario and sound settings
+mode-picker | Four flight modes | The mode screen: Speed, Soaring, XC and PPG
+flying-xc | XC map and thermal compass | XC mode gliding on the topographic map with the thermal compass
+circling-3d | 3D thermal view | The 3D thermal view: circles coloured by climb, the core and the wind
+my-sites | My Sites | My Sites: each flying site with its next days coloured
+site-forecast | A site's forecast | A site's five-day forecast with the good hours
+model-compare | Model comparison | The wind from ECMWF, GFS and ICON side by side
+waypoint | Waypoint reached | The waypoint reached card over the map
+route-badge | Route badge | The route complete badge with the waypoint times
+ppg-screen | PPG mode | PPG mode with large numbers
+flights | Flight log | The flight log
+sound-settings | Vario and sound | The vario and sound settings
 {{/carousel}}
 </section>

@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 29 November 2026
+Effective date: 2 December 2026
 
 ---
 
@@ -26,6 +26,11 @@ Effective date: 29 November 2026
 - **Sharing a site** (since 1.0.16) happens only when you tap Share this
   site: a file with only that site's name, position and settings goes to
   the app you choose; XC Core itself sends nothing.
+- **Your watch** (Apple Watch with an iPhone, a Wear OS watch with an
+  Android phone), only if you install XC Core's watch app: the flight's
+  numbers, your route and settings go between your phone and your watch
+  over the phone's own watch connection, and your watch's flights come
+  back to your phone. Nothing is sent to us.
 - **The app is free, with no purchases.** Every mode, XC included, is
   free; XC mode is free for a limited time.
 
@@ -59,13 +64,18 @@ All of this is processed **on your phone only** and never sent to us.
   when you search, on iPhone for "Bluetooth"; it never uses the search to
   find where you are. On iPhone only Bluetooth Low Energy instruments can
   be used.
-- **A Huawei watch** (only if you switch it on, Menu → Settings → Sensors and devices →
-  Huawei watch, in a version of XC Core that has the watch link): the
-  app sends the flight's numbers to XC Core's app on your watch once a
-  second (climb, altitude, height, speed, flight time) and its warnings,
-  through the Huawei Health app and Bluetooth. A track you record on the
-  watch alone (its GPS positions and altitudes) comes back the same way
-  and is saved in your flight log.
+- **Your watch** (only if you use XC Core's watch app; Menu → Settings →
+  Sensors and devices → Watches): an **Apple Watch** with an iPhone, a
+  **Wear OS watch** with an Android phone (the Google Play version), and
+  later a **Huawei watch** with an Android phone, in a version of XC Core
+  that has its link. What passes between phone and watch, and how, is
+  under *What leaves your phone* below. On the watch, XC Core's watch app
+  uses the watch's GPS, barometer and motion sensors for the vario, the
+  heights and the recording, as the phone app uses the phone's. On an
+  Apple Watch it starts a workout while a flight is recorded, so the
+  watch keeps running with your wrist down; for this watchOS asks for
+  permission to save workouts, but **no workout is saved to Health and
+  no health data is read**.
 - **Sound and headsets:** the app plays the vario's beeps, warnings and
   spoken calls. It checks whether a headset is connected (its type and
   name) to choose the volume for a headset or the phone's speaker, and it
@@ -108,18 +118,19 @@ All of this is processed **on your phone only** and never sent to us.
   and positions cut to about 100 m before a line is written. It is kept
   in the app's private files, at most about 1 MB (the oldest lines are
   dropped), and leaves the phone only in a problem report you send.
-- Your settings, including your screen layouts, your glider's polar and
+- Your settings, including your screen layouts, your glider's polar,
   a landing point if you set one (a place on the map you choose, used
-  for the glide to it).
+  for the glide to it), the app's language if you choose one (Menu →
+  Settings → Language; otherwise the app follows your phone's language),
+  and each watch's "Cycle screens" choice.
 - What you enter under Pilot & equipment, all of it optional: your name,
   country and licence number, your wing, paramotor and engine, the
   engine's hours, maintenance notes and dates, and your reserve's last
   repack. Your name, your wing's make, model, size and class are written
   into each new flight file (IGC), as flight files usually carry them, so
   they leave your phone only inside a flight file you choose to share.
-- Tracks recorded on your Huawei watch, if you use it: saved in the
-  flight log like your other flights, and deleted from the watch once
-  saved.
+- Flights recorded on your watch, if you use one: saved in the flight
+  log like your other flights once they come to the phone.
 - The external vario you chose, if any: its name and the phone's
   identifier for it, so the app connects to it again. While it is in use,
   its make and model (only for instruments the app knows, otherwise
@@ -154,6 +165,32 @@ All of this is processed **on your phone only** and never sent to us.
 - The last version file of the update check, and when it was checked.
 
 They stay on your phone until you delete them or uninstall the app.
+
+### What is stored on your watch
+
+If you use XC Core's watch app (Apple Watch or Wear OS), it keeps on the
+watch, in its own storage:
+
+- the setup your phone sends it for flying with the phone away: your
+  route and landing point, your wing's name and polar, the pilot's name
+  and the other IGC header details you entered (second pilot, the wing's
+  registration, competition id and class), the flight mode, the voice
+  coach's settings, the app's language, and the terrain heights for the
+  area you fly in;
+- the **"Cycle screens" choice**: after Hold to start the watch asks
+  whether its screens should change by themselves during the flight (every
+  5, 10, 15 or 30 seconds, or stay on one screen). The answer is kept on
+  the watch for the next flight and sent to your phone, where you can
+  change it (Menu → Settings → Sensors and devices, under the watch);
+- the flights it records (IGC files: positions, times and altitudes, and
+  the pilot's name and wing in the header) until you delete them from
+  the watch, which it allows once they are saved on your phone;
+- on an Apple Watch, a short diagnostic log of the watch app's own
+  events (start, end, the workout's states, errors; no positions), sent
+  to the phone's log.
+
+They stay on the watch until they are replaced, deleted, or you uninstall
+the watch app.
 
 **Android backup:** if backup is switched on for your phone and it has
 Google's backup (phones with Google services), Android
@@ -267,14 +304,42 @@ only on this device.
   - **Or by sharing the file** through the share menu and claiming it on
     XContest's own website, which the app opens for you; then the app
     itself sends nothing to XContest.
-- **To your Huawei watch**, only if you switch it on: the flight's numbers
-  and warnings go from your phone to your watch through the Huawei Health
-  app over Bluetooth, not over the internet. Huawei's Wear Engine (in
-  Huawei Health) checks with Huawei's servers that XC Core is allowed to
-  reach your watch, and uses your watch's name, model, identifiers and
-  status for the connection; Huawei says it doesn't store them. Huawei
-  Health and its privacy policy are Huawei's; XC Core itself sends
-  nothing to Huawei.
+- **Between your phone and your watch**, only if you use XC Core's
+  watch app. Everything goes over the phone's own watch connection,
+  never to a server of ours:
+  - **Apple Watch**, through iOS's watch connection (Bluetooth or Wi-Fi,
+    run by iOS under Apple's privacy policy).
+  - **Wear OS watch** (the Google Play version), through Google Play
+    services' Wear OS connection (Bluetooth or Wi-Fi, run by Google
+    Play services under Google's privacy policy). The AppGallery
+    version, which doesn't use Google services, can't link a Wear OS
+    watch.
+  - **Huawei watch** (when its link is in your version), through the
+    Huawei Health app over Bluetooth, not over the internet. Huawei's
+    Wear Engine (in Huawei Health) checks with Huawei's servers that XC
+    Core is allowed to reach your watch, and uses your watch's name,
+    model, identifiers and status for the connection; Huawei says it
+    doesn't store them. Huawei Health and its privacy policy are
+    Huawei's.
+
+  **From the phone to the watch:** about once a second while the flight
+  screen is open, the flight's numbers (climb, altitude, height, speed,
+  flight time, the clock, the flight's state and mode) and, since
+  version 1.0.19, the phone's GPS position, altitude and accuracy (so a
+  watch recording alongside can fill a gap in its own GPS); warnings;
+  the vibration and sound settings; the screen layouts; the setup and
+  terrain listed under *What is stored on your watch*; and the commands
+  to list, send or delete its flights.
+
+  **From the watch to the phone:** the watch app's version, the watch's
+  model and what it can do (barometer, GPS, sound, screen size, free
+  storage); the flights it recorded (IGC files, as above); its start,
+  end, mode and "Cycle screens" choices; when the phone asks for it in
+  low power mode, its barometer readings and GPS positions; while
+  recording alongside the phone, its GPS positions, to fill a gap in
+  the phone's; and on an Apple Watch its diagnostic log.
+
+  XC Core sends nothing of this to us or to anyone else.
 
 Nothing else: no analytics, no crash reports, no advertising identifiers.
 
@@ -308,9 +373,15 @@ may complain to your data protection authority.
 - You can forget the external vario (Menu → Settings → Sensors and devices →
   Bluetooth vario and GPS) and take back the Bluetooth ("Nearby devices")
   permission in your phone's settings; the phone's own sensors are used.
-- You can switch off "Send to the watch" (Menu → Settings → Sensors and devices →
-  Huawei watch) and take back XC Core's permission in the Huawei Health app.
-  (The watch links are on Android only.)
+- Watches (Menu → Settings → Sensors and devices → Watches): you can
+  switch off "Send to the watch", change each watch's "Cycle screens"
+  choice, and delete the flights kept on the watch; uninstalling the
+  watch app removes everything it kept. On an iPhone only the Apple
+  Watch is listed; on Android, the Wear OS and Huawei watches. For a
+  Huawei watch you can also take back XC Core's permission in the
+  Huawei Health app.
+- Menu → Settings → Language sets the app's language (and its watch
+  app's); choose "Phone language" to follow your phone again.
 - On iPhone, Settings → XC Core in the Settings app is where each
   permission (Location, Motion & Fitness, Bluetooth, Photos) is changed.
 - You can switch off the automatic terrain download (Menu → Settings → Offline areas
