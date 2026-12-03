@@ -1,0 +1,47 @@
+{
+  "android": {
+    "latest": 32,
+    "latestName": "1.0.22",
+    "minimum": 1,
+    "message": {
+      "en": "Please update XC Core to the newest version.",
+      "ar": "يرجى تحديث XC Core إلى أحدث إصدار.",
+      "fr": "Veuillez mettre à jour XC Core vers la dernière version.",
+      "de": "Bitte aktualisiere XC Core auf die neueste Version.",
+      "es": "Actualiza XC Core a la versión más reciente.",
+      "tr": "Lütfen XC Core'u en yeni sürüme güncelleyin.",
+      "pt": "Atualize o XC Core para a versão mais recente.",
+      "zh": "请将 XC Core 更新到最新版本。"
+    }
+  },
+  "appgallery": {
+    "latest": 32,
+    "latestName": "1.0.22",
+    "minimum": 1,
+    "message": {
+      "en": "Please update XC Core to the newest version.",
+      "ar": "يرجى تحديث XC Core إلى أحدث إصدار.",
+      "fr": "Veuillez mettre à jour XC Core vers la dernière version.",
+      "de": "Bitte aktualisiere XC Core auf die neueste Version.",
+      "es": "Actualiza XC Core a la versión más reciente.",
+      "tr": "Lütfen XC Core'u en yeni sürüme güncelleyin.",
+      "pt": "Atualize o XC Core para a versão mais recente.",
+      "zh": "请将 XC Core 更新到最新版本。"
+    }
+  },
+  "ios": {
+    "latest": 32,
+    "latestName": "1.0.22",
+    "minimum": 1,
+    "message": {
+      "en": "Please update XC Core to the newest version.",
+      "ar": "يرجى تحديث XC Core إلى أحدث إصدار.",
+      "fr": "Veuillez mettre à jour XC Core vers la dernière version.",
+      "de": "Bitte aktualisiere XC Core auf die neueste Version.",
+      "es": "Actualiza XC Core a la versión más reciente.",
+      "tr": "Lütfen XC Core'u en yeni sürüme güncelleyin.",
+      "pt": "Atualize o XC Core para a versão mais recente.",
+      "zh": "请将 XC Core 更新到最新版本。"
+    }
+  }
+}

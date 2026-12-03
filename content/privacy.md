@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 2 December 2026
+Effective date: 3 December 2026
 
 ---
 
@@ -31,8 +31,21 @@ Effective date: 2 December 2026
   numbers, your route and settings go between your phone and your watch
   over the phone's own watch connection, and your watch's flights come
   back to your phone. Nothing is sent to us.
+- **Heart rate** (since 1.0.22), only if you switch on **Record heart
+  rate from the watch** (off by default): your Apple Watch or Wear OS
+  watch reads your heart rate during a recorded flight. It is kept only
+  on your watch and your phone, in that flight's IGC file, and leaves
+  them only in the IGC files you choose to share. It is **never sent to
+  us**, and nothing is written to Apple Health.
+- **3D replay videos** (since 1.0.22) are made on your phone; for them
+  the app downloads the terrain and the topo map of the flight's area
+  (see *What leaves your phone*). The video leaves your phone only when
+  you save or share it.
+- **Update check:** the app fetches a small version file from xccore.uk;
+  **only the version number is fetched, nothing about you is sent.**
 - **The app is free, with no purchases.** Every mode, XC included, is
-  free; XC mode is free for a limited time.
+  free; XC mode, satellite maps, My Sites, heart rate from the watch and
+  the 3D replay video are free for a limited time.
 
 ### Who is responsible
 
@@ -74,8 +87,20 @@ All of this is processed **on your phone only** and never sent to us.
   heights and the recording, as the phone app uses the phone's. On an
   Apple Watch it starts a workout while a flight is recorded, so the
   watch keeps running with your wrist down; for this watchOS asks for
-  permission to save workouts, but **no workout is saved to Health and
-  no health data is read**.
+  permission to save workouts, but **no workout is saved to Health**.
+- **Heart rate** (since 1.0.22; only if you switch on Menu → Settings →
+  Sensors and devices → **Record heart rate from the watch**, off by
+  default): on an Apple Watch, XC Core asks HealthKit for permission to
+  **read heart rate only**, and reads it from its flight workout while a
+  flight is recorded; it reads no other health data and writes nothing
+  to Health. On a Wear OS watch, it asks for the body sensors permission
+  and reads the watch's heart-rate sensor while a flight is recorded.
+  The watch shows it, writes it into the flight's IGC file on the watch
+  and sends it to your phone over the watch connection, where it is
+  shown on the flight screen and written into the phone's IGC file and
+  the flight log (heart-rate graph, maximum and average). With the
+  switch off nothing is read, sent or stored. It is never sent to us.
+  Huawei watches: not used for heart rate.
 - **Sound and headsets:** the app plays the vario's beeps, warnings and
   spoken calls. It checks whether a headset is connected (its type and
   name) to choose the volume for a headset or the phone's speaker, and it
@@ -110,10 +135,18 @@ All of this is processed **on your phone only** and never sent to us.
   screen layout file you import, are read on the phone. A layout file you
   share holds only where the readings sit on the screen; it goes only
   where you send it.
-- **Your photos** (only when you tap "Save to Photos" on a route badge):
-  the app adds the badge's picture to your phone's gallery (on Android in
-  Pictures › XC Core; on iPhone it asks you first). It never reads or
+- **Your photos** (only when you tap "Save to Photos" on a route badge,
+  or "Save to gallery" on a 3D replay video): the app adds the picture or
+  the video to your phone's gallery (on Android in Pictures › XC Core or
+  Movies › XC Core; on iPhone it asks you first). It never reads or
   changes your other photos.
+- **3D replay videos** (since 1.0.22): made on your phone from an IGC
+  file (one of your flights, or a file you open or share into XC Core
+  from another app), frame by frame with the phone's own video encoder.
+  The file is read only to make the video; a heartbeat sound, if you
+  choose it, is generated from the file's heart rate. The video stays in
+  the app's temporary files until you save it or share it with the app
+  you choose; XC Core sends it nowhere itself.
 
 ### What is stored on your phone
 
@@ -173,6 +206,9 @@ All of this is processed **on your phone only** and never sent to us.
   Phone sensors), and a replay flag log, only if you use the flag button in a
   replay.
 - The last version file of the update check, and when it was checked.
+- Heart rate (only with Record heart rate from the watch on): in the
+  IGC files of the flights recorded with it, and the flight log's graph
+  made from them.
 
 They stay on your phone until you delete them or uninstall the app.
 
@@ -194,8 +230,9 @@ watch, in its own storage:
   change it (Menu → Settings → Sensors and devices, under the watch);
 - the map tiles its map page loaded (since 1.0.20), so the map shows
   again without a connection; they are replaced as the cache fills;
-- the flights it records (IGC files: positions, times and altitudes, and
-  the pilot's name and wing in the header) until you delete them from
+- the flights it records (IGC files: positions, times and altitudes, your
+  heart rate if Record heart rate from the watch is on, and the pilot's
+  name and wing in the header) until you delete them from
   the watch, which it allows once they are saved on your phone;
 - on an Apple Watch, a short diagnostic log of the watch app's own
   events (start, end, the workout's states, errors; no positions), sent
@@ -248,10 +285,21 @@ only on this device.
   Download terrain automatically). Each request contains your
   IP address and the area downloaded, so the terrain server learns
   roughly where you are: which area of one degree, not your position.
-- **Update check:** when the app starts or comes back to the screen, on
-  the ground only and at most every 6 hours, it downloads a small version
-  file and its signature from GitHub Pages. GitHub sees your IP address, as
-  with any web request; the app sends nothing. To update, the app opens
+- **Terrain and map for 3D replay videos** (since 1.0.22): when the
+  flight's area isn't on your phone yet, the SRTM terrain and the
+  OpenTopoMap tiles of the flight's area (plus a margin) are downloaded
+  from the same servers as Offline areas, by themselves on Wi-Fi, on
+  mobile data only when you tap Download; areas already on the phone are
+  used first. Those servers see your IP address and the area asked for,
+  that is roughly where the flight was. Satellite pictures are never
+  downloaded for videos. The area is then listed under Offline areas,
+  where you can delete it.
+- **Update check:** when the app starts and each time it comes back to
+  the screen on the ground, it downloads a small version file and its
+  signature from xccore.uk (`version.json`), which says the newest and
+  the oldest allowed version of XC Core. **Only the version number is
+  fetched: nothing about you, your phone or your flights is sent.** The
+  website's host sees your IP address, as with any web request. To update, the app opens
   the store it came from: Google Play (its in-app update) in the Google
   Play version, XC Core's page in AppGallery in the AppGallery version,
   the App Store on iPhone (when you tap Update, the app asks Apple's
