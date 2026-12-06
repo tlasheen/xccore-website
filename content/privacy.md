@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 3 December 2026
+Effective date: 6 December 2026
 
 ---
 
@@ -41,8 +41,10 @@ Effective date: 3 December 2026
   the app downloads the terrain and the topo map of the flight's area
   (see *What leaves your phone*). The video leaves your phone only when
   you save or share it.
-- **Update check:** the app fetches a small version file from xccore.uk;
-  **only the version number is fetched, nothing about you is sent.**
+- **Update check:** the app fetches a small version file from xccore.uk
+  and asks the store it came from (Google Play, the App Store, or the
+  version file for AppGallery) whether a newer version is out; **only
+  version numbers are fetched, nothing about you is sent.**
 - **The app is free, with no purchases.** Every mode, XC included, is
   free; XC mode, satellite maps, My Sites, heart rate from the watch and
   the 3D replay video are free for a limited time.
@@ -196,12 +198,18 @@ All of this is processed **on your phone only** and never sent to us.
 - A shared site file you add to My Sites (since version 1.0.16) is kept
   as one of your sites, like a site you made yourself.
 - Files opened or shared with XC Core (since version 1.0.17): so that a
-  site file from a chat or mail app opens even when that app drops its
-  name or type, your phone lists XC Core for files of any type. XC Core
-  reads a file only when you choose it there, checks whether it is an XC
-  Core site, and keeps nothing unless it is a site you then add.
+  site file or an IGC flight file from a chat or mail app opens even when
+  that app drops its name or type, your phone lists XC Core for files of
+  any type. XC Core reads a file only when you choose it there, and
+  checks whether it is an XC Core site or an IGC flight file (since
+  1.0.23). An IGC flight file is added to your flight log, marked
+  "Imported", exactly as it came; a site is kept only if you then add
+  it; anything else is not kept.
 - Your flight recordings (IGC files) and flight log: every flight
-  recorded, with the names you give takeoff sites.
+  recorded, with the names you give takeoff sites, and the IGC files you
+  import (since 1.0.23: Import IGC in the flight log, or a file opened
+  with XC Core), kept unchanged with the name of the logger that wrote
+  them. Delete a flight and its file goes.
 - A raw sensor log, only if you switch it on (Menu → Settings → Sensors and devices →
   Phone sensors), and a replay flag log, only if you use the flag button in a
   replay.
@@ -295,16 +303,21 @@ only on this device.
   downloaded for videos. The area is then listed under Offline areas,
   where you can delete it.
 - **Update check:** when the app starts and each time it comes back to
-  the screen on the ground, it downloads a small version file and its
-  signature from xccore.uk (`version.json`), which says the newest and
-  the oldest allowed version of XC Core. **Only the version number is
-  fetched: nothing about you, your phone or your flights is sent.** The
-  website's host sees your IP address, as with any web request. To update, the app opens
-  the store it came from: Google Play (its in-app update) in the Google
-  Play version, XC Core's page in AppGallery in the AppGallery version,
-  the App Store on iPhone (when you tap Update, the app asks Apple's
-  public lookup, itunes.apple.com, for XC Core's App Store page; Apple
-  sees your IP address and the app's identifier).
+  the screen on the ground (never in flight), it downloads a small
+  version file and its signature from xccore.uk (`version.json`), which
+  says the newest and the oldest allowed version of XC Core, and (since
+  1.0.23) asks the store the app came from whether a newer version is
+  available to this phone: in the Google Play version, Google Play's own
+  in-app update service on the phone; on the iPhone, Apple's public
+  lookup (itunes.apple.com) with XC Core's identifier and the country of
+  your App Store; in the AppGallery version, the version file only. A
+  newer version found is shown once; from the next start the app asks you
+  to update before it can be used (your flight log stays open). **Only
+  version numbers are fetched: nothing about you, your phone or your
+  flights is sent.** The website's host and Apple see your IP address, as
+  with any web request. To update, the app opens the store it came from:
+  Google Play (its in-app update) in the Google Play version, XC Core's
+  page in AppGallery in the AppGallery version, the App Store on iPhone.
 - **Wind forecasts for My Sites**, only for the sites you save: the
   site's latitude and longitude (rounded to about 10 m) go to
   [Open-Meteo](https://open-meteo.com/en/terms) (api.open-meteo.com,
@@ -545,8 +558,11 @@ are available, complete or correct.
 ### 6. Updates and changes
 
 We may update the app, change or remove features, and require a newer
-version of the app. You then have 7 days to update, unless the update
-fixes a safety problem. An outdated app is asked to update only on the
+version of the app. When a newer version is available to your phone
+in its store, the app tells you once and works normally for that
+session; from the next start it asks you to update before it can be
+used, and your flight log stays open. A version with a safety problem
+may be blocked at once. An outdated app is asked to update only on the
 ground and with an internet connection, never during a flight, and a
 failed check never blocks anything. We may change these terms; the
 effective date above shows the latest version.
