@@ -191,6 +191,7 @@ The last version file of the update check, and when it was checked.
 Heart rate (only with Record heart rate from the watch on): in the IGC files of the flights recorded with it, and the flight log's graph made from them.
 </li></ul>
 <p>They stay on your phone until you delete them or uninstall the app.</p>
+<p><strong>The flights folder (since 1.0.23, on by default):</strong> XC Core also saves every flight as a plain IGC file in a folder outside the app, so your flights survive deleting the app. On Android this is Documents/XC Core/Flights on your phone. On an iPhone it is iCloud Drive/XC Core/Flights, or a folder you pick. In the same folder it keeps one file, "XC Core backup.json", with your settings, pilot and wing details, My Sites, routes and layouts. <strong>It never holds a password or your XContest login.</strong> XC Core sends nothing anywhere for this. A folder in iCloud Drive or another cloud you pick is synced by Apple or that provider under their own privacy policy; we have no access to it. These files stay when XC Core is deleted, and are yours to keep or delete. When you delete a flight in the app, it asks whether to delete the folder's copy too. After reinstalling, XC Core offers to restore from the folder; on Android you pick the folder once. You can switch it off in Menu → Flights and export → Flights folder.</p>
 <h3 id="what-is-stored-on-your-watch">What is stored on your watch</h3>
 <p>If you use XC Core's watch app (Apple Watch or Wear OS), it keeps on the watch, in its own storage:</p>
 <ul>
@@ -318,7 +319,10 @@ In Menu → My Sites you can switch a site's alerts off or delete the site; with
 Menu → Flights and export → Import &amp; export settings writes all your settings to a file only when you tap Export, and hands it to the app you choose in the share menu; nothing is sent by XC Core itself. The file can hold your name and wing, your remembered landing point and route, and your external vario's Bluetooth address, so keep it as private as your settings.
 </li>
 <li>
-You can delete map areas, terrain and logs in the app, or everything by uninstalling it.
+Menu → Flights and export → Flights folder (since 1.0.23) switches the flights folder and its backup file off or on, and shows where they are. Its files stay when XC Core is uninstalled: delete them in your phone's Files app if you want them gone.
+</li>
+<li>
+You can delete map areas, terrain and logs in the app, or everything kept inside the app by uninstalling it.
 </li></ul>
 <h3 id="children">Children</h3>
 <p>XC Core is a tool for paragliding pilots. It is not directed at children under 16, and we do not knowingly collect data from them.</p>
