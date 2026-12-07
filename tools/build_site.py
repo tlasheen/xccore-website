@@ -24,7 +24,7 @@ Tokens in the content files:
                                       one slide a line: NAME | CAPTION | ALT
   {{icon NAME}}                       a small inline icon
   {{video}}                           the video block (if assets/video has it)
-  {{play}} {{opt_in}} {{store}} {{email}} {{version}} {{group_en}}..{{/group_en}}
+  {{appstore}} {{play}} {{opt_in}} {{store}} {{email}} {{version}} {{group_en}}..{{/group_en}}
 
 Screenshots go by slot (SCREENS below): a slot without its own image
 shows its old stand-in, or nothing.
@@ -48,6 +48,8 @@ SITE = "https://xccore.uk"
 GOOGLE_GROUP_URL = ""
 PLAY_OPT_IN = "https://play.google.com/apps/testing/com.tarek.xccore"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.tarek.xccore"
+# XC Core on Apple's App Store (iPhone and Apple Watch).
+APP_STORE = "https://apps.apple.com/app/id6838598537"
 EMAIL = "tlasheen@gmail.com"
 
 # The app version the site describes, shown in every page's footer.
@@ -106,11 +108,11 @@ PAGES = [
     }),
     ("beta", "beta/", {
         "en": ("Join the beta: XC Core",
-               "How to join XC Core's beta: closed testing on Google Play for Android, "
-               "TestFlight for iPhone."),
+               "How to join XC Core's beta: closed testing on Google Play for Android; "
+               "for iPhone and Apple Watch, XC Core is on the App Store."),
         "ar": ("انضم إلى التجربة: XC Core",
                "إزاي تشترك في النسخة التجريبية من XC Core: جوجل بلاي للأندرويد، "
-               "وTestFlight للآيفون."),
+               "وللآيفون وApple Watch هو موجود على App Store."),
     }),
     ("contact", "contact/", {
         "en": ("Contact and support: XC Core",
@@ -143,10 +145,11 @@ T = {
         "version": "App version %s." % APP_VERSION,
         "fine": "© 2026 Tarek Lasheen. No cookies, no analytics, no trackers on this site. "
                 "Google Play and the Google Play logo are trademarks of Google LLC. Apple Watch, "
-                "iPhone and TestFlight are trademarks of Apple Inc. Fonts: "
+                "iPhone and TestFlight are trademarks of Apple Inc.; App Store is a service mark of Apple Inc. Fonts: "
                 "Sora and Cairo (SIL Open Font Licence). Map images in the screenshots: © "
                 "OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).",
         "play_alt": "Get it on Google Play",
+        "appstore_alt": "Download on the App Store",
         "carousel": "Screenshots", "prev": "Previous", "next": "Next",
         "slide": "Screenshot %d of %d", "pause": "Pause", "resume": "Play",
         "notfound": ("Page not found: XC Core", "This page doesn't exist."),
@@ -163,9 +166,10 @@ T = {
         "version": "إصدار التطبيق %s." % APP_VERSION,
         "fine": "© 2026 طارق لاشين. لا ملفات تعريف ارتباط (cookies) ولا تحليلات ولا أدوات "
                 "تتبّع في هذا الموقع. Google Play وشعار Google Play علامتان تجاريتان لشركة "
-                "Google LLC. وApple Watch وiPhone وTestFlight علامات تجارية لشركة Apple Inc. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات "
+                "Google LLC. وApple Watch وiPhone وTestFlight علامات تجارية لشركة Apple Inc.، وApp Store علامة خدمة لشركة Apple Inc. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات "
                 "الشاشة: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).",
         "play_alt": "احصل عليه من Google Play",
+        "appstore_alt": "حمّله من App Store",
         "carousel": "لقطات الشاشة", "prev": "السابق", "next": "التالي",
         "slide": "لقطة %d من %d", "pause": "إيقاف مؤقت", "resume": "تشغيل",
         "notfound": ("الصفحة غير موجودة: XC Core", "هذه الصفحة غير موجودة."),
@@ -320,6 +324,11 @@ def expand(text, lang):
     text = re.sub(r"\{\{icon ([a-z0-9-]+)\}\}", lambda m: icon(m.group(1)), text)
     text = text.replace("{{video}}", video(lang))
     text = text.replace("{{thermal}}", THERMAL)
+    # The App Store badge: Apple's own SVG, unmodified, 48 px high like the
+    # Play badge (its 119.66 x 40 drawing scaled in proportion).
+    text = text.replace("{{appstore}}", (
+        '<a class="badge-appstore" href="%s"><img src="/assets/img/app-store-badge.svg" '
+        'width="144" height="48" alt="%s"></a>' % (APP_STORE, T[lang]["appstore_alt"])))
     text = text.replace("{{play}}", (
         '<a class="badge-play" href="%s" hreflang="%s"><img src="/assets/img/google-play-badge%s.png" '
         'width="160" height="48" alt="%s"></a>' % (PLAY_STORE, lang, "", T[lang]["play_alt"])))
