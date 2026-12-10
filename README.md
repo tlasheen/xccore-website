@@ -19,7 +19,7 @@ This repository holds only the website. The app's code is elsewhere.
 | `index.html`, `*/index.html`, `ar/**`, `404.html`, `sitemap.xml` | **Generated** by `tools/build_site.py`: don't edit them by hand |
 | `assets/css/site.css` | The one stylesheet (light and dark, phones first, logical properties so RTL mirrors) |
 | `assets/js/site.js` | Optional extras: carousel arrows and autoplay (paused on touch, off with reduced motion), the video's teaser and "Play with sound", a one-time suggestion of the Arabic site for Arabic browsers (never a redirect) |
-| `assets/img/` | Screenshots at 9:16 as WebP with JPEG fallbacks (`<name>-320/-640`), the logo's mark, the dusk scene, the topographic pattern (`topo.svg`), the Open Graph image, the Google Play badge |
+| `assets/img/` | Screenshots at 9:16 as WebP with JPEG fallbacks (`<name>-320/-640`), the logo's mark, the dusk scene, the topographic pattern (`topo.svg`), the Open Graph image, the Google Play, App Store and AppGallery badges (each maker's own file, unmodified, 48 px high) |
 | `assets/video/` | The promo video (English and Arabic captions), the teaser, posters and caption tracks |
 | `assets/fonts/` | Sora (subset to Latin) and Cairo (subset to Arabic), both SIL Open Font Licence (`OFL.txt`, `OFL-Cairo.txt`), self-hosted |
 | `tools/` | `build_site.py` (the pages), `make_assets.py` (images and fonts), `make_topo.py` (the contour pattern) |
@@ -106,4 +106,5 @@ python tools/make_assets.py --arabic-font Cairo-Variable.ttf
   not a certified instrument.
 
 © 2026 Tarek Lasheen. Google Play and the Google Play logo are trademarks
-of Google LLC.
+of Google LLC. HUAWEI and AppGallery are trademarks of Huawei Technologies
+Co., Ltd.
