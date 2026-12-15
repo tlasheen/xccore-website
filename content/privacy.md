@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 6 December 2026
+Effective date: 10 December 2026
 
 ---
 
@@ -52,7 +52,7 @@ Effective date: 6 December 2026
 ### Who is responsible
 
 XC Core is made by Tarek Lasheen, Rehab City, Egypt ("we", "us").
-Contact: tlasheen@gmail.com.
+Contact: the contact form at https://xccore.uk/contact/.
 
 ### What the app uses on your phone, and why
 
@@ -82,8 +82,8 @@ All of this is processed **on your phone only** and never sent to us.
 - **Your watch** (only if you use XC Core's watch app; Menu → Settings →
   Sensors and devices → Watches): an **Apple Watch** with an iPhone, a
   **Wear OS watch** with an Android phone (the Google Play version), and
-  later a **Huawei watch** with an Android phone, in a version of XC Core
-  that has its link. What passes between phone and watch, and how, is
+  a **Huawei watch** with an Android phone (the AppGallery version, since
+  1.0.24). What passes between phone and watch, and how, is
   under *What leaves your phone* below. On the watch, XC Core's watch app
   uses the watch's GPS, barometer and motion sensors for the vario, the
   heights and the recording, as the phone app uses the phone's. On an
@@ -102,7 +102,8 @@ All of this is processed **on your phone only** and never sent to us.
   shown on the flight screen and written into the phone's IGC file and
   the flight log (heart-rate graph, maximum and average). With the
   switch off nothing is read, sent or stored. It is never sent to us.
-  Huawei watches: not used for heart rate.
+  Huawei watches: not used for heart rate; XC Core asks Huawei for basic
+  device information only and reads no health data from a Huawei watch.
 - **Sound and headsets:** the app plays the vario's beeps, warnings and
   spoken calls. It checks whether a headset is connected (its type and
   name) to choose the volume for a headset or the phone's speaker, and it
@@ -172,6 +173,9 @@ All of this is processed **on your phone only** and never sent to us.
   they leave your phone only inside a flight file you choose to share.
 - Flights recorded on your watch, if you use one: saved in the flight
   log like your other flights once they come to the phone.
+- The Thermals and Skyways overlay tiles you have looked at (since
+  1.0.24, only with an overlay on), so they show again quickly: kept at
+  most 30 days, then deleted.
 - The external vario you chose, if any: its name and the phone's
   identifier for it, so the app connects to it again. While it is in use,
   its make and model (only for instruments the app knows, otherwise
@@ -293,6 +297,15 @@ only on this device.
   you are looking at, usually near where you are. Your watch's map page
   (since 1.0.20) asks the same map provider for the tiles around you,
   through its own or the phone's connection, with the same details.
+- **Thermals and Skyways overlays** (since 1.0.24), only if you switch
+  them on (Menu → Settings → Screen layout → Map → Overlays; both off by
+  default): tiles from [thermal.kk7.ch](https://thermal.kk7.ch), drawn
+  over the map. It receives map tile requests only, like the map
+  providers above: your IP address, the app's name and the tile asked
+  for, which shows roughly which area you are looking at. **No personal
+  data is sent.** Only the tiles on your screen are asked for; they are
+  never downloaded for offline use, for My Sites, for 3D videos or for
+  your watch.
 - **Offline maps of your sites** (My Sites, since 1.0.21): after you save
   a site, the OpenTopoMap tiles and the terrain within 5 km of it (10,
   20, 30 or 50 km if you choose) are downloaded once, on Wi-Fi unless you
@@ -373,7 +386,7 @@ only on this device.
   the main settings (no names, no routes, no landing point, no device
   addresses). It shows you every file in it first, then opens your
   e-mail app with the zip attached, addressed to XC Core's support
-  address (tlasheen@gmail.com). Nothing is sent until you send that
+  address. Nothing is sent until you send that
   e-mail yourself; we use the report only to find and fix the problem,
   and delete it when it is no longer needed.
 - **Claiming a flight on XContest**, only when you tap Claim on XContest:
@@ -412,7 +425,7 @@ only on this device.
     Play services under Google's privacy policy). The AppGallery
     version, which doesn't use Google services, can't link a Wear OS
     watch.
-  - **Huawei watch** (when its link is in your version), through the
+  - **Huawei watch** (the AppGallery version, since 1.0.24), through the
     Huawei Health app over Bluetooth, not over the internet. Huawei's
     Wear Engine (in Huawei Health) checks with Huawei's servers that XC
     Core is allowed to reach your watch, and uses your watch's name,
@@ -516,7 +529,9 @@ app's release notes.
 
 ### Contact
 
-Tarek Lasheen, Rehab City, Egypt. Email: tlasheen@gmail.com
+Tarek Lasheen, Rehab City, Egypt. Contact: https://xccore.uk/contact/
+
+Messages sent through the contact form are delivered by Web3Forms and used only to reply.
 
 ---
 
@@ -526,7 +541,7 @@ Tarek Lasheen, Rehab City, Egypt. Email: tlasheen@gmail.com
 
 These terms apply to your use of the XC Core app. By using it you accept
 them. XC Core is offered by Tarek Lasheen, Rehab City, Egypt
-(tlasheen@gmail.com).
+(https://xccore.uk/contact/).
 
 ### 2. Safety: a flight aid, not a certified instrument
 
@@ -568,7 +583,8 @@ redistribute the app.
 Maps and terrain come from third parties (map data © OpenStreetMap
 contributors; map style © OpenTopoMap, CC-BY-SA; terrain heights from SRTM
 and other sources through the Terrain Tiles dataset on Amazon Web
-Services). My Sites' wind forecasts come from Open-Meteo (weather data by
+Services; the Thermals and Skyways overlays © thermal.kk7.ch, CC BY-NC-SA
+4.0). My Sites' wind forecasts come from Open-Meteo (weather data by
 Open-Meteo.com, CC BY 4.0, from the weather models named in the app). A
 forecast is not a guarantee: the day colours and alerts only compare the
 forecast with the limits you set; judge the conditions at the site
@@ -614,4 +630,4 @@ protection you have under the mandatory law of the country you live in.
 
 ### 11. Contact
 
-Tarek Lasheen, Rehab City, Egypt. Email: tlasheen@gmail.com
+Tarek Lasheen, Rehab City, Egypt. Contact: https://xccore.uk/contact/

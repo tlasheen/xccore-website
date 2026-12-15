@@ -27,6 +27,7 @@
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -39,7 +40,7 @@
 <li><a href="/ar/">الرئيسية</a></li>
 <li><a href="/ar/features/">المزايا</a></li>
 <li><a href="/ar/watches/">الساعات والحساسات</a></li>
-<li><a href="/ar/beta/">انضم إلى التجربة</a></li>
+<li><a href="/ar/download/">التحميل</a></li>
 <li><a href="/ar/contact/" aria-current="page">تواصل معنا</a></li>
 </ul>
 </nav>
@@ -52,7 +53,7 @@
 <li><a href="/ar/">الرئيسية</a></li>
 <li><a href="/ar/features/">المزايا</a></li>
 <li><a href="/ar/watches/">الساعات والحساسات</a></li>
-<li><a href="/ar/beta/">انضم إلى التجربة</a></li>
+<li><a href="/ar/download/">التحميل</a></li>
 <li><a href="/ar/contact/" aria-current="page">تواصل معنا</a></li>
 </ul></nav>
 <nav class="lang-switch" aria-label="اللغة"><a href="/contact/" hreflang="en" lang="en">English</a><span class="sep" aria-hidden="true">|</span><span lang="ar" aria-current="true">العربية</span></nav>
@@ -67,14 +68,42 @@
 <div class="wrap">
 <span class="eyebrow">تواصل معنا والدعم</span>
 <h1>تحدّث مع الطيار الذي يبنيه.</h1>
-<p class="lead">أسئلة أو أعطال أو أفكار: اكتب إلى <!--email_off--><a href="mailto:tlasheen@gmail.com" dir="ltr">tlasheen@gmail.com</a><!--/email_off-->. يطوّر XC Core طيار ومطوّر واحد، لذا قد يستغرق الرد يومًا أو يومين. يمكنك الكتابة بالعربية.</p>
+<p class="lead">أسئلة أو أعطال أو أفكار: اكتب لنا عبر النموذج أدناه. يطوّر XC Core طيار ومطوّر واحد، لذا قد يستغرق الرد يومًا أو يومين. يمكنك الكتابة بالعربية.</p>
 </div>
 </section>
 
-<div class="narrow section">
-<h2>الإبلاغ عن مشكلة</h2>
-<p><strong>من التطبيق:</strong> افتح <b>القائمة &gt; حول التطبيق &gt; الإبلاغ عن مشكلة في طيران</b>، واختر الرحلة وأضف ملاحظة. يضع التطبيق الرحلة وسجلّها وطراز هاتفك وإصدار التطبيق في ملف واحد، ويفتح رسالة بريد إلى <!--email_off--><a href="mailto:tlasheen@gmail.com" dir="ltr">tlasheen@gmail.com</a><!--/email_off--> لتراجعها وترسلها (وإن لم يكن لديك تطبيق بريد، يمكنك مشاركة الملف بأي طريقة أخرى).</p>
-<p>بالبريد: أخبرنا بطراز هاتفك وإصدار أندرويد أو iOS، وساعتك إن كنت تستخدم واحدة، وإصدار التطبيق (القائمة ← حول التطبيق)، ووضع الطيران، وما حدث. وإذا كان الأمر يخص رحلة، يمكنك إرفاق ملف IGC الخاص بها من سجل الرحلات (فقط إن أردت: فهو يحتوي على مسارك).</p>
+<div class="narrow section" id="write">
+<h2>اكتب لنا</h2>
+<p>اختر <b>دعم فني</b> إذا كانت هناك مشكلة في التطبيق: سيسألك النموذج عن جهازك وإصدار التطبيق وما حدث. نرد على البريد الإلكتروني الذي تكتبه.</p>
+<form class="contact-form" id="contact-form" method="post" action="https://api.web3forms.com/submit"
+ accept-charset="UTF-8" data-ok="شكرًا لك: أُرسلت رسالتك. سنرد عليك بالبريد الإلكتروني، عادةً خلال يوم أو يومين." data-error="عذرًا، تعذّر إرسال الرسالة. حاول مرة أخرى بعد قليل." data-fast="كان ذلك سريعًا جدًا: راجع رسالتك ثم أرسلها مرة أخرى." data-nokey="نموذج التواصل غير متصل بعد. حاول مرة أخرى لاحقًا." data-sending="جارٍ الإرسال…" data-subject="XC Core %s (AR)">
+<input type="hidden" name="access_key" value="c7d8d663-e3cc-4ceb-8e4b-4ce0333be906">
+<input type="hidden" name="subject" value="XC Core contact (AR)">
+<input type="hidden" name="from_name" value="XC Core website">
+<input type="hidden" name="redirect" value="https://xccore.uk/ar/contact/sent/">
+<input type="hidden" name="language" value="ar">
+<fieldset class="kind">
+<legend>موضوع الرسالة</legend>
+<label><input type="radio" name="topic" id="topic-contact" value="Contact" checked> تواصل</label>
+<label><input type="radio" name="topic" id="topic-support" value="Support"> دعم فني</label>
+</fieldset>
+<label class="field">اسمك<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+<label class="field">بريدك الإلكتروني (للرد عليك)<input type="email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></label>
+<div class="support-fields">
+<label class="field">الجهاز<select name="device"><option value="">اختر…</option><option>iPhone</option><option>Android</option><option>هاتف هواوي</option><option>Apple Watch</option><option>ساعة Wear OS</option><option>ساعة هواوي</option></select></label>
+<label class="field">إصدار التطبيق (القائمة ← حول التطبيق)<input type="text" name="app_version" maxlength="40" dir="ltr" placeholder="كما يظهر في التطبيق"></label>
+<label class="field">ماذا حدث؟<textarea name="what_happened" rows="5" maxlength="5000"></textarea></label>
+</div>
+<label class="field">رسالتك<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<label class="trap" aria-hidden="true">اترك هذا المربع فارغًا<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+<p class="actions"><button class="button" type="submit">إرسال</button></p>
+<p class="form-status" role="status" aria-live="polite" hidden></p>
+<p class="note">تُرسل رسالتك عبر Web3Forms، وهي خدمة نماذج ترسلها بالبريد إلى المطوّر. لا يحتفظ هذا الموقع بأي نسخة منها، ولا توجد ملفات تعريف ارتباط ولا أدوات تتبّع. راجع <a href="/ar/privacy/">سياسة الخصوصية</a>.</p>
+</form>
+
+<h2>الإبلاغ عن مشكلة في رحلة</h2>
+<p><strong>من التطبيق:</strong> افتح <b>القائمة &gt; حول التطبيق &gt; الإبلاغ عن مشكلة في طيران</b>، واختر الرحلة وأضف ملاحظة. يضع التطبيق الرحلة وسجلّها وطراز هاتفك وإصدار التطبيق في ملف واحد، ويفتح رسالة بريد إلى المطوّر لتراجعها وترسلها (وإن لم يكن لديك تطبيق بريد، يمكنك مشاركة الملف بأي طريقة أخرى).</p>
+<p>في النموذج: أخبرنا بطراز هاتفك وإصدار أندرويد أو iOS، وساعتك إن كنت تستخدم واحدة، وإصدار التطبيق (القائمة ← حول التطبيق)، ووضع الطيران، وما حدث.</p>
 
 <h2>أسئلة شائعة</h2>
 
@@ -85,8 +114,8 @@
 
 <details>
 <summary>على أي هواتف يعمل؟</summary>
-<div><p>أندرويد 7.0 أو أحدث مع GPS (على Google Play: اختبار مغلق)، وآيفون بنظام iOS 15 أو أحدث (متاح على App Store). يُنصح بشدة بوجود بارومتر، ودونه يعمل الفاريو على GPS وحده بشكل أبطأ. ولهواتف هواوي بلا خدمات Google، XC Core متاح على متجر AppGallery.</p>
-<p class="store-badge"><a class="badge-appstore" href="https://apps.apple.com/app/id6838598537"><img src="/assets/img/app-store-badge.svg" width="144" height="48" alt="حمّله من App Store"></a><a class="badge-appgallery" href="https://appgallery.huawei.com/app/C119979519" target="_blank" rel="noopener"><img src="/assets/img/appgallery-badge.png" width="160" height="48" alt="استكشفه على AppGallery"></a></p></div>
+<div><p>أندرويد 7.0 أو أحدث مع GPS (متاح على Google Play)، وآيفون بنظام iOS 15 أو أحدث (متاح على App Store). يُنصح بشدة بوجود بارومتر، ودونه يعمل الفاريو على GPS وحده بشكل أبطأ. ولهواتف هواوي بلا خدمات Google، XC Core متاح على متجر AppGallery.</p>
+<p class="store-badge"><a class="badge-play" href="https://play.google.com/store/apps/details?id=com.tarek.xccore" hreflang="ar"><img src="/assets/img/google-play-badge.png" width="160" height="48" alt="احصل عليه من Google Play"></a><a class="badge-appstore" href="https://apps.apple.com/app/id6838598537"><img src="/assets/img/app-store-badge.svg" width="144" height="48" alt="حمّله من App Store"></a><a class="badge-appgallery" href="https://appgallery.huawei.com/app/C119979519" target="_blank" rel="noopener"><img src="/assets/img/appgallery-badge.png" width="160" height="48" alt="استكشفه على AppGallery"></a></p></div>
 </details>
 
 <details>
@@ -101,12 +130,12 @@
 
 <details>
 <summary>هل يمكنني إرسال رحلاتي إلى XContest؟</summary>
-<div><p>نعم، يمكنك إرسال رحلاتك إلى XContest مباشرةً من التطبيق: سجّل الدخول مرة، ثم اضغط Claim على الرحلة. أو شارك ملف IGC. ملفات XC Core غير موقّعة بعد (بلا سجل G)، لذا يقبلها XContest لكنه يمنحها 0 نقطة حاليًا.</p></div>
+<div><p>نعم، يمكنك إرسال رحلاتك إلى XContest مباشرةً من التطبيق: سجّل الدخول مرة، ثم اضغط Claim على الرحلة. أو شارك ملف IGC. تُوقَّع الرحلات على الهاتف، فيستطيع XContest التحقق من أنها لم تُعدَّل.</p></div>
 </details>
 
 <details>
 <summary>هل يمكنني استخدام ساعتي أو جهاز الفاريو عبر البلوتوث؟</summary>
-<div><p>Apple Watch: نعم، تأتي مع تطبيق الآيفون على App Store. Wear OS: مبني، وبانتظار أول اختبار على ساعة حقيقية (مع نسخة Google Play). ساعات هواوي بانتظار إذن هواوي. أجهزة الفاريو عبر البلوتوث: نعم، قيد الاختبار، بدءًا بـ Stodeus UltraBip. انظر <a href="/ar/watches/">الساعات والحساسات</a>.</p></div>
+<div><p>Apple Watch: نعم، تأتي مع تطبيق الآيفون على App Store. Wear OS: نعم، من Google Play، مع نسخة Google Play من تطبيق الهاتف. ساعات هواوي الرياضية ("Sports watch") مثل Watch GT 6: نعم، من AppGallery، مع نسخة AppGallery من تطبيق الهاتف. أجهزة الفاريو عبر البلوتوث: نعم، قيد الاختبار، بدءًا بـ Stodeus UltraBip. انظر <a href="/ar/watches/">الساعات والحساسات</a>.</p></div>
 </details>
 
 <details>
@@ -135,9 +164,9 @@
 <nav class="lang-switch" aria-label="اللغة"><a href="/contact/" hreflang="en" lang="en">English</a><span class="sep" aria-hidden="true">|</span><span lang="ar" aria-current="true">العربية</span></nav>
 </div>
 <p class="safety">XC Core أداة مساعدة في الطيران، وليس جهازًا معتمدًا. قراءاته واقتراحاته قد تخطئ: راقب ما حولك، وطِر في حدود مهاراتك، واتخذ قراراتك بنفسك.</p>
-<p class="support">الدعم: <!--email_off--><a href="mailto:tlasheen@gmail.com" dir="ltr">tlasheen@gmail.com</a><!--/email_off--></p>
-<ul><li><a href="/ar/features/">المزايا</a></li><li><a href="/ar/watches/">الساعات والحساسات</a></li><li><a href="/ar/beta/">انضم إلى التجربة</a></li><li><a href="/ar/contact/">تواصل معنا</a></li><li><a href="/ar/privacy/">سياسة الخصوصية والشروط</a></li></ul>
-<p class="fine">إصدار التطبيق 1.0.19. © 2026 طارق لاشين. لا ملفات تعريف ارتباط (cookies) ولا تحليلات ولا أدوات تتبّع في هذا الموقع. Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC. وApple Watch وiPhone وTestFlight علامات تجارية لشركة Apple Inc.، وApp Store علامة خدمة لشركة Apple Inc.، وHUAWEI وAppGallery علامتان تجاريتان لشركة Huawei Technologies Co., Ltd. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات الشاشة: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).</p>
+<p class="support">أسئلة أو مشكلة؟ <a href="/ar/contact/">اكتب لنا</a></p>
+<ul><li><a href="/ar/features/">المزايا</a></li><li><a href="/ar/watches/">الساعات والحساسات</a></li><li><a href="/ar/download/">التحميل</a></li><li><a href="/ar/contact/">تواصل معنا</a></li><li><a href="/ar/privacy/">سياسة الخصوصية والشروط</a></li></ul>
+<p class="fine">© 2026 طارق لاشين. لا ملفات تعريف ارتباط (cookies) ولا تحليلات ولا أدوات تتبّع في هذا الموقع. Google Play وشعار Google Play علامتان تجاريتان لشركة Google LLC. وApple Watch وiPhone علامتان تجاريتان لشركة Apple Inc.، وApp Store علامة خدمة لشركة Apple Inc.، وHUAWEI وAppGallery علامتان تجاريتان لشركة Huawei Technologies Co., Ltd. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات الشاشة: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).</p>
 </div>
 </footer>
 </body>

@@ -26,6 +26,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +39,7 @@
 <li><a href="/">Home</a></li>
 <li><a href="/features/">Features</a></li>
 <li><a href="/watches/">Watches &amp; sensors</a></li>
-<li><a href="/beta/">Join the beta</a></li>
+<li><a href="/download/">Download</a></li>
 <li><a href="/contact/" aria-current="page">Contact</a></li>
 </ul>
 </nav>
@@ -51,7 +52,7 @@
 <li><a href="/">Home</a></li>
 <li><a href="/features/">Features</a></li>
 <li><a href="/watches/">Watches &amp; sensors</a></li>
-<li><a href="/beta/">Join the beta</a></li>
+<li><a href="/download/">Download</a></li>
 <li><a href="/contact/" aria-current="page">Contact</a></li>
 </ul></nav>
 <nav class="lang-switch" aria-label="Language"><span lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true">|</span><a href="/ar/contact/" hreflang="ar" lang="ar">العربية</a></nav>
@@ -66,14 +67,42 @@
 <div class="wrap">
 <span class="eyebrow">Contact &amp; support</span>
 <h1>Talk to the pilot who builds it.</h1>
-<p class="lead">Questions, bugs or ideas: write to <!--email_off--><a href="mailto:tlasheen@gmail.com">tlasheen@gmail.com</a><!--/email_off-->. XC Core is made by one pilot-developer, so replies can take a day or two.</p>
+<p class="lead">Questions, bugs or ideas: write to us with the form below. XC Core is made by one pilot-developer, so replies can take a day or two.</p>
 </div>
 </section>
 
-<div class="narrow section">
-<h2>Reporting a problem</h2>
-<p><strong>From the app:</strong> open <b>Menu &gt; About &gt; Report a problem with a flight</b>, pick the flight and add a note. The app puts the flight, its log, your phone's model and the app's version in one file and opens an email to <!--email_off--><a href="mailto:tlasheen@gmail.com">tlasheen@gmail.com</a><!--/email_off--> for you to check and send (without an email app, you can share the file any other way).</p>
-<p>By email: tell us your phone's model and its Android or iOS version, your watch if you use one, the app's version (Menu → About), the flight mode, and what happened. If it's about a flight, you can attach its IGC file from the flight log (only if you want to: it contains your track).</p>
+<div class="narrow section" id="write">
+<h2>Write to us</h2>
+<p>Choose <b>Support</b> for a problem with the app: it asks for your device, the app's version and what happened. We reply to the email address you give.</p>
+<form class="contact-form" id="contact-form" method="post" action="https://api.web3forms.com/submit"
+ accept-charset="UTF-8" data-ok="Thank you: your message was sent. We&#x27;ll reply by email, usually within a day or two." data-error="Sorry, the message couldn&#x27;t be sent. Please try again in a moment." data-fast="That was very quick: please check your message, then send it again." data-nokey="The contact form isn&#x27;t connected yet. Please try again later." data-sending="Sending…" data-subject="XC Core %s">
+<input type="hidden" name="access_key" value="c7d8d663-e3cc-4ceb-8e4b-4ce0333be906">
+<input type="hidden" name="subject" value="XC Core contact">
+<input type="hidden" name="from_name" value="XC Core website">
+<input type="hidden" name="redirect" value="https://xccore.uk/contact/sent/">
+<input type="hidden" name="language" value="en">
+<fieldset class="kind">
+<legend>What is it about?</legend>
+<label><input type="radio" name="topic" id="topic-contact" value="Contact" checked> Contact</label>
+<label><input type="radio" name="topic" id="topic-support" value="Support"> Support</label>
+</fieldset>
+<label class="field">Your name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+<label class="field">Your email (for our reply)<input type="email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></label>
+<div class="support-fields">
+<label class="field">Device<select name="device"><option value="">Choose…</option><option>iPhone</option><option>Android</option><option>Huawei phone</option><option>Apple Watch</option><option>Wear OS watch</option><option>Huawei watch</option></select></label>
+<label class="field">App version (Menu → About)<input type="text" name="app_version" maxlength="40" dir="ltr" placeholder="e.g. as shown in the app"></label>
+<label class="field">What happened?<textarea name="what_happened" rows="5" maxlength="5000"></textarea></label>
+</div>
+<label class="field">Your message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<label class="trap" aria-hidden="true">Leave this box unticked<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+<p class="actions"><button class="button" type="submit">Send</button></p>
+<p class="form-status" role="status" aria-live="polite" hidden></p>
+<p class="note">Your message goes through Web3Forms, a form service that emails it to the developer. This site keeps no copy, and there are no cookies or trackers. See the <a href="/privacy/">privacy policy</a>.</p>
+</form>
+
+<h2>Reporting a problem with a flight</h2>
+<p><strong>From the app:</strong> open <b>Menu &gt; About &gt; Report a problem with a flight</b>, pick the flight and add a note. The app puts the flight, its log, your phone's model and the app's version in one file and opens an email to the developer for you to check and send (without an email app, you can share the file any other way).</p>
+<p>In the form: tell us your phone's model and its Android or iOS version, your watch if you use one, the app's version (Menu → About), the flight mode, and what happened.</p>
 
 <h2>Questions</h2>
 
@@ -84,8 +113,8 @@
 
 <details>
 <summary>Which phones does it run on?</summary>
-<div><p>Android 7.0 or later with GPS (Google Play: closed testing), and iPhone with iOS 15 or later (on the App Store). A barometer is strongly recommended; without one the vario works on GPS alone, more slowly. For Huawei phones without Google services, XC Core is on AppGallery.</p>
-<p class="store-badge"><a class="badge-appstore" href="https://apps.apple.com/app/id6838598537"><img src="/assets/img/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a><a class="badge-appgallery" href="https://appgallery.huawei.com/app/C119979519" target="_blank" rel="noopener"><img src="/assets/img/appgallery-badge.png" width="160" height="48" alt="Explore it on AppGallery"></a></p></div>
+<div><p>Android 7.0 or later with GPS (on Google Play), and iPhone with iOS 15 or later (on the App Store). A barometer is strongly recommended; without one the vario works on GPS alone, more slowly. For Huawei phones without Google services, XC Core is on AppGallery.</p>
+<p class="store-badge"><a class="badge-play" href="https://play.google.com/store/apps/details?id=com.tarek.xccore" hreflang="en"><img src="/assets/img/google-play-badge.png" width="160" height="48" alt="Get it on Google Play"></a><a class="badge-appstore" href="https://apps.apple.com/app/id6838598537"><img src="/assets/img/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a><a class="badge-appgallery" href="https://appgallery.huawei.com/app/C119979519" target="_blank" rel="noopener"><img src="/assets/img/appgallery-badge.png" width="160" height="48" alt="Explore it on AppGallery"></a></p></div>
 </details>
 
 <details>
@@ -100,12 +129,12 @@
 
 <details>
 <summary>Can I send my flights to XContest?</summary>
-<div><p>Yes, you can claim flights on XContest straight from the app: log in once, then tap Claim on the flight. Or share the IGC file. XC Core's files aren't signed yet (no G record), so XContest accepts them but scores them at 0 points for now.</p></div>
+<div><p>Yes, you can claim flights on XContest straight from the app: log in once, then tap Claim on the flight. Or share the IGC file. Flights are signed on the phone, so XContest can verify they weren't edited.</p></div>
 </details>
 
 <details>
 <summary>Can I use my watch or Bluetooth vario?</summary>
-<div><p>Apple Watch: yes, it comes with the iPhone app on the App Store. Wear OS: built, waiting for its first test on a real watch (with the Google Play version). Huawei watches wait for Huawei's permission. Bluetooth varios: yes, in testing, starting with the Stodeus UltraBip. See <a href="/watches/">watches and sensors</a>.</p></div>
+<div><p>Apple Watch: yes, it comes with the iPhone app on the App Store. Wear OS: yes, from Google Play, with the Google Play version of the phone app. Huawei "Sports watch" wearables such as the Watch GT 6: yes, from AppGallery, with the AppGallery version of the phone app. Bluetooth varios: yes, in testing, starting with the Stodeus UltraBip. See <a href="/watches/">watches and sensors</a>.</p></div>
 </details>
 
 <details>
@@ -134,9 +163,9 @@
 <nav class="lang-switch" aria-label="Language"><span lang="en" aria-current="true">English</span><span class="sep" aria-hidden="true">|</span><a href="/ar/contact/" hreflang="ar" lang="ar">العربية</a></nav>
 </div>
 <p class="safety">XC Core is a flight aid, not a certified instrument. Its readings and suggestions can be wrong: keep watch outside, fly within your skills and make your own decisions.</p>
-<p class="support">Support: <!--email_off--><a href="mailto:tlasheen@gmail.com" dir="ltr">tlasheen@gmail.com</a><!--/email_off--></p>
-<ul><li><a href="/features/">Features</a></li><li><a href="/watches/">Watches &amp; sensors</a></li><li><a href="/beta/">Join the beta</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy and terms</a></li></ul>
-<p class="fine">App version 1.0.19. © 2026 Tarek Lasheen. No cookies, no analytics, no trackers on this site. Google Play and the Google Play logo are trademarks of Google LLC. Apple Watch, iPhone and TestFlight are trademarks of Apple Inc.; App Store is a service mark of Apple Inc. HUAWEI and AppGallery are trademarks of Huawei Technologies Co., Ltd. Fonts: Sora and Cairo (SIL Open Font Licence). Map images in the screenshots: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).</p>
+<p class="support">Questions or a problem? <a href="/contact/">Write to us</a></p>
+<ul><li><a href="/features/">Features</a></li><li><a href="/watches/">Watches &amp; sensors</a></li><li><a href="/download/">Download</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy and terms</a></li></ul>
+<p class="fine">© 2026 Tarek Lasheen. No cookies, no analytics, no trackers on this site. Google Play and the Google Play logo are trademarks of Google LLC. Apple Watch and iPhone are trademarks of Apple Inc.; App Store is a service mark of Apple Inc. HUAWEI and AppGallery are trademarks of Huawei Technologies Co., Ltd. Fonts: Sora and Cairo (SIL Open Font Licence). Map images in the screenshots: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).</p>
 </div>
 </footer>
 </body>

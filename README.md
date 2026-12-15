@@ -24,15 +24,25 @@ This repository holds only the website. The app's code is elsewhere.
 | `assets/fonts/` | Sora (subset to Latin) and Cairo (subset to Arabic), both SIL Open Font Licence (`OFL.txt`, `OFL-Cairo.txt`), self-hosted |
 | `tools/` | `build_site.py` (the pages), `make_assets.py` (images and fonts), `make_topo.py` (the contour pattern) |
 
-## Email links and Cloudflare
+## Contact form, no email address (2026-12-15)
 
-The site is served through Cloudflare, whose "email address obfuscation"
-rewrites `mailto:` links to `/cdn-cgi/l/email-protection#...`; that only
-works with a Cloudflare script and answers 404 without it (the broken
-Contact page of 2026-12-02). The build wraps every `mailto:` link in
-`<!--email_off-->...<!--/email_off-->`, which Cloudflare leaves alone, and
-every page's footer shows the support address. The contact page carries
-no script at all.
+No page shows an email address or an app version: `--check` fails on
+either (the privacy page drops the policy's "since 1.0.x" notes as it is
+built). People write through the form on `/contact/` (and `/ar/contact/`):
+Contact or Support (Support adds the device, the app's version and what
+happened), name, email and message. It posts to **Web3Forms**, which
+emails each message to the developer; the site keeps nothing. The
+access key is `WEB3FORMS_ACCESS_KEY` in `tools/build_site.py` (public by
+design: Web3Forms puts it in the page; it holds no email address). The
+email's subject is "XC Core contact" or "XC Core support", with "(AR)"
+from the Arabic page (without JavaScript always "XC Core contact"; the
+topic field still says which). Spam: a hidden `botcheck` box, and
+`assets/js/contact.js` refuses a message sent within 4 seconds of opening
+the page. Without JavaScript the form still posts and lands on
+`/contact/sent/`. The site is GitHub Pages behind Cloudflare (DNS), not
+Cloudflare Pages or Netlify, so neither's forms are available.
+
+The old `/beta/` addresses send visitors on to `/download/` (`REDIRECTS`).
 
 ## Changing the site
 
@@ -61,10 +71,6 @@ then translate the changes into `content/ar/privacy.md` and run
 `python tools/build_site.py --arabic-policy-done`. Until then `--check`
 fails. Commit the content and the generated pages.
 
-**The testers' Google Group:** set `GOOGLE_GROUP_URL` in
-`tools/build_site.py`, run the build and commit. Until then the beta page
-asks testers to email.
-
 **Screenshots** (Pillow): take them with the app at exactly 9:16
 (`adb shell wm size 1080x1920`, then `wm size reset`), name them
 `<name>.png` and run
@@ -85,9 +91,6 @@ The pages use **slots** (`SCREENS` in `tools/build_site.py`):
 slide) for a new slot. The build lists the slots still waiting. Once all
 are in, delete the stand-ins' files and the column.
 
-**App version:** `APP_VERSION` in `tools/build_site.py`, shown in every
-footer; change it with each release.
-
 **Fonts** (fontTools and brotli):
 
 ```sh
@@ -99,7 +102,8 @@ python tools/make_assets.py --arabic-font Cairo-Variable.ttf
 
 - Claim only what the released app does; mark what is being built or
   tested as such.
-- No trackers, analytics, cookies or third-party requests.
+- No trackers, analytics, cookies or third-party requests (the contact
+  form sends to Web3Forms only when someone presses Send).
 - Nothing from the app's code, keys, secrets or pilots' flight files.
   Screenshots and the video come from the app's generated demo flight.
 - The safety note stays in every page's footer: XC Core is a flight aid,

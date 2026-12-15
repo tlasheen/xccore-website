@@ -24,12 +24,14 @@ Tokens in the content files:
                                       one slide a line: NAME | CAPTION | ALT
   {{icon NAME}}                       a small inline icon
   {{video}}                           the video block (if assets/video has it)
-  {{appstore}} {{appgallery}} {{play}} {{opt_in}} {{store}} {{email}} {{version}} {{group_en}}..{{/group_en}}
+  {{appstore}} {{appgallery}} {{play}} {{badges}} {{store}}
+  {{contact_form}}                    the contact form (the contact page)
 
 Screenshots go by slot (SCREENS below): a slot without its own image
 shows its old stand-in, or nothing.
 
-The testers' Google Group: set GOOGLE_GROUP_URL below and run again.
+No page shows an email address or an app version (2026-12-15): people
+write through the contact form, and --check fails on either.
 """
 
 import hashlib
@@ -43,19 +45,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content")
 SITE = "https://xccore.uk"
 
-# The testers' Google Group. Empty until the pilot fills it in: the beta
-# page then asks testers to email instead.
-GOOGLE_GROUP_URL = ""
-PLAY_OPT_IN = "https://play.google.com/apps/testing/com.tarek.xccore"
 PLAY_STORE = "https://play.google.com/store/apps/details?id=com.tarek.xccore"
 # XC Core on Apple's App Store (iPhone and Apple Watch).
 APP_STORE = "https://apps.apple.com/app/id6838598537"
 # XC Core on Huawei AppGallery (Huawei phones without Google services).
 APPGALLERY = "https://appgallery.huawei.com/app/C119979519"
-EMAIL = "tlasheen@gmail.com"
 
-# The app version the site describes, shown in every page's footer.
-APP_VERSION = "1.0.19"
+# The contact form sends through Web3Forms (https://web3forms.com), which
+# emails each message to the developer and keeps no copy on this site.
+# The access key is public by design (it only lets a form send to the
+# address it was made for), so it may sit in this public repository.
+# While it is empty the form says it can't send.
+WEB3FORMS_ACCESS_KEY = "c7d8d663-e3cc-4ceb-8e4b-4ce0333be906"
+WEB3FORMS_URL = "https://api.web3forms.com/submit"
 
 # The screenshot slots (assets/img/<slot>-320/-640 .webp/.jpg, made by
 # tools/make_assets.py --screens). Until a slot's own screenshot is there,
@@ -108,20 +110,23 @@ PAGES = [
                "XC Core على Apple Watch وWear OS، وبقية الساعات، وأجهزة الفاريو "
                "الخارجية عبر البلوتوث، والهواتف التي يعمل عليها."),
     }),
-    ("beta", "beta/", {
-        "en": ("Join the beta: XC Core",
-               "How to join XC Core's beta: closed testing on Google Play for Android; "
-               "for iPhone and Apple Watch, XC Core is on the App Store, and for Huawei "
-               "phones on AppGallery."),
-        "ar": ("انضم إلى التجربة: XC Core",
-               "إزاي تشترك في النسخة التجريبية من XC Core: جوجل بلاي للأندرويد، "
-               "وللآيفون وApple Watch هو موجود على App Store، ولموبايلات هواوي على AppGallery."),
+    ("download", "download/", {
+        "en": ("Download: XC Core",
+               "Get XC Core: Google Play for Android phones and Wear OS watches, the App "
+               "Store for iPhone and Apple Watch, AppGallery for Huawei phones and watches."),
+        "ar": ("التحميل: XC Core",
+               "حمّل XC Core: من Google Play لهواتف أندرويد وساعات Wear OS، ومن App Store "
+               "للآيفون وApple Watch، ومن AppGallery لهواتف هواوي وساعاتها."),
     }),
     ("contact", "contact/", {
         "en": ("Contact and support: XC Core",
                "Contact XC Core's developer, and answers to common questions."),
         "ar": ("تواصل معنا: XC Core",
                "تواصل مع مطوّر XC Core، وإجابات عن الأسئلة الشائعة."),
+    }),
+    ("sent", "contact/sent/", {
+        "en": ("Message sent: XC Core", "Your message to XC Core was sent."),
+        "ar": ("أُرسلت الرسالة: XC Core", "أُرسلت رسالتك إلى XC Core."),
     }),
     ("privacy", "privacy/", {
         "en": ("Privacy policy and terms: XC Core",
@@ -133,22 +138,29 @@ PAGES = [
     }),
 ]
 
-NAV = ["home", "features", "watches", "beta", "contact"]
+NAV = ["home", "features", "watches", "download", "contact"]
+
+# Pages left out of the footer and the sitemap (the contact form's
+# answer without JavaScript).
+UNLISTED = {"sent"}
+
+# Old addresses kept working: each sends the visitor on to the new page.
+REDIRECTS = {"beta/": "download/"}
 
 T = {
     "en": {
         "dir": "ltr", "root": "/", "name": "English",
         "nav": {"home": "Home", "features": "Features", "watches": "Watches & sensors",
-                "beta": "Join the beta", "contact": "Contact", "privacy": "Privacy policy and terms"},
+                "download": "Download", "contact": "Contact", "privacy": "Privacy policy and terms"},
         "skip": "Skip to content", "menu": "Menu", "main_nav": "Main",
-        "lang_nav": "Language", "support": "Support:",
+        "lang_nav": "Language", "support": "Questions or a problem?",
+        "support_link": "Write to us",
         "safety": "XC Core is a flight aid, not a certified instrument. Its readings and "
                   "suggestions can be wrong: keep watch outside, fly within your skills "
                   "and make your own decisions.",
-        "version": "App version %s." % APP_VERSION,
         "fine": "© 2026 Tarek Lasheen. No cookies, no analytics, no trackers on this site. "
-                "Google Play and the Google Play logo are trademarks of Google LLC. Apple Watch, "
-                "iPhone and TestFlight are trademarks of Apple Inc.; App Store is a service mark of Apple Inc. "
+                "Google Play and the Google Play logo are trademarks of Google LLC. Apple Watch "
+                "and iPhone are trademarks of Apple Inc.; App Store is a service mark of Apple Inc. "
                 "HUAWEI and AppGallery are trademarks of Huawei Technologies Co., Ltd. Fonts: "
                 "Sora and Cairo (SIL Open Font Licence). Map images in the screenshots: © "
                 "OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).",
@@ -162,16 +174,16 @@ T = {
     "ar": {
         "dir": "rtl", "root": "/ar/", "name": "العربية",
         "nav": {"home": "الرئيسية", "features": "المزايا", "watches": "الساعات والحساسات",
-                "beta": "انضم إلى التجربة", "contact": "تواصل معنا",
+                "download": "التحميل", "contact": "تواصل معنا",
                 "privacy": "سياسة الخصوصية والشروط"},
         "skip": "انتقل إلى المحتوى", "menu": "القائمة", "main_nav": "القائمة الرئيسية",
-        "lang_nav": "اللغة", "support": "الدعم:",
+        "lang_nav": "اللغة", "support": "أسئلة أو مشكلة؟",
+        "support_link": "اكتب لنا",
         "safety": "XC Core أداة مساعدة في الطيران، وليس جهازًا معتمدًا. قراءاته واقتراحاته "
                   "قد تخطئ: راقب ما حولك، وطِر في حدود مهاراتك، واتخذ قراراتك بنفسك.",
-        "version": "إصدار التطبيق %s." % APP_VERSION,
         "fine": "© 2026 طارق لاشين. لا ملفات تعريف ارتباط (cookies) ولا تحليلات ولا أدوات "
                 "تتبّع في هذا الموقع. Google Play وشعار Google Play علامتان تجاريتان لشركة "
-                "Google LLC. وApple Watch وiPhone وTestFlight علامات تجارية لشركة Apple Inc.، وApp Store علامة خدمة لشركة Apple Inc.، وHUAWEI وAppGallery علامتان تجاريتان لشركة Huawei Technologies Co., Ltd. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات "
+                "Google LLC. وApple Watch وiPhone علامتان تجاريتان لشركة Apple Inc.، وApp Store علامة خدمة لشركة Apple Inc.، وHUAWEI وAppGallery علامتان تجاريتان لشركة Huawei Technologies Co., Ltd. الخطوط: Sora وCairo (رخصة SIL المفتوحة). صور الخرائط في لقطات "
                 "الشاشة: © OpenStreetMap contributors, SRTM, OpenTopoMap (CC-BY-SA).",
         "play_alt": "احصل عليه من Google Play",
         "appstore_alt": "حمّله من App Store",
@@ -330,6 +342,8 @@ def expand(text, lang):
     text = re.sub(r"\{\{icon ([a-z0-9-]+)\}\}", lambda m: icon(m.group(1)), text)
     text = text.replace("{{video}}", video(lang))
     text = text.replace("{{thermal}}", THERMAL)
+    # All three stores, in one row.
+    text = text.replace("{{badges}}", "{{play}}{{appstore}}{{appgallery}}")
     # The App Store badge: Apple's own SVG, unmodified, 48 px high like the
     # Play badge (its 119.66 x 40 drawing scaled in proportion).
     text = text.replace("{{appstore}}", (
@@ -344,21 +358,103 @@ def expand(text, lang):
     text = text.replace("{{play}}", (
         '<a class="badge-play" href="%s" hreflang="%s"><img src="/assets/img/google-play-badge%s.png" '
         'width="160" height="48" alt="%s"></a>' % (PLAY_STORE, lang, "", T[lang]["play_alt"])))
-    text = text.replace("{{opt_in}}", PLAY_OPT_IN)
     text = text.replace("{{store}}", PLAY_STORE)
-    text = text.replace("{{email}}", EMAIL)
-    text = text.replace("{{version}}", APP_VERSION)
+    text = text.replace("{{contact_form}}", contact_form(lang))
     # A phone slot still empty: no empty frame beside the text.
     text = re.sub(r'<div class="phone-wrap[^"]*"></div>\s?', "", text)
-    if GOOGLE_GROUP_URL:
-        msg = {"en": "Join the testers' Google Group:",
-               "ar": "ادخل جروب المختبرين على Google Groups:"}[lang]
-        text = re.sub(r"\{\{group_%s\}\}.*?\{\{/group_%s\}\}" % (lang, lang),
-                      lambda m: '%s <a class="link-box" href="%s">%s</a>'
-                      % (msg, GOOGLE_GROUP_URL, GOOGLE_GROUP_URL), text, flags=re.S)
-    else:
-        text = re.sub(r"\{\{/?group_(en|ar)\}\}", "", text)
     return text
+
+
+# The contact form's words.
+FORM = {
+    "en": {
+        "kind": "What is it about?", "contact": "Contact", "support": "Support",
+        "name": "Your name", "email": "Your email (for our reply)",
+        "device": "Device", "choose": "Choose…",
+        "devices": ["iPhone", "Android", "Huawei phone", "Apple Watch", "Wear OS watch",
+                    "Huawei watch"],
+        "version": "App version (Menu → About)", "version_hint": "e.g. as shown in the app",
+        "happened": "What happened?", "message": "Your message",
+        "send": "Send",
+        "sending": "Sending…",
+        "ok": "Thank you: your message was sent. We'll reply by email, usually within a day or two.",
+        "error": "Sorry, the message couldn't be sent. Please try again in a moment.",
+        "fast": "That was very quick: please check your message, then send it again.",
+        "nokey": "The contact form isn't connected yet. Please try again later.",
+        "trap": "Leave this box unticked",
+        "note": "Your message goes through Web3Forms, a form service that emails it to the "
+                "developer. This site keeps no copy, and there are no cookies or trackers. "
+                "See the <a href=\"/privacy/\">privacy policy</a>.",
+        # The email's subject: %s is the topic, "contact" or "support".
+        "subject": "XC Core %s",
+    },
+    "ar": {
+        "kind": "موضوع الرسالة", "contact": "تواصل", "support": "دعم فني",
+        "name": "اسمك", "email": "بريدك الإلكتروني (للرد عليك)",
+        "device": "الجهاز", "choose": "اختر…",
+        "devices": ["iPhone", "Android", "هاتف هواوي", "Apple Watch", "ساعة Wear OS",
+                    "ساعة هواوي"],
+        "version": "إصدار التطبيق (القائمة ← حول التطبيق)", "version_hint": "كما يظهر في التطبيق",
+        "happened": "ماذا حدث؟", "message": "رسالتك",
+        "send": "إرسال",
+        "sending": "جارٍ الإرسال…",
+        "ok": "شكرًا لك: أُرسلت رسالتك. سنرد عليك بالبريد الإلكتروني، عادةً خلال يوم أو يومين.",
+        "error": "عذرًا، تعذّر إرسال الرسالة. حاول مرة أخرى بعد قليل.",
+        "fast": "كان ذلك سريعًا جدًا: راجع رسالتك ثم أرسلها مرة أخرى.",
+        "nokey": "نموذج التواصل غير متصل بعد. حاول مرة أخرى لاحقًا.",
+        "trap": "اترك هذا المربع فارغًا",
+        "note": "تُرسل رسالتك عبر Web3Forms، وهي خدمة نماذج ترسلها بالبريد إلى المطوّر. لا يحتفظ "
+                "هذا الموقع بأي نسخة منها، ولا توجد ملفات تعريف ارتباط ولا أدوات تتبّع. راجع "
+                "<a href=\"/ar/privacy/\">سياسة الخصوصية</a>.",
+        "subject": "XC Core %s (AR)",
+    },
+}
+
+
+def contact_form(lang):
+    """The contact form: Contact or Support (Support adds the device, the
+    app's version and what happened), name, email and message. It posts
+    to Web3Forms; without JavaScript the browser then lands on the "sent"
+    page. contact.js adds the minimum time on the page and the answer in
+    place. A hidden box (botcheck) catches robots that fill everything."""
+    f = FORM[lang]
+    root = T[lang]["root"]
+    devices = "".join('<option>%s</option>' % html.escape(d) for d in f["devices"])
+    return """<form class="contact-form" id="contact-form" method="post" action="{url}"
+ accept-charset="UTF-8" data-ok="{ok}" data-error="{error}" data-fast="{fast}" data-nokey="{nokey}" data-sending="{sending}" data-subject="{subject}">
+<input type="hidden" name="access_key" value="{key}">
+<input type="hidden" name="subject" value="{subject_plain}">
+<input type="hidden" name="from_name" value="XC Core website">
+<input type="hidden" name="redirect" value="{site}{root}contact/sent/">
+<input type="hidden" name="language" value="{lang}">
+<fieldset class="kind">
+<legend>{kind}</legend>
+<label><input type="radio" name="topic" id="topic-contact" value="Contact" checked> {contact}</label>
+<label><input type="radio" name="topic" id="topic-support" value="Support"> {support}</label>
+</fieldset>
+<label class="field">{name}<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+<label class="field">{email}<input type="email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></label>
+<div class="support-fields">
+<label class="field">{device}<select name="device"><option value="">{choose}</option>{devices}</select></label>
+<label class="field">{version}<input type="text" name="app_version" maxlength="40" dir="ltr" placeholder="{version_hint}"></label>
+<label class="field">{happened}<textarea name="what_happened" rows="5" maxlength="5000"></textarea></label>
+</div>
+<label class="field">{message}<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+<label class="trap" aria-hidden="true">{trap}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+<p class="actions"><button class="button" type="submit">{send}</button></p>
+<p class="form-status" role="status" aria-live="polite" hidden></p>
+<p class="note">{note}</p>
+</form>""".format(
+        url=WEB3FORMS_URL, key=html.escape(WEB3FORMS_ACCESS_KEY, quote=True), site=SITE,
+        root=root, lang=lang, kind=f["kind"], contact=f["contact"], support=f["support"],
+        name=f["name"], email=f["email"], device=f["device"], choose=f["choose"],
+        devices=devices, version=f["version"], version_hint=html.escape(f["version_hint"], quote=True),
+        happened=f["happened"], message=f["message"], trap=f["trap"], send=f["send"],
+        note=f["note"], ok=html.escape(f["ok"], quote=True),
+        error=html.escape(f["error"], quote=True), fast=html.escape(f["fast"], quote=True),
+        nokey=html.escape(f["nokey"], quote=True), sending=html.escape(f["sending"], quote=True),
+        subject=html.escape(f["subject"], quote=True),
+        subject_plain=html.escape(f["subject"] % "contact", quote=True))
 
 
 # The rising thermal over the hero's mountains: the logo's rings.
@@ -468,15 +564,33 @@ def sha(path):
         return hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()
 
 
+_VER = r"(?:version\s+|الإصدار\s+)?1\.0\.\d+"
+_SINCE = r"(?:since|منذ)\s+" + _VER
+
+
+def without_versions(md):
+    """The policy's text without the app versions it names ("Heart rate
+    (since 1.0.22)", "منذ الإصدار 1.0.22"): the site shows no version
+    (2026-12-15). The app's own copy keeps them."""
+    md = re.sub(r"Since\s+version\s+1\.0\.\d+\s+also\s+", "Also ", md)
+    md = re.sub(r"ومنذ\s+" + _VER + r"\s+أيضًا\s+", "وأيضًا ", md)
+    md = re.sub(r"\s*\(\s*" + _SINCE + r"\s*\)", "", md)
+    md = re.sub(r"\(\s*" + _SINCE + r"\s*[,;:،؛]\s*", "(", md)
+    md = re.sub(r"\s*[,،]\s*" + _SINCE + r"\s*\)", ")", md)
+    md = re.sub(r",\s+since\s+" + _VER + r",", "", md)
+    md = re.sub(r"ومنذ\s+" + _VER + r"\s+", "و", md)
+    return md
+
+
 def policy_page(lang):
     """The privacy policy and terms page's body."""
     src = os.path.join(CONTENT, "privacy.md") if lang == "en" else os.path.join(CONTENT, "ar", "privacy.md")
-    md = open(src, encoding="utf-8").read()
+    md = without_versions(open(src, encoding="utf-8").read())
     note = {"en": 'This page is made from the same document the app links to. Questions: '
-                  '<a href="mailto:%s">%s</a>. <a href="/ar/privacy/" hreflang="ar" lang="ar">'
-                  'الترجمة العربية</a>.' % (EMAIL, EMAIL),
+                  'the <a href="/contact/">contact form</a>. <a href="/ar/privacy/" hreflang="ar" '
+                  'lang="ar">الترجمة العربية</a>.',
             "ar": 'هذه الصفحة ترجمة للوثيقة التي يشير إليها التطبيق؛ <a href="/privacy/" hreflang="en" '
-                  'lang="en">English (binding)</a>. للاستفسار: <a href="mailto:%s">%s</a>.' % (EMAIL, EMAIL)}[lang]
+                  'lang="en">English (binding)</a>. للاستفسار: <a href="/ar/contact/">نموذج التواصل</a>.'}[lang]
     return ('<div class="narrow legal section">\n%s\n<p class="note">%s</p>\n</div>'
             % (markdown(md), note))
 
@@ -528,16 +642,19 @@ def frame(lang, key, path, title, description, body):
                 '<span>هذا الموقع متوفر باللغة العربية.</span> <a href="%s" hreflang="ar">اعرضه بالعربية</a> '
                 '<button type="button" data-dismiss>لا، شكرًا</button></div></div>' % alt["ar"])
     footer_links = "".join('<li><a href="%s">%s</a></li>' % (url(lang, p), html.escape(t["nav"][k]))
-                           for k, p, _ in PAGES if k != "home")
-    # The contact page is plain HTML and CSS: no script at all.
-    script = "" if key in NO_SCRIPT else '\n<script src="/assets/js/site.js" defer></script>'
+                           for k, p, _ in PAGES if k != "home" and k not in UNLISTED)
+    # The contact page has only its form's script (contact.js).
+    script = ('\n<script src="/assets/js/contact.js" defer></script>' if key == "contact"
+              else "" if key in NO_SCRIPT
+              else '\n<script src="/assets/js/site.js" defer></script>')
+    robots = '\n<meta name="robots" content="noindex">' if key in UNLISTED else ""
     page = """<!doctype html>
 <html lang="{lang}" dir="{dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{desc}">{robots}
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="en" href="{site}{alt_en}">
 <link rel="alternate" hreflang="ar" href="{site}{alt_ar}">
@@ -595,9 +712,9 @@ def frame(lang, key, path, title, description, body):
 {switch}
 </div>
 <p class="safety">{safety}</p>
-<p class="support">{support} <a href="mailto:{email}" dir="ltr">{email}</a></p>
+<p class="support">{support} <a href="{contact}">{support_link}</a></p>
 <ul>{footer_links}</ul>
-<p class="fine">{version} {fine}</p>
+<p class="fine">{fine}</p>
 </div>
 </footer>
 </body>
@@ -611,23 +728,55 @@ def frame(lang, key, path, title, description, body):
            nav=nav_items(lang, key), switch=lang_switch(lang, path),
            switch_menu=lang_switch(lang, path), menu=t["menu"], menu_icon=icon("menu"),
            body=body, safety=t["safety"], footer_links=footer_links, fine=t["fine"],
-           version=t["version"],
-           script=script, support=t["support"], email=EMAIL)
-    return keep_email(page)
+           script=script, support=t["support"], support_link=t["support_link"],
+           contact=url(lang, "contact/"), robots=robots)
+    return page
 
 
-# Pages served without any script.
-NO_SCRIPT = {"contact"}
+# Pages served without site.js (the contact page has its own script).
+NO_SCRIPT = {"contact", "sent"}
 
 
-def keep_email(page):
-    """Marks every mailto link so Cloudflare, in front of GitHub Pages,
-    leaves it alone: its "email address obfuscation" otherwise rewrites
-    the link to /cdn-cgi/l/email-protection#..., which needs a script of
-    Cloudflare's to work and answers 404 without it (the broken Contact
-    page of 2026-12-02)."""
-    return re.sub(r'(?<!<!--email_off-->)(<a href="mailto:[^"]*"[^>]*>[^<]*</a>)',
-                  r"<!--email_off-->\1<!--/email_off-->", page)
+def redirect_page(lang, old, new):
+    """A page at an old address that sends the visitor on to [new]
+    (GitHub Pages has no server redirects): a refresh at once, the
+    canonical address for search engines, and a link."""
+    target = url(lang, new)
+    text = {"en": "This page has moved to", "ar": "انتقلت هذه الصفحة إلى"}[lang]
+    return ("""<!doctype html>
+<html lang="{lang}" dir="{dir}">
+<head>
+<meta charset="utf-8">
+<title>XC Core</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{site}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p>{text} <a href="{target}">{site}{target}</a></p>
+</body>
+</html>
+""".format(lang=lang, dir=T[lang]["dir"], site=SITE, target=target, text=text))
+
+
+# What no page may carry (2026-12-15): an email address, or an app
+# version number (the store pages say which version is current).
+FORBIDDEN = [
+    (re.compile(r"mailto:|[\w.+-]+@[\w-]+\.[\w.]+"), "an email address"),
+    (re.compile(r"\b1\.0\.\d+\b|\bversion \d+\.\d+|إصدار التطبيق \d"), "an app version"),
+]
+
+
+def forbidden(files):
+    """(page, what) for every page that shows something it mustn't."""
+    out = []
+    for rel, text in sorted(files.items()):
+        if not rel.endswith((".html", ".xml")):
+            continue
+        for pattern, what in FORBIDDEN:
+            if pattern.search(text):
+                out.append((rel, what))
+    return out
 
 
 def internal_links(files):
@@ -664,10 +813,15 @@ def build():
                                    encoding="utf-8").read(), lang)
             rel = os.path.join(T[lang]["root"].strip("/"), path, "index.html").lstrip("/\\")
             files[rel] = frame(lang, key, path, title, desc, body)
+        for old, new in REDIRECTS.items():
+            rel = os.path.join(T[lang]["root"].strip("/"), old, "index.html").lstrip("/\\")
+            files[rel] = redirect_page(lang, old, new)
     nf = expand(open(os.path.join(CONTENT, "en", "404.html"), encoding="utf-8").read(), "en")
     files["404.html"] = frame("en", "404", "", T["en"]["notfound"][0], T["en"]["notfound"][1], nf)
     urls = []
     for key, path, _ in PAGES:
+        if key in UNLISTED:
+            continue
         for lang in ("en", "ar"):
             urls.append(
                 "  <url><loc>%s%s</loc>"
@@ -706,6 +860,12 @@ def main(argv):
     for target, page in internal_links(files_by_url):
         print("Broken link: %s on %s" % (target, page))
         ok = False
+    for page, what in forbidden(files_by_url):
+        print("%s shows %s" % (page, what))
+        ok = False
+    if not WEB3FORMS_ACCESS_KEY:
+        print("The contact form has no Web3Forms access key yet "
+              "(WEB3FORMS_ACCESS_KEY): it can't send.")
     if not arabic_policy_current():
         print("The Arabic privacy policy was translated from an older English text: "
               "translate the changes into content/ar/privacy.md, then run with "
