@@ -26,8 +26,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/contact.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=dfdf2e1c6f">
+<script src="/assets/js/contact.js?v=2dfdf51c46" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -84,19 +84,21 @@
 <input type="hidden" name="language" value="ar">
 <fieldset class="kind">
 <legend>موضوع الرسالة</legend>
-<label><input type="radio" name="topic" id="topic-contact" value="Contact" checked> تواصل</label>
-<label><input type="radio" name="topic" id="topic-support" value="Support"> دعم فني</label>
-</fieldset>
-<label class="field">اسمك<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-<label class="field">بريدك الإلكتروني (للرد عليك)<input type="email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></label>
-<div class="support-fields">
-<label class="field">الجهاز<select name="device"><option value="">اختر…</option><option>iPhone</option><option>Android</option><option>هاتف هواوي</option><option>Apple Watch</option><option>ساعة Wear OS</option><option>ساعة هواوي</option></select></label>
-<label class="field">إصدار التطبيق (القائمة ← حول التطبيق)<input type="text" name="app_version" maxlength="40" dir="ltr" placeholder="كما يظهر في التطبيق"></label>
-<label class="field">ماذا حدث؟<textarea name="what_happened" rows="5" maxlength="5000"></textarea></label>
+<div class="choices">
+<label class="choice"><input type="radio" name="topic" id="topic-contact" value="Contact" checked><span>تواصل</span></label>
+<label class="choice"><input type="radio" name="topic" id="topic-support" value="Support"><span>دعم فني</span></label>
 </div>
-<label class="field">رسالتك<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
-<label class="trap" aria-hidden="true">اترك هذا المربع فارغًا<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-<p class="actions"><button class="button" type="submit">إرسال</button></p>
+</fieldset>
+<div class="field"><label for="cf-name">اسمك</label><input type="text" id="cf-name" name="name" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="cf-email">بريدك الإلكتروني (للرد عليك)</label><input type="email" id="cf-email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></div>
+<div class="support-fields">
+<div class="field"><label for="cf-device">الجهاز</label><select id="cf-device" name="device"><option value="">اختر…</option><option>iPhone</option><option>Android</option><option>هاتف هواوي</option><option>Apple Watch</option><option>ساعة Wear OS</option><option>ساعة هواوي</option></select></div>
+<div class="field"><label for="cf-version">إصدار التطبيق (القائمة ← حول التطبيق)</label><input type="text" id="cf-version" name="app_version" maxlength="40" dir="ltr" placeholder="كما يظهر في التطبيق"></div>
+<div class="field"><label for="cf-happened">ماذا حدث؟</label><textarea id="cf-happened" name="what_happened" rows="5" maxlength="5000"></textarea></div>
+</div>
+<div class="field"><label for="cf-message">رسالتك</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>
+<div class="trap" aria-hidden="true" style="position:fixed;top:-10000px;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"><label>اترك هذا المربع فارغًا<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<p class="actions"><button class="button send" type="submit">إرسال</button></p>
 <p class="form-status" role="status" aria-live="polite" hidden></p>
 <p class="note">تُرسل رسالتك عبر Web3Forms، وهي خدمة نماذج ترسلها بالبريد إلى المطوّر. لا يحتفظ هذا الموقع بأي نسخة منها، ولا توجد ملفات تعريف ارتباط ولا أدوات تتبّع. راجع <a href="/ar/privacy/">سياسة الخصوصية</a>.</p>
 </form>

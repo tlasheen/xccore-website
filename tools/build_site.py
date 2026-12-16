@@ -416,7 +416,10 @@ def contact_form(lang):
     app's version and what happened), name, email and message. It posts
     to Web3Forms; without JavaScript the browser then lands on the "sent"
     page. contact.js adds the minimum time on the page and the answer in
-    place. A hidden box (botcheck) catches robots that fill everything."""
+    place. A hidden box (botcheck) catches robots that fill everything:
+    off screen by its own inline style (so even a stale or missing
+    stylesheet can't show it), aria-hidden, out of the tab order and
+    never autofilled. Each label sits above its own box (2026-12-16)."""
     f = FORM[lang]
     root = T[lang]["root"]
     devices = "".join('<option>%s</option>' % html.escape(d) for d in f["devices"])
@@ -429,19 +432,21 @@ def contact_form(lang):
 <input type="hidden" name="language" value="{lang}">
 <fieldset class="kind">
 <legend>{kind}</legend>
-<label><input type="radio" name="topic" id="topic-contact" value="Contact" checked> {contact}</label>
-<label><input type="radio" name="topic" id="topic-support" value="Support"> {support}</label>
-</fieldset>
-<label class="field">{name}<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-<label class="field">{email}<input type="email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></label>
-<div class="support-fields">
-<label class="field">{device}<select name="device"><option value="">{choose}</option>{devices}</select></label>
-<label class="field">{version}<input type="text" name="app_version" maxlength="40" dir="ltr" placeholder="{version_hint}"></label>
-<label class="field">{happened}<textarea name="what_happened" rows="5" maxlength="5000"></textarea></label>
+<div class="choices">
+<label class="choice"><input type="radio" name="topic" id="topic-contact" value="Contact" checked><span>{contact}</span></label>
+<label class="choice"><input type="radio" name="topic" id="topic-support" value="Support"><span>{support}</span></label>
 </div>
-<label class="field">{message}<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
-<label class="trap" aria-hidden="true">{trap}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-<p class="actions"><button class="button" type="submit">{send}</button></p>
+</fieldset>
+<div class="field"><label for="cf-name">{name}</label><input type="text" id="cf-name" name="name" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="cf-email">{email}</label><input type="email" id="cf-email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></div>
+<div class="support-fields">
+<div class="field"><label for="cf-device">{device}</label><select id="cf-device" name="device"><option value="">{choose}</option>{devices}</select></div>
+<div class="field"><label for="cf-version">{version}</label><input type="text" id="cf-version" name="app_version" maxlength="40" dir="ltr" placeholder="{version_hint}"></div>
+<div class="field"><label for="cf-happened">{happened}</label><textarea id="cf-happened" name="what_happened" rows="5" maxlength="5000"></textarea></div>
+</div>
+<div class="field"><label for="cf-message">{message}</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>
+<div class="trap" aria-hidden="true" style="position:fixed;top:-10000px;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"><label>{trap}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<p class="actions"><button class="button send" type="submit">{send}</button></p>
 <p class="form-status" role="status" aria-live="polite" hidden></p>
 <p class="note">{note}</p>
 </form>""".format(
@@ -632,6 +637,14 @@ def nav_items(lang, current):
     return "\n".join(items)
 
 
+def asset(rel):
+    """The stylesheet's or a script's address with its content's hash
+    (2026-12-16): a changed file gets a new address, so no browser or
+    cache keeps an old copy beside the new pages (the contact form was
+    seen unstyled with a cached site.css from before the form)."""
+    return "/%s?v=%s" % (rel, sha(os.path.join(ROOT, rel))[:10])
+
+
 def frame(lang, key, path, title, description, body):
     t = T[lang]
     alt = {"en": url("en", path), "ar": url("ar", path)}
@@ -644,9 +657,9 @@ def frame(lang, key, path, title, description, body):
     footer_links = "".join('<li><a href="%s">%s</a></li>' % (url(lang, p), html.escape(t["nav"][k]))
                            for k, p, _ in PAGES if k != "home" and k not in UNLISTED)
     # The contact page has only its form's script (contact.js).
-    script = ('\n<script src="/assets/js/contact.js" defer></script>' if key == "contact"
+    script = ('\n<script src="%s" defer></script>' % asset("assets/js/contact.js") if key == "contact"
               else "" if key in NO_SCRIPT
-              else '\n<script src="/assets/js/site.js" defer></script>')
+              else '\n<script src="%s" defer></script>' % asset("assets/js/site.js"))
     robots = '\n<meta name="robots" content="noindex">' if key in UNLISTED else ""
     page = """<!doctype html>
 <html lang="{lang}" dir="{dir}">
@@ -675,7 +688,7 @@ def frame(lang, key, path, title, description, body):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>{preload_ar}
-<link rel="stylesheet" href="/assets/css/site.css">{script}
+<link rel="stylesheet" href="{css}">{script}
 </head>
 <body>
 <a class="skip" href="#main">{skip}</a>
@@ -720,7 +733,7 @@ def frame(lang, key, path, title, description, body):
 </body>
 </html>
 """.format(lang=lang, dir=t["dir"], title=html.escape(title), desc=html.escape(description, quote=True),
-           canonical=canonical, site=SITE, alt_en=alt["en"], alt_ar=alt["ar"],
+           canonical=canonical, site=SITE, alt_en=alt["en"], alt_ar=alt["ar"], css=asset("assets/css/site.css"),
            og_locale="en_GB" if lang == "en" else "ar_EG",
            preload_ar=('\n<link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" '
                        'type="font/woff2" crossorigin>' if lang == "ar" else ""),

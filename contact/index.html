@@ -25,8 +25,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/contact.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=dfdf2e1c6f">
+<script src="/assets/js/contact.js?v=2dfdf51c46" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,19 +83,21 @@
 <input type="hidden" name="language" value="en">
 <fieldset class="kind">
 <legend>What is it about?</legend>
-<label><input type="radio" name="topic" id="topic-contact" value="Contact" checked> Contact</label>
-<label><input type="radio" name="topic" id="topic-support" value="Support"> Support</label>
-</fieldset>
-<label class="field">Your name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-<label class="field">Your email (for our reply)<input type="email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></label>
-<div class="support-fields">
-<label class="field">Device<select name="device"><option value="">Choose…</option><option>iPhone</option><option>Android</option><option>Huawei phone</option><option>Apple Watch</option><option>Wear OS watch</option><option>Huawei watch</option></select></label>
-<label class="field">App version (Menu → About)<input type="text" name="app_version" maxlength="40" dir="ltr" placeholder="e.g. as shown in the app"></label>
-<label class="field">What happened?<textarea name="what_happened" rows="5" maxlength="5000"></textarea></label>
+<div class="choices">
+<label class="choice"><input type="radio" name="topic" id="topic-contact" value="Contact" checked><span>Contact</span></label>
+<label class="choice"><input type="radio" name="topic" id="topic-support" value="Support"><span>Support</span></label>
 </div>
-<label class="field">Your message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
-<label class="trap" aria-hidden="true">Leave this box unticked<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-<p class="actions"><button class="button" type="submit">Send</button></p>
+</fieldset>
+<div class="field"><label for="cf-name">Your name</label><input type="text" id="cf-name" name="name" autocomplete="name" required maxlength="120"></div>
+<div class="field"><label for="cf-email">Your email (for our reply)</label><input type="email" id="cf-email" name="email" autocomplete="email" required maxlength="200" dir="ltr"></div>
+<div class="support-fields">
+<div class="field"><label for="cf-device">Device</label><select id="cf-device" name="device"><option value="">Choose…</option><option>iPhone</option><option>Android</option><option>Huawei phone</option><option>Apple Watch</option><option>Wear OS watch</option><option>Huawei watch</option></select></div>
+<div class="field"><label for="cf-version">App version (Menu → About)</label><input type="text" id="cf-version" name="app_version" maxlength="40" dir="ltr" placeholder="e.g. as shown in the app"></div>
+<div class="field"><label for="cf-happened">What happened?</label><textarea id="cf-happened" name="what_happened" rows="5" maxlength="5000"></textarea></div>
+</div>
+<div class="field"><label for="cf-message">Your message</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>
+<div class="trap" aria-hidden="true" style="position:fixed;top:-10000px;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"><label>Leave this box unticked<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<p class="actions"><button class="button send" type="submit">Send</button></p>
 <p class="form-status" role="status" aria-live="polite" hidden></p>
 <p class="note">Your message goes through Web3Forms, a form service that emails it to the developer. This site keeps no copy, and there are no cookies or trackers. See the <a href="/privacy/">privacy policy</a>.</p>
 </form>

@@ -42,6 +42,18 @@ the page. Without JavaScript the form still posts and lands on
 `/contact/sent/`. The site is GitHub Pages behind Cloudflare (DNS), not
 Cloudflare Pages or Netlify, so neither's forms are available.
 
+Layout (2026-12-16): a dark panel at most 560 px wide, each label above
+its own full-width box, Contact / Support as two pill buttons (Support's
+fields shown only with Support chosen), Send full width on phones. The
+`botcheck` box is off screen by its own inline style, `aria-hidden`,
+`tabindex="-1"` and `autocomplete="off"`.
+
+**Cache busting:** pages link `site.css`, `site.js` and `contact.js` as
+`?v=<first 10 hex of the file's SHA-256>`, so a changed file gets a new
+address: the form was once seen unstyled, with its honeypot showing,
+because a browser kept the `site.css` from before the form. Rebuild after
+changing any of the three (`--check` catches it).
+
 The old `/beta/` addresses send visitors on to `/download/` (`REDIRECTS`).
 
 ## Changing the site
