@@ -489,6 +489,71 @@ details > div { padding: 0 18px 8px; }
 .form-status.ok { background: #12391f; color: #c7f0d2; }
 .form-status.error { background: #45181a; color: #ffd4cc; }
 
+/* ---------- Why XC Core (2026-12-16): the comparison table and lists ---------- */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+}
+.why { padding-block: 8px 40px; }
+.compare-wrap { max-width: 920px; }
+.compare { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1rem; }
+.compare th, .compare td { text-align: start; vertical-align: top; padding: 14px 18px; }
+.compare thead th { font-size: 0.95rem; font-weight: 700; color: var(--muted); border-block-end: 2px solid var(--line); }
+.compare thead th.us { color: var(--accent-ink); font-size: 1.05rem; }
+.compare tbody th { font-weight: 680; width: 22%; }
+.compare tbody td.us { background: rgba(242, 140, 40, 0.09); font-weight: 560; }
+.compare tbody td:not(.us) { color: var(--muted); width: 34%; }
+.compare tbody tr > * { border-block-end: 1px solid var(--line); }
+.compare thead th.us { background: rgba(242, 140, 40, 0.09); border-start-start-radius: 14px; border-start-end-radius: 14px; }
+.compare q { quotes: "\201C" "\201D"; font-style: italic; white-space: nowrap; }
+:lang(ar) .compare q { quotes: "\00AB" "\00BB"; font-style: normal; }
+.compare small { display: block; font-size: 0.86rem; font-weight: 400; color: var(--muted); margin-block-start: 4px; }
+.fine { font-size: 0.84rem; color: var(--muted); margin-block-start: 12px; }
+/* Phones: each row a card, the column names written in. */
+@media (max-width: 699px) {
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
+  .compare tr {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    margin-block-end: 12px; overflow: hidden;
+  }
+  .compare tbody tr > * { border: 0; }
+  .compare tbody th { width: auto; padding: 14px 16px 6px; font-size: 1.05rem; }
+  .compare td { padding: 8px 16px 12px; }
+  .compare td::before {
+    content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-block-end: 2px;
+  }
+  :lang(ar) .compare td::before { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+  .compare td.us { border-inline-start: 4px solid var(--orange); }
+  .compare td.us::before { color: var(--accent-ink); text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+  .compare q { white-space: normal; }
+}
+
+.cards.everything { align-items: start; }
+@media (min-width: 640px) { .cards.everything > :first-child { grid-row: span 3; } }
+@media (min-width: 980px) { .cards.everything { grid-template-columns: 1fr 1fr; } }
+ul.checks { list-style: none; padding: 0; margin: 0; }
+ul.checks li { position: relative; padding-inline-start: 26px; margin-block-end: 0.5em; }
+ul.checks li::before {
+  content: ""; position: absolute; inset-inline-start: 2px; top: 0.55em; width: 11px; height: 6px;
+  border-left: 2.5px solid var(--orange); border-bottom: 2.5px solid var(--orange); /* physical: a tick in both directions */
+  transform: rotate(-45deg);
+}
+.why-list { list-style: none; padding: 0; margin: 0 0 1.4em; display: grid; gap: 14px; }
+@media (min-width: 700px) { .why-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .why-list { grid-template-columns: repeat(3, 1fr); } }
+.why-list li {
+  display: flex; gap: 12px; align-items: flex-start; margin: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px;
+}
+.why-list .tick {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(242, 140, 40, 0.16); color: var(--orange);
+}
+.why-list .tick svg { width: 18px; height: 18px; }
+.why-list b { display: block; }
+
 .legal h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
 .legal h2 { border-block-start: 1px solid var(--line); padding-block-start: 1em; margin-block-start: 1.6em; }
 .legal h3 { margin-block-start: 1.4em; }

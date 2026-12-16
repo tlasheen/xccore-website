@@ -54,6 +54,15 @@ address: the form was once seen unstyled, with its honeypot showing,
 because a browser kept the `site.css` from before the form. Rebuild after
 changing any of the three (`--check` catches it).
 
+## Why XC Core, and everything it does (2026-12-16)
+
+The home page has a short "Why XC Core" (`#why`); `/features/` has the
+full comparison table, "XC Core" against "Most vario apps" (`#why`, rows
+become cards on phones), and "Everything XC Core does" in four groups
+(`#everything`). No other app is named. Every claim was checked against
+the released app's code; the table's date line says when the other apps'
+side was read from the stores: update it when the table changes.
+
 The old `/beta/` addresses send visitors on to `/download/` (`REDIRECTS`).
 
 ## Changing the site
