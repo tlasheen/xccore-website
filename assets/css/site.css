@@ -316,6 +316,8 @@ main { display: block; }
   .feature .phone-wrap { width: 270px; }
   .feature.flip { grid-template-columns: 300px 1fr; }
   .feature.flip .phone-wrap { order: -1; }
+  /* A feature still waiting for its picture: the text alone, full width. */
+  .feature.text-only { grid-template-columns: minmax(0, 52rem); }
   /* A feature whose screenshot hasn't come yet: the text alone */
   .feature:not(:has(.phone-wrap)) { grid-template-columns: minmax(0, 46rem); }
 }

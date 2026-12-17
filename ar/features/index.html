@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=b8f86a20a0">
+<link rel="stylesheet" href="/assets/css/site.css?v=265743d273">
 <script src="/assets/js/site.js?v=8085c89432" defer></script>
 </head>
 <body>
@@ -84,7 +84,7 @@
 <table class="compare">
 <thead><tr><th scope="col"><span class="visually-hidden">الموضوع</span></th><th scope="col" class="us"><bdi>XC Core</bdi></th><th scope="col">معظم تطبيقات الفاريو</th></tr></thead>
 <tbody>
-<tr><th scope="row">السعر</th><td class="us" data-label="XC Core">مجاني: بلا إعلانات وبلا اشتراك. <small>وضع XC ومواقعي وخريطة القمر الصناعي مجانية لفترة محدودة.</small></td><td data-label="معظم تطبيقات الفاريو">سعر يُدفع مرة واحدة، أو إضافات مدفوعة، أو اشتراك سنوي</td></tr>
+<tr><th scope="row">السعر</th><td class="us" data-label="XC Core">مجاني التنزيل، بلا إعلانات. <small>وضع XC وخرائط القمر الصناعي ومواقعي ومعدل ضربات القلب من الساعة وفيديو الإعادة ثلاثي الأبعاد مجانية لفترة محدودة.</small></td><td data-label="معظم تطبيقات الفاريو">سعر يُدفع مرة واحدة، أو إضافات مدفوعة، أو اشتراك سنوي</td></tr>
 <tr><th scope="row">الحساب</th><td class="us" data-label="XC Core">لا حاجة إلى حساب</td><td data-label="معظم تطبيقات الفاريو">مطلوب في الغالب</td></tr>
 <tr><th scope="row">المساعدة في الثيرمال</th><td class="us" data-label="XC Core">صوت يرشدك إلى قلب الثيرمال: <q>انعطف يميناً</q>، <q>شدّ</q>، <q>متمركز، ثبّت</q></td><td data-label="معظم تطبيقات الفاريو">مساعد ثيرمال مرئي عليك أن تنظر إليه</td></tr>
 <tr><th scope="row">اللغات</th><td class="us" data-label="XC Core">8 لغات: الإنجليزية والعربية والفرنسية والألمانية والإسبانية والتركية والبرتغالية والصينية. ويتحدث المدرب الصوتي بلغتك حين يكون في هاتفك صوت لها.</td><td data-label="معظم تطبيقات الفاريو">الإنجليزية غالبًا وبضع لغات أوروبية</td></tr>
@@ -240,7 +240,25 @@
 <div class="phone-wrap"><div class="phone"><picture><source type="image/webp" srcset="/assets/img/flight-log-320.webp 320w, /assets/img/flight-log-640.webp 640w" sizes="(min-width: 900px) 300px, 74vw"><img src="/assets/img/flight-log-640.jpg" srcset="/assets/img/flight-log-320.jpg 320w, /assets/img/flight-log-640.jpg 640w" sizes="(min-width: 900px) 300px, 74vw" width="640" height="1138" alt="سجل الرحلات مع مدة كل رحلة وارتفاعها وصعودها ومسافتها" loading="lazy" decoding="async"></picture></div></div>
 </section>
 
-<section class="feature flip reveal" id="ppg">
+<section class="feature flip text-only reveal" id="replay-video">
+<div>
+<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+<h2>حوّل رحلتك إلى فيديو ثلاثي الأبعاد</h2>
+<p><span class="pill">مجاني لفترة محدودة</span></p>
+<p class="lead">أي ملف IGC، من <bdi>XC Core</bdi> أو من جهاز تسجيل آخر، يُطار من جديد فوق تضاريس حقيقية ثلاثية الأبعاد مع الخريطة الطبوغرافية، ويُصنع منه فيديو MP4 على هاتفك.</p>
+<ul>
+<li>افتح رحلة من سجلك، أو افتح ملف IGC في <bdi>XC Core</bdi> أو شاركه إليه.</li>
+<li>الشكل والجودة: عمودي 9:16 للقصص أو أفقي 16:9، بدقة 720p أو 1080p.</li>
+<li>السرعة: سرعة ثابتة (من ×10 إلى ×120)، أو طول تختاره للفيديو، أو السرعة الذكية: أبطأ في الصعود وعند القمة، وأسرع في الانزلاق.</li>
+<li>اختر جزء الرحلة وما يظهر على الفيديو: مربع بيانات الرحلة، وشريط الارتفاع، والمؤثرات السينمائية، واسمك، ومعدل ضربات قلبك إن كان في الملف.</li>
+<li>الكاميرا من الخلف أو اليسار أو اليمين أو الأمام، بعيدة أو متوسطة أو قريبة، وارتفاع التضاريس مضخَّمًا حتى ثلاثة أضعاف.</li>
+<li>معاينة تُعرض قبل التصدير، ثم احفظ الفيديو في المعرض أو شاركه.</li>
+</ul>
+<p class="note">الخريطة من <bdi>OpenTopoMap</bdi> مع ذكر مصدرها على الفيديو. لا تُستخدم صور الأقمار الصناعية: شروطها لا تسمح بها في الفيديوهات المنشورة.</p>
+</div>
+</section>
+
+<section class="feature reveal" id="ppg">
 <div>
 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4-.5-6.5 1.5-7 1.5 2 .5 4.5-1.5 7"/><path d="M13.7 13.2c3.8 1.7 5.6 3.7 4.9 5.6-2.4.2-4.3-1.9-4.9-5.6"/><path d="M10.3 13.2c-3.1 2.8-5.6 3.6-7 2.1 1-2.2 3.9-2.8 7-2.1"/><circle cx="12" cy="12" r="9.5"/></svg></span>
 <h2>وضع PPG</h2>
@@ -250,7 +268,7 @@
 <div class="phone-wrap"><div class="phone"><picture><source type="image/webp" srcset="/assets/img/ppg-320.webp 320w, /assets/img/ppg-640.webp 640w" sizes="(min-width: 900px) 300px, 74vw"><img src="/assets/img/ppg-640.jpg" srcset="/assets/img/ppg-320.jpg 320w, /assets/img/ppg-640.jpg 640w" sizes="(min-width: 900px) 300px, 74vw" width="640" height="1138" alt="وضع PPG مع الصعود والسرعة والارتفاع ومدة الطيران والساعة" loading="lazy" decoding="async"></picture></div></div>
 </section>
 
-<section class="feature reveal" id="screen-off">
+<section class="feature flip reveal" id="screen-off">
 <div>
 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M8 7.5a6 6 0 0 1 8 0"/></svg></span>
 <h2>مصمم للجو، والشاشة مطفأة</h2>
@@ -273,7 +291,7 @@
 <li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg></span><h3>أجهزة فاريو خارجية عبر البلوتوث</h3><p>استخدم حساسات فاريو بلوتوث مثل Stodeus UltraBip. انظر <a href="/ar/watches/#sensors">الساعات والحساسات</a>.</p></li>
 <li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>ثماني لغات</h3><p>العربية (من اليمين إلى اليسار) والإنجليزية والفرنسية والألمانية والإسبانية والتركية والبرتغالية والصينية. يتبع التطبيق لغة هاتفك، أو اختر من <span lang="en" dir="ltr">Menu → Settings → Language</span>.</p></li>
 <li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg></span><h3>قائمة واحدة لكل شيء</h3><p>الرحلات والتصدير، ومواقعي، وأوضاع الطيران، والإعدادات، وحول التطبيق. وفي الإعدادات بحث، وجدول بحساسات هاتفك ومدى جودتها، وصفحة للأذونات، واستيراد كل إعداداتك أو تصديرها.</p></li>
-<li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M12 9v11"/><path d="M3.5 13h17"/><path d="M12 9c-1.5-3-5-3.5-5-1.5S10 9 12 9zm0 0c1.5-3 5-3.5 5-1.5S14 9 12 9z"/></svg></span><h3>مجاني</h3><p>بلا إعلانات وبلا مشتريات. وضع XC ومواقعي وخريطة القمر الصناعي مجانية لفترة محدودة.</p></li>
+<li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M12 9v11"/><path d="M3.5 13h17"/><path d="M12 9c-1.5-3-5-3.5-5-1.5S10 9 12 9zm0 0c1.5-3 5-3.5 5-1.5S14 9 12 9z"/></svg></span><h3>مجاني التنزيل</h3><p>بلا إعلانات وبلا حساب. وضع XC وخرائط القمر الصناعي ومواقعي ومعدل ضربات القلب من الساعة وفيديو الإعادة ثلاثي الأبعاد مجانية لفترة محدودة.</p></li>
 </ul>
 </section>
 
@@ -301,6 +319,7 @@
 <li>سجّل رحلتك في XContest من التطبيق.</li>
 <li>تصدير KML إلى Google Earth.</li>
 <li>إعادة عرض الرحلة بالصوت والمدرب والعرض ثلاثي الأبعاد.</li>
+<li>فيديو إعادة ثلاثي الأبعاد لأي ملف IGC، يُصنع على هاتفك (مجاني لفترة محدودة).</li>
 <li>شارة المسار بأوقات نقاط الطريق.</li>
 </ul></section>
 <section class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 19l6-8 4 5 3-3 7 6z"/><path d="M14 6c2-1.5 4-1.5 6 0"/></svg></span><h3>التخطيط</h3>

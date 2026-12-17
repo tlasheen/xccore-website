@@ -19,7 +19,7 @@
 <table class="compare">
 <thead><tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col" class="us"><bdi>XC Core</bdi></th><th scope="col">Most vario apps</th></tr></thead>
 <tbody>
-<tr><th scope="row">Price</th><td class="us" data-label="XC Core">Free: no ads, no subscription. <small>XC mode, My Sites and the satellite map are free for a limited time.</small></td><td data-label="Most vario apps">A one-off price, paid add-ons or a yearly subscription</td></tr>
+<tr><th scope="row">Price</th><td class="us" data-label="XC Core">Free to download, no ads. <small>XC mode, satellite maps, My Sites, heart rate from the watch and the 3D replay video are free for a limited time.</small></td><td data-label="Most vario apps">A one-off price, paid add-ons or a yearly subscription</td></tr>
 <tr><th scope="row">Account</th><td class="us" data-label="XC Core">None needed</td><td data-label="Most vario apps">Often required</td></tr>
 <tr><th scope="row">Thermal help</th><td class="us" data-label="XC Core">A voice that talks you into the core: <q>Turn right</q>, <q>Tighten</q>, <q>Centred, hold it</q></td><td data-label="Most vario apps">A visual thermal assistant you have to look at</td></tr>
 <tr><th scope="row">Languages</th><td class="us" data-label="XC Core">8 languages: English, Arabic, French, German, Spanish, Turkish, Portuguese and Chinese. The voice coach speaks yours when your phone has a voice for it.</td><td data-label="Most vario apps">Mostly English and a few European languages</td></tr>
@@ -139,7 +139,26 @@
 <div class="phone-wrap">{{phone flights|The flight log with each flight's time, height, climb and distance}}</div>
 </section>
 
-<section class="feature flip reveal" id="ppg">
+<section class="feature flip text-only reveal" id="replay-video">
+<div>
+<span class="icon">{{icon play}}</span>
+<h2>Turn your flight into a 3D video</h2>
+<p><span class="pill">Free for a limited time</span></p>
+<p class="lead">Any IGC file, yours or another logger's, flown again over real 3D terrain with the topo map, and made into an MP4 on your phone.</p>
+<ul>
+<li>Open a flight from your log, or open or share an IGC file into XC Core.</li>
+<li>Shape and quality: portrait 9:16 for stories or landscape 16:9, in 720p or 1080p.</li>
+<li>Speed: a fixed speed (×10 to ×120), a target video length, or Smart speed: slower in climbs and at the top, faster in glides.</li>
+<li>Choose the part of the flight and what's on the video: a flight data box, an altitude strip, cinematic effects, your name, and your heart rate when the file has it.</li>
+<li>The camera behind, left, right or in front, far, medium or close, and the terrain's height raised up to three times.</li>
+<li>A preview plays before you export. Then save the video to your gallery or share it.</li>
+</ul>
+<p class="note">The map is OpenTopoMap, credited on the video. Satellite imagery isn't used: its terms don't allow it in shared videos.</p>
+</div>
+{# Image spot: no real frame of the 3D replay exists yet. Add one (WebP under 60 KB, lazy-loaded) as a phone-wrap after this div, and drop text-only from the section's class. #}
+</section>
+
+<section class="feature reveal" id="ppg">
 <div>
 <span class="icon">{{icon ppg}}</span>
 <h2>PPG mode</h2>
@@ -149,7 +168,7 @@
 <div class="phone-wrap">{{phone ppg-screen|PPG mode with climb, speed, altitude, flight time and clock}}</div>
 </section>
 
-<section class="feature reveal" id="screen-off">
+<section class="feature flip reveal" id="screen-off">
 <div>
 <span class="icon">{{icon screen}}</span>
 <h2>Made for the air, screen off</h2>
@@ -172,7 +191,7 @@
 <li class="card"><span class="icon">{{icon bluetooth}}</span><h3>External Bluetooth varios</h3><p>Use a Bluetooth vario's sensors, such as the Stodeus UltraBip. See <a href="/watches/#sensors">watches and sensors</a>.</p></li>
 <li class="card"><span class="icon">{{icon chat}}</span><h3>8 languages</h3><p>English, Arabic (right to left), French, German, Spanish, Turkish, Portuguese and Chinese. The app follows your phone, or choose in Menu → Settings → Language.</p></li>
 <li class="card"><span class="icon">{{icon phone}}</span><h3>One Menu for everything</h3><p>Flights and export, My Sites, Flight modes, Settings and About. Settings has a search, a table of your phone's sensors, a permissions page, and import or export of all your settings.</p></li>
-<li class="card"><span class="icon">{{icon gift}}</span><h3>Free</h3><p>No ads and no purchases. XC mode, My Sites and the satellite map are free for a limited time.</p></li>
+<li class="card"><span class="icon">{{icon gift}}</span><h3>Free to download</h3><p>No ads. No account. XC mode, satellite maps, My Sites, heart rate from the watch and the 3D replay video are free for a limited time.</p></li>
 </ul>
 </section>
 
@@ -200,6 +219,7 @@
 <li>Claim the flight on XContest from the app.</li>
 <li>KML export for Google Earth.</li>
 <li>Replay with sound, coach and 3D view.</li>
+<li>A 3D replay video of any IGC file, made on your phone (free for a limited time).</li>
 <li>A route badge with your waypoint times.</li>
 </ul></section>
 <section class="card"><span class="icon">{{icon soaring}}</span><h3>Planning</h3>

@@ -92,11 +92,11 @@ PAGES = [
         "en": ("XC Core: hear where the lift is",
                "XC Core turns your Android phone or iPhone into a paragliding and "
                "paramotor vario with a voice coach that talks you into the thermal "
-               "core, and a forecast for your own sites. Free, no ads, no account."),
+               "core, and a forecast for your own sites. Free to download. No ads. No account."),
         "ar": ("XC Core: اسمع أين الصعود",
                "يحوّل XC Core هاتف أندرويد أو آيفون إلى فاريو للطيران الشراعي "
                "والباراموتور، مع مدرب صوتي يرشدك إلى قلب الثيرمال وتوقعات لمواقعك. "
-               "مجاني، بلا إعلانات وبلا حساب."),
+               "مجاني التنزيل، بلا إعلانات وبلا حساب."),
     }),
     ("features", "features/", {
         "en": ("Features: XC Core",

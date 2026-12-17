@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=b8f86a20a0">
+<link rel="stylesheet" href="/assets/css/site.css?v=265743d273">
 <script src="/assets/js/site.js?v=8085c89432" defer></script>
 </head>
 <body>
@@ -83,7 +83,7 @@
 <table class="compare">
 <thead><tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col" class="us"><bdi>XC Core</bdi></th><th scope="col">Most vario apps</th></tr></thead>
 <tbody>
-<tr><th scope="row">Price</th><td class="us" data-label="XC Core">Free: no ads, no subscription. <small>XC mode, My Sites and the satellite map are free for a limited time.</small></td><td data-label="Most vario apps">A one-off price, paid add-ons or a yearly subscription</td></tr>
+<tr><th scope="row">Price</th><td class="us" data-label="XC Core">Free to download, no ads. <small>XC mode, satellite maps, My Sites, heart rate from the watch and the 3D replay video are free for a limited time.</small></td><td data-label="Most vario apps">A one-off price, paid add-ons or a yearly subscription</td></tr>
 <tr><th scope="row">Account</th><td class="us" data-label="XC Core">None needed</td><td data-label="Most vario apps">Often required</td></tr>
 <tr><th scope="row">Thermal help</th><td class="us" data-label="XC Core">A voice that talks you into the core: <q>Turn right</q>, <q>Tighten</q>, <q>Centred, hold it</q></td><td data-label="Most vario apps">A visual thermal assistant you have to look at</td></tr>
 <tr><th scope="row">Languages</th><td class="us" data-label="XC Core">8 languages: English, Arabic, French, German, Spanish, Turkish, Portuguese and Chinese. The voice coach speaks yours when your phone has a voice for it.</td><td data-label="Most vario apps">Mostly English and a few European languages</td></tr>
@@ -239,7 +239,25 @@
 <div class="phone-wrap"><div class="phone"><picture><source type="image/webp" srcset="/assets/img/flight-log-320.webp 320w, /assets/img/flight-log-640.webp 640w" sizes="(min-width: 900px) 300px, 74vw"><img src="/assets/img/flight-log-640.jpg" srcset="/assets/img/flight-log-320.jpg 320w, /assets/img/flight-log-640.jpg 640w" sizes="(min-width: 900px) 300px, 74vw" width="640" height="1138" alt="The flight log with each flight&#x27;s time, height, climb and distance" loading="lazy" decoding="async"></picture></div></div>
 </section>
 
-<section class="feature flip reveal" id="ppg">
+<section class="feature flip text-only reveal" id="replay-video">
+<div>
+<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+<h2>Turn your flight into a 3D video</h2>
+<p><span class="pill">Free for a limited time</span></p>
+<p class="lead">Any IGC file, yours or another logger's, flown again over real 3D terrain with the topo map, and made into an MP4 on your phone.</p>
+<ul>
+<li>Open a flight from your log, or open or share an IGC file into XC Core.</li>
+<li>Shape and quality: portrait 9:16 for stories or landscape 16:9, in 720p or 1080p.</li>
+<li>Speed: a fixed speed (×10 to ×120), a target video length, or Smart speed: slower in climbs and at the top, faster in glides.</li>
+<li>Choose the part of the flight and what's on the video: a flight data box, an altitude strip, cinematic effects, your name, and your heart rate when the file has it.</li>
+<li>The camera behind, left, right or in front, far, medium or close, and the terrain's height raised up to three times.</li>
+<li>A preview plays before you export. Then save the video to your gallery or share it.</li>
+</ul>
+<p class="note">The map is OpenTopoMap, credited on the video. Satellite imagery isn't used: its terms don't allow it in shared videos.</p>
+</div>
+</section>
+
+<section class="feature reveal" id="ppg">
 <div>
 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-4-.5-6.5 1.5-7 1.5 2 .5 4.5-1.5 7"/><path d="M13.7 13.2c3.8 1.7 5.6 3.7 4.9 5.6-2.4.2-4.3-1.9-4.9-5.6"/><path d="M10.3 13.2c-3.1 2.8-5.6 3.6-7 2.1 1-2.2 3.9-2.8 7-2.1"/><circle cx="12" cy="12" r="9.5"/></svg></span>
 <h2>PPG mode</h2>
@@ -249,7 +267,7 @@
 <div class="phone-wrap"><div class="phone"><picture><source type="image/webp" srcset="/assets/img/ppg-320.webp 320w, /assets/img/ppg-640.webp 640w" sizes="(min-width: 900px) 300px, 74vw"><img src="/assets/img/ppg-640.jpg" srcset="/assets/img/ppg-320.jpg 320w, /assets/img/ppg-640.jpg 640w" sizes="(min-width: 900px) 300px, 74vw" width="640" height="1138" alt="PPG mode with climb, speed, altitude, flight time and clock" loading="lazy" decoding="async"></picture></div></div>
 </section>
 
-<section class="feature reveal" id="screen-off">
+<section class="feature flip reveal" id="screen-off">
 <div>
 <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M8 7.5a6 6 0 0 1 8 0"/></svg></span>
 <h2>Made for the air, screen off</h2>
@@ -272,7 +290,7 @@
 <li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg></span><h3>External Bluetooth varios</h3><p>Use a Bluetooth vario's sensors, such as the Stodeus UltraBip. See <a href="/watches/#sensors">watches and sensors</a>.</p></li>
 <li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>8 languages</h3><p>English, Arabic (right to left), French, German, Spanish, Turkish, Portuguese and Chinese. The app follows your phone, or choose in Menu → Settings → Language.</p></li>
 <li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg></span><h3>One Menu for everything</h3><p>Flights and export, My Sites, Flight modes, Settings and About. Settings has a search, a table of your phone's sensors, a permissions page, and import or export of all your settings.</p></li>
-<li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M12 9v11"/><path d="M3.5 13h17"/><path d="M12 9c-1.5-3-5-3.5-5-1.5S10 9 12 9zm0 0c1.5-3 5-3.5 5-1.5S14 9 12 9z"/></svg></span><h3>Free</h3><p>No ads and no purchases. XC mode, My Sites and the satellite map are free for a limited time.</p></li>
+<li class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M12 9v11"/><path d="M3.5 13h17"/><path d="M12 9c-1.5-3-5-3.5-5-1.5S10 9 12 9zm0 0c1.5-3 5-3.5 5-1.5S14 9 12 9z"/></svg></span><h3>Free to download</h3><p>No ads. No account. XC mode, satellite maps, My Sites, heart rate from the watch and the 3D replay video are free for a limited time.</p></li>
 </ul>
 </section>
 
@@ -300,6 +318,7 @@
 <li>Claim the flight on XContest from the app.</li>
 <li>KML export for Google Earth.</li>
 <li>Replay with sound, coach and 3D view.</li>
+<li>A 3D replay video of any IGC file, made on your phone (free for a limited time).</li>
 <li>A route badge with your waypoint times.</li>
 </ul></section>
 <section class="card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 19l6-8 4 5 3-3 7 6z"/><path d="M14 6c2-1.5 4-1.5 6 0"/></svg></span><h3>Planning</h3>

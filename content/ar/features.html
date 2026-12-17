@@ -19,7 +19,7 @@
 <table class="compare">
 <thead><tr><th scope="col"><span class="visually-hidden">الموضوع</span></th><th scope="col" class="us"><bdi>XC Core</bdi></th><th scope="col">معظم تطبيقات الفاريو</th></tr></thead>
 <tbody>
-<tr><th scope="row">السعر</th><td class="us" data-label="XC Core">مجاني: بلا إعلانات وبلا اشتراك. <small>وضع XC ومواقعي وخريطة القمر الصناعي مجانية لفترة محدودة.</small></td><td data-label="معظم تطبيقات الفاريو">سعر يُدفع مرة واحدة، أو إضافات مدفوعة، أو اشتراك سنوي</td></tr>
+<tr><th scope="row">السعر</th><td class="us" data-label="XC Core">مجاني التنزيل، بلا إعلانات. <small>وضع XC وخرائط القمر الصناعي ومواقعي ومعدل ضربات القلب من الساعة وفيديو الإعادة ثلاثي الأبعاد مجانية لفترة محدودة.</small></td><td data-label="معظم تطبيقات الفاريو">سعر يُدفع مرة واحدة، أو إضافات مدفوعة، أو اشتراك سنوي</td></tr>
 <tr><th scope="row">الحساب</th><td class="us" data-label="XC Core">لا حاجة إلى حساب</td><td data-label="معظم تطبيقات الفاريو">مطلوب في الغالب</td></tr>
 <tr><th scope="row">المساعدة في الثيرمال</th><td class="us" data-label="XC Core">صوت يرشدك إلى قلب الثيرمال: <q>انعطف يميناً</q>، <q>شدّ</q>، <q>متمركز، ثبّت</q></td><td data-label="معظم تطبيقات الفاريو">مساعد ثيرمال مرئي عليك أن تنظر إليه</td></tr>
 <tr><th scope="row">اللغات</th><td class="us" data-label="XC Core">8 لغات: الإنجليزية والعربية والفرنسية والألمانية والإسبانية والتركية والبرتغالية والصينية. ويتحدث المدرب الصوتي بلغتك حين يكون في هاتفك صوت لها.</td><td data-label="معظم تطبيقات الفاريو">الإنجليزية غالبًا وبضع لغات أوروبية</td></tr>
@@ -139,7 +139,26 @@
 <div class="phone-wrap">{{phone flights|سجل الرحلات مع مدة كل رحلة وارتفاعها وصعودها ومسافتها}}</div>
 </section>
 
-<section class="feature flip reveal" id="ppg">
+<section class="feature flip text-only reveal" id="replay-video">
+<div>
+<span class="icon">{{icon play}}</span>
+<h2>حوّل رحلتك إلى فيديو ثلاثي الأبعاد</h2>
+<p><span class="pill">مجاني لفترة محدودة</span></p>
+<p class="lead">أي ملف IGC، من <bdi>XC Core</bdi> أو من جهاز تسجيل آخر، يُطار من جديد فوق تضاريس حقيقية ثلاثية الأبعاد مع الخريطة الطبوغرافية، ويُصنع منه فيديو MP4 على هاتفك.</p>
+<ul>
+<li>افتح رحلة من سجلك، أو افتح ملف IGC في <bdi>XC Core</bdi> أو شاركه إليه.</li>
+<li>الشكل والجودة: عمودي 9:16 للقصص أو أفقي 16:9، بدقة 720p أو 1080p.</li>
+<li>السرعة: سرعة ثابتة (من ×10 إلى ×120)، أو طول تختاره للفيديو، أو السرعة الذكية: أبطأ في الصعود وعند القمة، وأسرع في الانزلاق.</li>
+<li>اختر جزء الرحلة وما يظهر على الفيديو: مربع بيانات الرحلة، وشريط الارتفاع، والمؤثرات السينمائية، واسمك، ومعدل ضربات قلبك إن كان في الملف.</li>
+<li>الكاميرا من الخلف أو اليسار أو اليمين أو الأمام، بعيدة أو متوسطة أو قريبة، وارتفاع التضاريس مضخَّمًا حتى ثلاثة أضعاف.</li>
+<li>معاينة تُعرض قبل التصدير، ثم احفظ الفيديو في المعرض أو شاركه.</li>
+</ul>
+<p class="note">الخريطة من <bdi>OpenTopoMap</bdi> مع ذكر مصدرها على الفيديو. لا تُستخدم صور الأقمار الصناعية: شروطها لا تسمح بها في الفيديوهات المنشورة.</p>
+</div>
+{# Image spot: no real frame of the 3D replay exists yet. Add one (WebP under 60 KB, lazy-loaded) as a phone-wrap after this div, and drop text-only from the section's class. #}
+</section>
+
+<section class="feature reveal" id="ppg">
 <div>
 <span class="icon">{{icon ppg}}</span>
 <h2>وضع PPG</h2>
@@ -149,7 +168,7 @@
 <div class="phone-wrap">{{phone ppg-screen|وضع PPG مع الصعود والسرعة والارتفاع ومدة الطيران والساعة}}</div>
 </section>
 
-<section class="feature reveal" id="screen-off">
+<section class="feature flip reveal" id="screen-off">
 <div>
 <span class="icon">{{icon screen}}</span>
 <h2>مصمم للجو، والشاشة مطفأة</h2>
@@ -172,7 +191,7 @@
 <li class="card"><span class="icon">{{icon bluetooth}}</span><h3>أجهزة فاريو خارجية عبر البلوتوث</h3><p>استخدم حساسات فاريو بلوتوث مثل Stodeus UltraBip. انظر <a href="/ar/watches/#sensors">الساعات والحساسات</a>.</p></li>
 <li class="card"><span class="icon">{{icon chat}}</span><h3>ثماني لغات</h3><p>العربية (من اليمين إلى اليسار) والإنجليزية والفرنسية والألمانية والإسبانية والتركية والبرتغالية والصينية. يتبع التطبيق لغة هاتفك، أو اختر من <span lang="en" dir="ltr">Menu → Settings → Language</span>.</p></li>
 <li class="card"><span class="icon">{{icon phone}}</span><h3>قائمة واحدة لكل شيء</h3><p>الرحلات والتصدير، ومواقعي، وأوضاع الطيران، والإعدادات، وحول التطبيق. وفي الإعدادات بحث، وجدول بحساسات هاتفك ومدى جودتها، وصفحة للأذونات، واستيراد كل إعداداتك أو تصديرها.</p></li>
-<li class="card"><span class="icon">{{icon gift}}</span><h3>مجاني</h3><p>بلا إعلانات وبلا مشتريات. وضع XC ومواقعي وخريطة القمر الصناعي مجانية لفترة محدودة.</p></li>
+<li class="card"><span class="icon">{{icon gift}}</span><h3>مجاني التنزيل</h3><p>بلا إعلانات وبلا حساب. وضع XC وخرائط القمر الصناعي ومواقعي ومعدل ضربات القلب من الساعة وفيديو الإعادة ثلاثي الأبعاد مجانية لفترة محدودة.</p></li>
 </ul>
 </section>
 
@@ -200,6 +219,7 @@
 <li>سجّل رحلتك في XContest من التطبيق.</li>
 <li>تصدير KML إلى Google Earth.</li>
 <li>إعادة عرض الرحلة بالصوت والمدرب والعرض ثلاثي الأبعاد.</li>
+<li>فيديو إعادة ثلاثي الأبعاد لأي ملف IGC، يُصنع على هاتفك (مجاني لفترة محدودة).</li>
 <li>شارة المسار بأوقات نقاط الطريق.</li>
 </ul></section>
 <section class="card"><span class="icon">{{icon soaring}}</span><h3>التخطيط</h3>
