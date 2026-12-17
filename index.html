@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=cf627cf7d9">
+<link rel="stylesheet" href="/assets/css/site.css?v=b8f86a20a0">
 <script src="/assets/js/site.js?v=8085c89432" defer></script>
 </head>
 <body>
@@ -206,6 +206,49 @@
 <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Private.</b> No tracking; your flights stay on your phone.</span></li>
 </ul>
 <p class="reveal"><a class="button ghost" href="/features/#why">See the full comparison</a></p>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<section class="vario-test reveal" id="vario-test" aria-labelledby="vario-test-title">
+<div class="section-head">
+<span class="eyebrow">Measured in flight</span>
+<h2 id="vario-test-title">How close to a dedicated vario?</h2>
+<p class="lead">We fly XC Core side by side with dedicated varios and publish what we measure.</p>
+</div>
+<div class="results">
+<p class="results-head"><b>Test flights of 15 December 2026</b>: two flights the same day, each pair carried together.</p>
+<div class="pairs">
+<section class="pair">
+<h3>Two phones running XC Core</h3>
+<p class="devices">Google Pixel 9 Pro XL and Blackview N6000, 31 minutes in the air</p>
+<dl class="stats">
+<div><dt>Same lift or sink call</dt><dd>93%</dd></div>
+<div><dt>Delay between them</dt><dd>0 s</dd></div>
+<div><dt>Tracks apart, typically</dt><dd>3 m</dd></div>
+</dl>
+<p class="fine">Climb rates agree closely: correlation 0.86.</p>
+</section>
+<section class="pair">
+<h3>The reference: two dedicated varios</h3>
+<p class="devices">Stodeus UltraBip and Syride SYS'Evolution, 54 minutes in the air</p>
+<dl class="stats">
+<div><dt>Same lift or sink call</dt><dd>91%</dd></div>
+<div><dt>Delay between them</dt><dd>0 s</dd></div>
+<div><dt>Tracks apart, typically</dt><dd>6 m</dd></div>
+</dl>
+<p class="fine">Climb rates agree closely: correlation 0.89.</p>
+</section>
+</div>
+<p class="results-note">A phone barometer is good, not perfect: a dedicated vario still reacts a little faster in very weak lift.</p>
+<details class="method">
+<summary>How we measured</summary>
+<p>Each device's climb comes from its own barometric altitude, taken over 4 seconds and compared second by second while flying. <b>Same call:</b> both say up, or both say down, in every second where either shows at least 0.5 m/s. <b>Delay:</b> the time shift, from −15 to +15 seconds, that lines the two climbs up best. <b>Tracks apart:</b> the median distance between the two positions recorded in the same second. No positions are published.</p>
+</details>
+</div>
+</section>
+
 </div>
 </section>
 

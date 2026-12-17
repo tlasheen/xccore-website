@@ -112,6 +112,25 @@ The pages use **slots** (`SCREENS` in `tools/build_site.py`):
 slide) for a new slot. The build lists the slots still waiting. Once all
 are in, delete the stand-ins' files and the column.
 
+**Watch screenshots** (Pillow): the Watches page's galleries read the
+files listed in `WATCH_SHOTS` (`tools/make_assets.py`) from the app
+repository and write `assets/img/watch-<name>.webp/.jpg`, 480 px wide at
+most, never enlarged:
+
+```sh
+python tools/make_assets.py --watches ../thermal_vario
+```
+
+A gallery in a page: `{{gallery round|LABEL}}` (or `rect` for the Apple
+Watch), one `NAME | CAPTION | ALT` a line, then `{{/gallery}}`. Shared
+blocks: `{{include NAME}}` puts in `content/<lang>/_NAME.html`. A note in
+the source that never reaches the page: `{# ... #}` (the repository is public: keep private notes out).
+
+**Measured in flight** (`_vario-test.html`): only numbers from real test
+flights, compared from the IGC files (climb from the barometric altitude
+over 4 s, second by second while flying); never coordinates, never a
+simulation.
+
 **Fonts** (fontTools and brotli):
 
 ```sh

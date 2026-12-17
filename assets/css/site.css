@@ -509,8 +509,8 @@ details > div { padding: 0 18px 8px; }
 :lang(ar) .compare q { quotes: "\00AB" "\00BB"; font-style: normal; }
 .compare small { display: block; font-size: 0.86rem; font-weight: 400; color: var(--muted); margin-block-start: 4px; }
 .fine { font-size: 0.84rem; color: var(--muted); margin-block-start: 12px; }
-/* Phones: each row a card, the column names written in. */
-@media (max-width: 699px) {
+/* Phones: each row a card, the column names written in, a tick for XC Core. */
+@media (max-width: 599px) {
   .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
   .compare tr {
@@ -528,7 +528,7 @@ details > div { padding: 0 18px 8px; }
   }
   :lang(ar) .compare td::before { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
   .compare td.us { border-inline-start: 4px solid var(--orange); }
-  .compare td.us::before { color: var(--accent-ink); text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+  .compare td.us::before { content: "\2713\00a0" attr(data-label); color: var(--accent-ink); text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
   .compare q { white-space: normal; }
 }
 
@@ -582,3 +582,49 @@ ul.checks li::before {
 .site-footer .support { margin: 0; }
 .site-footer .fine { color: #9fb0c4; font-size: 0.84rem; margin: 0; }
 @media (min-width: 860px) { .site-footer .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; } }
+
+/* ---------- Measured in flight (2026-12-17): the side-by-side results ---------- */
+.vario-test { padding-block: 24px 40px; }
+.results {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; max-width: 920px;
+}
+.results-head { margin: 0 0 16px; }
+.pairs { display: grid; gap: 16px; }
+@media (min-width: 760px) { .pairs { grid-template-columns: 1fr 1fr; } }
+.pair { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.pair h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.pair .devices { color: var(--muted); margin: 0 0 12px; font-size: 0.95rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.stats div { background: rgba(242, 140, 40, 0.09); border-radius: 12px; padding: 10px 10px 12px; }
+.stats dt { font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+.stats dd { margin: 4px 0 0; font-size: 1.6rem; font-weight: 750; color: var(--accent-ink); line-height: 1.1; }
+.pair .fine { margin: 10px 0 0; }
+.results-note { margin: 18px 0 8px; font-weight: 600; }
+.method summary { cursor: pointer; font-weight: 650; color: var(--accent-ink); }
+.method { margin: 0; }
+.method p { color: var(--muted); font-size: 0.92rem; margin: 0; padding: 0 18px 16px; }
+
+/* ---------- Watch screenshots (2026-12-17): a row on dark, swiped on phones ---------- */
+.card.wide { grid-column: 1 / -1; }
+.watch-gallery {
+  list-style: none; margin: 14px 0 16px; padding: 18px 14px 14px;
+  background: #07111e; border-radius: 16px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 44%; gap: 14px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: #33475f transparent;
+}
+.watch-gallery.rect { grid-auto-columns: 40%; }
+@media (min-width: 640px) {
+  .watch-gallery, .watch-gallery.rect { grid-auto-columns: 1fr; overflow-x: visible; }
+}
+.watch-gallery li { scroll-snap-align: start; margin: 0; padding: 6px; }
+.watch-gallery figure { margin: 0; text-align: center; }
+.watch-gallery picture { display: block; }
+.watch-gallery img {
+  display: block; width: 100%; height: auto; margin-inline: auto; background: #000;
+  box-shadow: 0 0 0 5px #1b2533, 0 0 0 6px #3b4859, 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.watch-gallery.round img { border-radius: 50%; max-width: 180px; }
+.watch-gallery.rect img { border-radius: 16% / 13%; max-width: 160px; }
+.watch-gallery figcaption { color: #e6edf5; font-size: 0.9rem; font-weight: 650; margin-block-start: 14px; }

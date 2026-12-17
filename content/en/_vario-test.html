@@ -1,0 +1,37 @@
+<section class="vario-test reveal" id="vario-test" aria-labelledby="vario-test-title">
+<div class="section-head">
+<span class="eyebrow">Measured in flight</span>
+<h2 id="vario-test-title">How close to a dedicated vario?</h2>
+<p class="lead">We fly XC Core side by side with dedicated varios and publish what we measure.</p>
+</div>
+<div class="results">
+<p class="results-head"><b>Test flights of 15 December 2026</b>: two flights the same day, each pair carried together.</p>
+<div class="pairs">
+<section class="pair">
+<h3>Two phones running XC Core</h3>
+<p class="devices">Google Pixel 9 Pro XL and Blackview N6000, 31 minutes in the air</p>
+<dl class="stats">
+<div><dt>Same lift or sink call</dt><dd>93%</dd></div>
+<div><dt>Delay between them</dt><dd>0 s</dd></div>
+<div><dt>Tracks apart, typically</dt><dd>3 m</dd></div>
+</dl>
+<p class="fine">Climb rates agree closely: correlation 0.86.</p>
+</section>
+<section class="pair">
+<h3>The reference: two dedicated varios</h3>
+<p class="devices">Stodeus UltraBip and Syride SYS'Evolution, 54 minutes in the air</p>
+<dl class="stats">
+<div><dt>Same lift or sink call</dt><dd>91%</dd></div>
+<div><dt>Delay between them</dt><dd>0 s</dd></div>
+<div><dt>Tracks apart, typically</dt><dd>6 m</dd></div>
+</dl>
+<p class="fine">Climb rates agree closely: correlation 0.89.</p>
+</section>
+</div>
+<p class="results-note">A phone barometer is good, not perfect: a dedicated vario still reacts a little faster in very weak lift.</p>
+<details class="method">
+<summary>How we measured</summary>
+<p>Each device's climb comes from its own barometric altitude, taken over 4 seconds and compared second by second while flying. <b>Same call:</b> both say up, or both say down, in every second where either shows at least 0.5 m/s. <b>Delay:</b> the time shift, from −15 to +15 seconds, that lines the two climbs up best. <b>Tracks apart:</b> the median distance between the two positions recorded in the same second. No positions are published.</p>
+</details>
+</div>
+</section>

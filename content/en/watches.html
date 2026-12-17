@@ -13,9 +13,28 @@
 <h2 id="watches">Watches</h2>
 <p>Every watch is set up in the app under <b>Menu → Settings → Sensors and devices → Watches</b>. On an iPhone only the Apple Watch is listed; on Android, the Wear OS and Huawei watches.</p>
 <ul class="cards">
-<li class="card"><h3>Apple Watch</h3><p><span class="pill ok">On the App Store</span></p><p>Comes with the iPhone app (watchOS 10 or later) and has flown on a real watch. Everything listed below.</p><p class="store-badge">{{appstore}}</p></li>
-<li class="card"><h3>Wear OS</h3><p><span class="pill ok">On Google Play</span></p><p>The same features as the Apple Watch app. Wear OS 3 or later, with the Google Play version of XC Core (it needs Google services, so not with the AppGallery version).</p><p class="store-badge">{{play}}</p></li>
-<li class="card"><h3>Huawei</h3><p><span class="pill ok">On AppGallery</span></p><p>For Huawei's "Sports watch" wearables, such as the Watch GT 6: your climb and the core coach on your wrist, with buzzes for the coach, waypoints reached and the climb and sink alerts you set. It records its own track with the watch's GPS. It beeps and buzzes but doesn't speak. Install it from AppGallery in the Huawei Health app; it links to XC Core from AppGallery on an Android phone.</p><p class="store-badge">{{appgallery}}</p></li>
+<li class="card wide"><h3>Apple Watch</h3><p><span class="pill ok">On the App Store</span></p><p>Comes with the iPhone app (watchOS 10 or later) and has flown on a real watch. Everything listed below.</p>
+{{gallery rect|Apple Watch screenshots}}
+apple-recording | Recording | Apple Watch flight screen: climb, altitude, speed and flight time above a red Hold to end button; the phone is recording too.
+apple-thermal | Thermal compass | Apple Watch thermal compass: a circle with the glider in the middle and the words Circle to find the core.
+apple-features | On this watch | Apple Watch list of what works on the watch: vario, beeps, vibrations, IGC recording, voice coach, thermal compass, route and glide to landing.
+{{/gallery}}
+<p class="store-badge">{{appstore}}</p></li>
+<li class="card wide"><h3>Wear OS</h3><p><span class="pill ok">On Google Play</span></p><p>The same features as the Apple Watch app. Wear OS 3 or later, with the Google Play version of XC Core (it needs Google services, so not with the AppGallery version).</p>
+{{gallery round|Wear OS screenshots}}
+wear-recording | Climbing | Wear OS flight screen: climbing 3.2 m/s, altitude 2370 m, height 853 m, speed 34 km/h, flight time 1:12:40, a red Hold to end button; recording with the phone.
+wear-ready | Ready to start | Wear OS vario before take-off: climb 1.8 m/s, altitude 1676 m and a green Hold to start button.
+wear-on-watch | On this watch | Wear OS status page: Everything is on; one flight not yet on the phone, with Send.
+{{/gallery}}
+<p class="store-badge">{{play}}</p></li>
+<li class="card wide"><h3>Huawei</h3><p><span class="pill ok">On AppGallery</span></p><p>For Huawei's "Sports watch" wearables, such as the Watch GT 6: your climb and the core coach on your wrist, with buzzes for the coach, waypoints reached and the climb and sink alerts you set. It records its own track with the watch's GPS. It beeps and buzzes but doesn't speak. Install it from AppGallery in the Huawei Health app; it links to XC Core from AppGallery on an Android phone.</p>
+{{gallery round|Huawei watch screenshots}}
+huawei-pointer | Thermal pointer | Huawei watch: a yellow arrow points to the nearest thermal, 70 degrees right and 350 m away.
+huawei-core | Core coach | Huawei watch core coach: rings centred on the glider and the words Core +3.4, In the core.
+huawei-waypoint | Waypoint reached | Huawei watch: Well done! First waypoint, 1 of 4; next, waypoint 2, 35 degrees right, 6.2 km.
+huawei-goal | Goal | Huawei watch: Goal! Goal reached, 4 of 4, 300 km flown.
+{{/gallery}}
+<p class="store-badge">{{appgallery}}</p></li>
 <li class="card"><h3>Garmin</h3><p><span class="pill">In development</span></p><p>A Connect IQ app is written; not yet built or tested.</p></li>
 <li class="card"><h3>Amazfit (Zepp OS)</h3><p><span class="pill no">Planned</span></p><p>Not started.</p></li>
 <li class="card"><h3>Coros, Suunto, Polar, Fitbit</h3><p><span class="pill no">Not possible</span></p><p>These watches can't run this kind of app for other developers.</p></li>
@@ -49,7 +68,7 @@
 <li><strong>Fallback:</strong> if the instrument stops or looks wrong, XC Core says "Sensor lost, using phone" and carries on with no jump in altitude or climb.</li>
 <li>The instrument is named in the IGC file.</li>
 </ul>
-<p class="note">This is built and checked with recorded data; its first test with a real UltraBip is coming up. Other makes count as supported only once they've been tested. If you fly with one, <a href="/contact/">tell us how it works</a>.</p>
+<p class="note">The Stodeus UltraBip: flown with XC Core in December 2026. Other makes count as supported only once they've been tested. If you fly with one, <a href="/contact/">tell us how it works</a>.</p>
 
 <div class="phone-wrap solo">{{phone sensors-devices|Sensors and devices: the watches, then the Bluetooth instrument, the phone's sensors and the altimeter}}</div>
 

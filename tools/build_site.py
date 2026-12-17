@@ -26,6 +26,12 @@ Tokens in the content files:
   {{video}}                           the video block (if assets/video has it)
   {{appstore}} {{appgallery}} {{play}} {{badges}} {{store}}
   {{contact_form}}                    the contact form (the contact page)
+  {{gallery round|LABEL}} ... {{/gallery}}
+                                      a row of watch screenshots, one a line:
+                                      NAME | CAPTION | ALT (assets/img/watch-NAME);
+                                      round or rect for the watch's screen
+  {{include NAME}}                    content/<lang>/_NAME.html, shared by pages
+  {# ... #}                           a note in the source, never on the page
 
 Screenshots go by slot (SCREENS below): a slot without its own image
 shows its old stand-in, or nothing.
@@ -330,8 +336,53 @@ def video(lang):
                        note=v["note"])
 
 
+def image_size(path):
+    """(width, height) of a baseline or progressive JPEG, read from its
+    frame header (standard library only)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    i = 2
+    while i < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2):
+            return (int.from_bytes(data[i + 7:i + 9], "big"),
+                    int.from_bytes(data[i + 5:i + 7], "big"))
+        i += 2 + length
+    raise ValueError("no JPEG frame header in %s" % path)
+
+
+def gallery(shape, label, body):
+    """A row of watch screenshots (WebP, JPEG fallback, lazy-loaded, sized),
+    side by side on wide screens and swiped on phones."""
+    items = []
+    for line in body.strip().splitlines():
+        if not line.strip():
+            continue
+        name, caption, alt = (x.strip() for x in line.split("|"))
+        base = "/assets/img/watch-%s" % name
+        w, h = image_size(os.path.join(ROOT, "assets", "img", "watch-%s.jpg" % name))
+        items.append(
+            '<li><figure><picture><source type="image/webp" srcset="%s.webp">'
+            '<img src="%s.jpg" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">'
+            '</picture><figcaption>%s</figcaption></figure></li>'
+            % (base, base, w, h, html.escape(alt, quote=True), caption))
+    return ('<ul class="watch-gallery %s" aria-label="%s" tabindex="0">%s</ul>'
+            % (shape, html.escape(label, quote=True), "".join(items)))
+
+
 def expand(text, lang):
     """Fills a fragment's tokens."""
+    text = re.sub(r"\{\{include ([a-z0-9-]+)\}\}",
+                  lambda m: open(os.path.join(CONTENT, lang, "_%s.html" % m.group(1)),
+                                 encoding="utf-8").read(), text)
+    text = re.sub(r"\{#.*?#\}\n?", "", text, flags=re.S)
+    text = re.sub(r"\{\{gallery (round|rect)\|([^}]+)\}\}(.*?)\{\{/gallery\}\}",
+                  lambda m: gallery(m.group(1), m.group(2).strip(), m.group(3)),
+                  text, flags=re.S)
     text = re.sub(r"\{\{carousel ([^|}]+)\|([^}]+)\}\}(.*?)\{\{/carousel\}\}",
                   lambda m: carousel(m.group(1).strip(), m.group(2).strip(), m.group(3), lang),
                   text, flags=re.S)

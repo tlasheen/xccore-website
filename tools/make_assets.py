@@ -21,6 +21,13 @@ with the app at exactly 9:16 (adb shell wm size 1080x1920), becomes
 assets/img/<name>-320/-640 .webp/.jpg at 9:16, never stretched: anything
 not 9:16 is cut to it from the centre.
 
+  python tools/make_assets.py --watches APP_REPO
+
+The watches page's screenshots (WATCH_SHOTS below), read from the app
+repository: assets/img/watch-<name>.webp/.jpg at 480 px wide, or the
+picture's own width when it is smaller (never enlarged). Round screens
+stay square here: the page clips them to a circle.
+
   python tools/make_assets.py --arabic-font CAIRO_TTF
 
 Cairo's variable TTF (SIL Open Font Licence) subset to Arabic letters,
@@ -36,6 +43,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "assets", "img")
 
 WIDTHS = (360, 720)
+
+# The watches page's screenshots: output name, path in the app repository.
+# Only these files are read; the FIT (rectangular) Huawei ones wait for the
+# 2.2.2 layout.
+WATCH_SHOTS = [
+    ("apple-recording", "store/watch_screenshots/01_recording.png"),
+    ("apple-thermal", "store/watch_screenshots/02_thermal.png"),
+    ("apple-features", "store/watch_screenshots/04_features.png"),
+    ("wear-recording", "Assets/store/wear/1.0.23.1/02_recording.png"),
+    ("wear-ready", "Assets/store/wear/1.0.23.1/01_vario_ready.png"),
+    ("wear-on-watch", "Assets/store/wear/1.0.23.1/04_on_this_watch.png"),
+    ("huawei-pointer", "Assets/store/huawei-watch/screenshots-2.2.0/4 - pointer-thermal-70-right.png"),
+    ("huawei-core", "Assets/store/huawei-watch/screenshots-2.2.1/3 - core-coach-in-the-core.png"),
+    ("huawei-waypoint", "Assets/store/huawei-watch/screenshots-2.2.0/6 - waypoint-reached-first.png"),
+    ("huawei-goal", "Assets/store/huawei-watch/screenshots-2.2.0/7 - goal-300-km.png"),
+]
 
 
 def save_pair(im, name, widths=WIDTHS, quality=78):
@@ -118,7 +141,31 @@ def arabic_font(ttf):
     print("font", out, os.path.getsize(out))
 
 
+def make_watches(app_repo, width=480):
+    """WATCH_SHOTS as WebP and JPEG, at most [width] px wide, on black
+    (a transparent corner becomes the watch's black)."""
+    os.makedirs(IMG, exist_ok=True)
+    for name, rel in WATCH_SHOTS:
+        im = Image.open(os.path.join(app_repo, rel))
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            bg = Image.new("RGB", im.size, (0, 0, 0))
+            bg.paste(im, mask=im.split()[-1])
+            im = bg
+        else:
+            im = im.convert("RGB")
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.save(os.path.join(IMG, "watch-%s.webp" % name), "WEBP", quality=80, method=6)
+        im.save(os.path.join(IMG, "watch-%s.jpg" % name), "JPEG", quality=80,
+                optimize=True, progressive=True)
+        print("watch-%s: %dx%d" % (name, im.width, im.height))
+
+
 def main(argv):
+    if len(argv) == 3 and argv[1] == "--watches":
+        make_watches(argv[2])
+        return 0
     if len(argv) == 3 and argv[1] == "--screens":
         make_screens(argv[2])
         return 0
