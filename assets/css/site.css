@@ -519,6 +519,8 @@ details > div { padding: 0 18px 8px; }
   }
   .compare tbody tr > * { border: 0; }
   .compare tbody th { width: auto; padding: 14px 16px 6px; font-size: 1.05rem; }
+  /* The 34% desktop width of the other apps' column must not follow it onto a card. */
+  .compare tbody td:not(.us) { width: auto; }
   .compare td { padding: 8px 16px 12px; }
   .compare td::before {
     content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 700;
