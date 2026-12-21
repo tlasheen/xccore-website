@@ -142,9 +142,18 @@ PAGES = [
                "سياسة الخصوصية وشروط الخدمة لتطبيق XC Core (ترجمة؛ النص الإنجليزي هو "
                "الملزم): بلا حسابات ولا تحليلات ولا إعلانات ولا تتبّع."),
     }),
+    ("coach", "coach/", {
+        "en": ("Flight Coach (beta): XC Core", "Load an IGC flight in your browser and get thermals, a replay and coaching tips."),
+        "ar": ("مدرّب الرحلة (تجريبي): XC Core", "حمّل رحلة IGC في متصفحك لتحصل على الثيرمالات وإعادة تشغيل ونصائح."),
+    }),
 ]
 
-NAV = ["home", "features", "watches", "download", "contact"]
+NAV = ["home", "features", "watches", "download", "contact", "coach"]
+
+# Pages kept by hand (coach/index.html is one self-contained file, English
+# only): the build links to them from the nav, footer and sitemap, at the
+# same address in both languages, but never writes them.
+STATIC = {"coach"}
 
 # Pages left out of the footer and the sitemap (the contact form's
 # answer without JavaScript).
@@ -157,7 +166,8 @@ T = {
     "en": {
         "dir": "ltr", "root": "/", "name": "English",
         "nav": {"home": "Home", "features": "Features", "watches": "Watches & sensors",
-                "download": "Download", "contact": "Contact", "privacy": "Privacy policy and terms"},
+                "download": "Download", "contact": "Contact",
+                "coach": "Flight Coach (beta)", "privacy": "Privacy policy and terms"},
         "skip": "Skip to content", "menu": "Menu", "main_nav": "Main",
         "lang_nav": "Language", "support": "Questions or a problem?",
         "support_link": "Write to us",
@@ -181,7 +191,7 @@ T = {
         "dir": "rtl", "root": "/ar/", "name": "العربية",
         "nav": {"home": "الرئيسية", "features": "المزايا", "watches": "الساعات والحساسات",
                 "download": "التحميل", "contact": "تواصل معنا",
-                "privacy": "سياسة الخصوصية والشروط"},
+                "coach": "مدرّب الرحلة (تجريبي)", "privacy": "سياسة الخصوصية والشروط"},
         "skip": "انتقل إلى المحتوى", "menu": "القائمة", "main_nav": "القائمة الرئيسية",
         "lang_nav": "اللغة", "support": "أسئلة أو مشكلة؟",
         "support_link": "اكتب لنا",
@@ -647,8 +657,13 @@ def policy_page(lang):
                   'lang="ar">الترجمة العربية</a>.',
             "ar": 'هذه الصفحة ترجمة للوثيقة التي يشير إليها التطبيق؛ <a href="/privacy/" hreflang="en" '
                   'lang="en">English (binding)</a>. للاستفسار: <a href="/ar/contact/">نموذج التواصل</a>.'}[lang]
-    return ('<div class="narrow legal section">\n%s\n<p class="note">%s</p>\n</div>'
-            % (markdown(md), note))
+    coach = {"en": "<p><strong>Flight Coach.</strong> The <a href=\"/coach/\">Flight Coach</a> page "
+                   "reads IGC files inside your browser only. Nothing is uploaded or stored, and "
+                   "everything is cleared when you leave the page.</p>",
+             "ar": "<p><strong>مدرّب الرحلة.</strong> تقرأ صفحة <a href=\"/coach/\">مدرّب الرحلة</a> "
+                   "ملفات IGC داخل متصفحك فقط. لا يُرفع شيء ولا يُخزَّن، ويُمسح كل شيء عند مغادرتك الصفحة.</p>"}[lang]
+    return ('<div class="narrow legal section">\n%s\n%s\n<p class="note">%s</p>\n</div>'
+            % (markdown(md), coach, note))
 
 
 def arabic_policy_current():
@@ -662,6 +677,8 @@ def arabic_policy_current():
 # --- The page frame ---
 
 def url(lang, path):
+    if path in ("%s/" % k for k in STATIC):
+        return "/" + path
     return T[lang]["root"] + path
 
 
@@ -870,6 +887,8 @@ def build():
     for lang in ("en", "ar"):
         for key, path, meta in PAGES:
             title, desc = meta[lang]
+            if key in STATIC:
+                continue
             if key == "privacy":
                 body = policy_page(lang)
             else:
@@ -885,6 +904,9 @@ def build():
     urls = []
     for key, path, _ in PAGES:
         if key in UNLISTED:
+            continue
+        if key in STATIC:
+            urls.append("  <url><loc>%s%s</loc></url>" % (SITE, url("en", path)))
             continue
         for lang in ("en", "ar"):
             urls.append(
