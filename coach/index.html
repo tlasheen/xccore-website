@@ -78,6 +78,25 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 .empty{color:var(--muted);font-size:14px;padding:14px}
 #voiceWarn{color:var(--climb)}
 @media (max-width:600px){.legend{display:none!important}}
+#map3d{position:absolute;top:0;left:0;right:0;height:440px;background:#0e131a}
+#map3d[hidden]{display:none}
+.t3d{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--line)}
+.t3d .btn{padding:6px 12px;font-size:13px;flex:none}
+.t3d span{flex:1;min-width:220px;font-size:12px;line-height:1.45;color:var(--muted)}
+.t3d span[hidden]{display:none}
+.recentre{position:absolute;top:70px;inset-inline-start:12px;padding:6px 12px;font-size:13px;z-index:4;background:rgba(12,15,20,.86)}
+.notice3d{position:absolute;top:70px;inset-inline-start:12px;max-width:calc(100% - 24px);background:rgba(12,15,20,.86);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;color:var(--climb);z-index:4}
+.notice3d[hidden],.recentre[hidden],.maphint[hidden],.t3d [hidden]{display:none}
+.maphint{position:absolute;top:360px;left:50%;transform:translateX(-50%);background:rgba(12,15,20,.86);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--text);z-index:4;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.legend,.notice3d{pointer-events:none}
+.t3d .seg button{padding:5px 14px;font-size:13px;font-weight:600}
+.styleseg{position:absolute;top:12px;inset-inline-end:12px;z-index:4;background:rgba(12,15,20,.82)}
+.styleseg button{padding:5px 11px;font-size:12.5px}
+.styleseg[hidden]{display:none}
+#map3d .maplibregl-ctrl-scale{background:rgba(12,15,20,.7);color:#c9d3df;border-color:#8a96a6}
+#map3d .maplibregl-ctrl-attrib{font-size:11px;background:rgba(12,15,20,.78);color:var(--muted)}
+#map3d .maplibregl-ctrl-attrib a{color:#c9d3df}
+
 </style>
 </head>
 <body>
@@ -87,7 +106,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 14 Q17 3 29 14" stroke="#f28c28" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="17" cy="23" r="4" fill="#f28c28"/><path d="M8 14 L17 22 M26 14 L17 22" stroke="#f28c28" stroke-width="1.3"/></svg>
     <div><h1 data-t="title">Flight Coach</h1><small data-t="sub">XC Core · beta</small></div>
   </a>
-  <div class="pill" title=""><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5cc48a" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b data-t="privacy1">Your flight never leaves this browser.</b> <span data-t="privacy2">Cleared when you leave.</span></div>
+  <div class="pill" title=""><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5cc48a" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b data-t="privacy1">Your flight file never leaves this browser.</b> <span data-t="privacy2">Cleared when you leave.</span></div>
   <div class="spacer"></div>
   <button class="btn primary" id="upTop" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-t="upload">Upload IGC</span></button>
   <div class="seg" role="group" aria-label="Language"><button id="lEN" class="on">English</button><button id="lAR">العربية</button></div>
@@ -96,7 +115,13 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 <div class="grid">
   <div class="card mapcard" id="mapcard">
     <canvas id="map"></canvas>
+    <div id="map3d" hidden></div>
+    <div class="t3d" id="t3d" style="display:none"><button class="btn primary" id="vReal">Show real map</button><div class="seg" id="vSeg" role="group" aria-label="Map view" hidden><button id="v2">2D</button><button id="v3">3D</button></div><span id="t3dNote" data-t="t3dNote">Pressing it loads map code and fonts from jsDelivr and terrain from Mapterhorn, so both see your IP address; the Map style also loads from OpenFreeMap. Mapterhorn logs your IP address with the map area viewed for up to 30 days. OpenFreeMap keeps no IP addresses in its access logs, though its error logs may hold them for up to 7 days. Your IGC file itself never leaves your browser.</span></div>
     <canvas id="prof"></canvas>
+    <button class="btn recentre" id="recentre" data-t="recentre" hidden>Recentre</button>
+    <div class="notice3d" id="notice3d" role="status" hidden></div>
+    <div class="maphint" id="mapHint" hidden></div>
+    <div class="seg styleseg" id="styleSeg" role="group" aria-label="Map style" hidden><button id="st_terrain">Terrain</button><button id="st_map">Map</button><button id="st_sat" hidden>Satellite</button></div>
     <div class="readout" id="readout" style="display:none">
       <div class="ro"><span data-t="alt">Altitude</span><b id="rAlt">–</b></div>
       <div class="ro"><span data-t="vario">Vario</span><b id="rVar">–</b></div>
@@ -158,12 +183,12 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 "use strict";
 // ---------- i18n ----------
 const T={
- en:{title:"Flight Coach",sub:"XC Core · beta",privacy1:"Your flight never leaves this browser.",privacy2:"Cleared when you leave.",alt:"Altitude",vario:"Vario",time:"Flight time",sink:"sink",climb:"climb",dropH:"Drop your IGC file here",dropP:"From XC Core, XCTrack, a Syride, an Ultrabip or any logger. It is read right here in your browser, never uploaded.",pick:"Choose file",sample:"Try a sample flight",speed:"Speed",smart:"Smart speed",voiceL:"Voice coach",pauseL:"Pause to talk",followL:"Follow",replay:"Replay",shareCard:"Make my share card",cardH:"Your score card",cardP:"A 1080 × 1350 image, the size Instagram and Facebook use for portrait posts. It shows the shape of your track but no map or coordinates.",pilotL:"Your name on the card (optional)",savePng:"Download image",close:"Close",noDl:"Saving isn't available in this view. Open the page on claude.ai to download, or take a screenshot of the card.",savedOk:"Saved. Now share it!",tryAgain:"Please try again in a moment.",another:"Upload another",upload:"Upload IGC",summary:"Flight summary",noFlight:"Load a flight to see the analysis.",coach:"Coaching",disc:"These are hints, not verdicts. A track shows where you flew, not the clouds, wind or traffic you saw. Never let a hint take you closer to terrain or weather than you are comfortable with.",
+ en:{title:"Flight Coach",sub:"XC Core · beta",privacy1:"Your flight file never leaves this browser.",privacy2:"Cleared when you leave.",alt:"Altitude",vario:"Vario",time:"Flight time",sink:"sink",climb:"climb",dropH:"Drop your IGC file here",dropP:"From XC Core, XCTrack, a Syride, an Ultrabip or any logger. It is read right here in your browser, never uploaded.",recentre:"Recentre",showReal:"Show real map",st_sat:"Satellite",st_terrain:"Terrain",st_map:"Map",hint:"Drag to move · right-drag to rotate · scroll to zoom",t3dNote:"Pressing it loads map code and fonts from jsDelivr and terrain from Mapterhorn, so both see your IP address; the Map style also loads from OpenFreeMap. Mapterhorn logs your IP address with the map area viewed for up to 30 days. OpenFreeMap keeps no IP addresses in its access logs, though its error logs may hold them for up to 7 days. Your IGC file itself never leaves your browser.",no3d:"The real map isn't available here (no WebGL, or the map didn't load), so this is the plain map.",pick:"Choose file",sample:"Try a sample flight",speed:"Speed",smart:"Smart speed",voiceL:"Voice coach",pauseL:"Pause to talk",followL:"Follow",replay:"Replay",shareCard:"Make my share card",cardH:"Your score card",cardP:"A 1080 × 1350 image, the size Instagram and Facebook use for portrait posts. It shows the shape of your track but no map or coordinates.",pilotL:"Your name on the card (optional)",savePng:"Download image",close:"Close",noDl:"Saving isn't available in this view. Open the page on claude.ai to download, or take a screenshot of the card.",savedOk:"Saved. Now share it!",tryAgain:"Please try again in a moment.",another:"Upload another",upload:"Upload IGC",summary:"Flight summary",noFlight:"Load a flight to see the analysis.",coach:"Coaching",disc:"These are hints, not verdicts. A track shows where you flew, not the clouds, wind or traffic you saw. Never let a hint take you closer to terrain or weather than you are comfortable with.",
   sDur:"Duration",sGain:"Total climb",sAvg:"Avg climb in thermals",sCirc:"Time circling",sTh:"Thermals",sMax:"Max altitude",sGlide:"Avg glide ratio",sDist:"Track distance",sWind:"Wind (est.)",sMaxG:"Max G (est.)",sSink:"Avg descent",sSpd:"Avg ground speed",sPow:"Climbing straight",sFar:"Furthest from launch",sBeats:"Ridge beats",
   thermal:"Thermal",sinkC:"Circling in sink",spiral:"Spiral",landing:"Landing",introN:"Your flight",scoreN:"XC Core score",launch:"Launch",at:"at",type:"Flight type",detected:"detected",
   noVoice:"No Arabic voice found on this device; tips will show as text.",badFile:"That file has no track points (B records). Is it an IGC file?",
   modes:{xc:"Cross-country",thermal:"Local thermalling",ridge:"Ridge soaring",ppg:"Paramotor",speed:"Speed flying",sled:"Sled ride"}},
- ar:{title:"مدرّب الرحلة",sub:"XC Core · نسخة تجريبية",privacy1:"رحلتك لا تغادر هذا المتصفح.",privacy2:"تُمسح عند مغادرتك.",alt:"الارتفاع",vario:"الفاريو",time:"زمن الرحلة",sink:"هبوط",climb:"صعود",dropH:"أسقط ملف IGC هنا",dropP:"من XC Core أو XCTrack أو Syride أو Ultrabip أو أي مسجّل. يُقرأ هنا داخل متصفحك ولا يُرفع أبداً.",pick:"اختر ملفاً",sample:"جرّب رحلة نموذجية",speed:"السرعة",smart:"سرعة ذكية",voiceL:"المدرّب الصوتي",pauseL:"توقّف أثناء الكلام",followL:"تتبّع",replay:"العرض",shareCard:"اصنع بطاقة المشاركة",cardH:"بطاقة نتيجتك",cardP:"صورة بحجم 1080 × 1350، المقاس الذي يستخدمه إنستغرام وفيسبوك للمنشورات العمودية. تُظهر شكل مسارك دون خريطة أو إحداثيات.",pilotL:"اسمك على البطاقة (اختياري)",savePng:"نزّل الصورة",close:"إغلاق",noDl:"الحفظ غير متاح في هذا العرض. افتح الصفحة على claude.ai للتنزيل، أو التقط صورة للبطاقة.",savedOk:"تم الحفظ. شاركها الآن!",tryAgain:"حاول مجدداً بعد لحظة.",another:"ارفع ملفاً آخر",upload:"ارفع ملف IGC",summary:"ملخص الرحلة",noFlight:"حمّل رحلة لترى التحليل.",coach:"التدريب",disc:"هذه تلميحات وليست أحكاماً. المسار يُظهر أين طرت، لا السحب ولا الرياح ولا الحركة التي رأيتها. لا تدع أي تلميح يقرّبك من التضاريس أو الطقس أكثر مما ترتاح له.",
+ ar:{title:"مدرّب الرحلة",sub:"XC Core · نسخة تجريبية",privacy1:"ملف رحلتك لا يغادر هذا المتصفح.",privacy2:"تُمسح عند مغادرتك.",alt:"الارتفاع",vario:"الفاريو",time:"زمن الرحلة",sink:"هبوط",climb:"صعود",dropH:"أسقط ملف IGC هنا",dropP:"من XC Core أو XCTrack أو Syride أو Ultrabip أو أي مسجّل. يُقرأ هنا داخل متصفحك ولا يُرفع أبداً.",recentre:"إعادة التمركز",showReal:"اعرض الخريطة الحقيقية",st_sat:"قمر صناعي",st_terrain:"تضاريس",st_map:"خريطة",hint:"اسحب للتحريك · اسحب بالزر الأيمن للتدوير · مرّر للتكبير",t3dNote:"يؤدي الضغط إلى تحميل شيفرة الخريطة والخطوط من jsDelivr والتضاريس من Mapterhorn، فيرى كلاهما عنوان IP الخاص بك؛ ونمط «خريطة» يحمّل أيضاً من OpenFreeMap. يسجّل Mapterhorn عنوان IP مع منطقة الخريطة المعروضة لمدة تصل إلى 30 يوماً. لا يحتفظ OpenFreeMap بعناوين IP في سجلات الوصول، لكن سجلات الأخطاء لديه قد تحتفظ بها حتى 7 أيام. ملف IGC نفسه لا يغادر متصفحك أبداً.",no3d:"الخريطة الحقيقية غير متاحة هنا (لا يوجد WebGL أو لم تُحمَّل الخريطة)، لذا تظهر الخريطة البسيطة.",pick:"اختر ملفاً",sample:"جرّب رحلة نموذجية",speed:"السرعة",smart:"سرعة ذكية",voiceL:"المدرّب الصوتي",pauseL:"توقّف أثناء الكلام",followL:"تتبّع",replay:"العرض",shareCard:"اصنع بطاقة المشاركة",cardH:"بطاقة نتيجتك",cardP:"صورة بحجم 1080 × 1350، المقاس الذي يستخدمه إنستغرام وفيسبوك للمنشورات العمودية. تُظهر شكل مسارك دون خريطة أو إحداثيات.",pilotL:"اسمك على البطاقة (اختياري)",savePng:"نزّل الصورة",close:"إغلاق",noDl:"الحفظ غير متاح في هذا العرض. افتح الصفحة على claude.ai للتنزيل، أو التقط صورة للبطاقة.",savedOk:"تم الحفظ. شاركها الآن!",tryAgain:"حاول مجدداً بعد لحظة.",another:"ارفع ملفاً آخر",upload:"ارفع ملف IGC",summary:"ملخص الرحلة",noFlight:"حمّل رحلة لترى التحليل.",coach:"التدريب",disc:"هذه تلميحات وليست أحكاماً. المسار يُظهر أين طرت، لا السحب ولا الرياح ولا الحركة التي رأيتها. لا تدع أي تلميح يقرّبك من التضاريس أو الطقس أكثر مما ترتاح له.",
   sDur:"المدة",sGain:"مجموع الصعود",sAvg:"متوسط الصعود في التيارات",sCirc:"وقت الدوران",sTh:"التيارات الحرارية",sMax:"أقصى ارتفاع",sGlide:"متوسط نسبة الانزلاق",sDist:"مسافة المسار",sWind:"الرياح (تقديري)",sMaxG:"أقصى تسارع G (تقديري)",sSink:"متوسط الهبوط",sSpd:"متوسط السرعة الأرضية",sPow:"صعود مستقيم",sFar:"أبعد مسافة عن الإقلاع",sBeats:"مرّات على المنحدر",
   thermal:"تيار",sinkC:"دوران في هبوط",spiral:"لولب",landing:"الهبوط",introN:"رحلتك",scoreN:"نتيجة XC Core",launch:"الإقلاع",at:"عند",type:"نوع الرحلة",detected:"مكتشف",
   noVoice:"لا يوجد صوت عربي على هذا الجهاز؛ ستظهر التلميحات كنص.",badFile:"هذا الملف لا يحتوي على نقاط مسار (B). هل هو ملف IGC؟",
@@ -178,6 +203,8 @@ function applyLang(){
   $("lEN").classList.toggle("on",lang==="en"); $("lAR").classList.toggle("on",lang==="ar");
   if(F){renderStats();renderTips();}
   checkVoice();
+  if(noticeKey)$("notice3d").textContent=T[lang][noticeKey];
+  markView();relabel();
 }
 $("lEN").onclick=()=>{lang="en";speechSynthesis.cancel();talking=false;applyLang()};
 $("lAR").onclick=()=>{lang="ar";speechSynthesis.cancel();talking=false;applyLang()};
@@ -242,7 +269,8 @@ function analyse(raw){
   const lat0=raw[0].lat,lon0=raw[0].lon,cosL=Math.cos(lat0*Math.PI/180),k=Math.PI/180*6371000;
   const P=[];let j=0;const t0=raw[0].t,t1=raw[raw.length-1].t;
   for(let t=t0;t<=t1;t++){while(j<raw.length-2&&raw[j+1].t<t)j++;const a=raw[j],b=raw[Math.min(j+1,raw.length-1)];const f=b.t>a.t?(t-a.t)/(b.t-a.t):0;
-    P.push({t,x:((a.lon+(b.lon-a.lon)*f)-lon0)*k*cosL,y:((a.lat+(b.lat-a.lat)*f)-lat0)*k,alt:a.alt+(b.alt-a.alt)*f});}
+    const lon=a.lon+(b.lon-a.lon)*f,lat=a.lat+(b.lat-a.lat)*f;
+    P.push({t,x:(lon-lon0)*k*cosL,y:(lat-lat0)*k,alt:a.alt+(b.alt-a.alt)*f,lat,lon});}
   const n=P.length;
   for(let i=0;i<n;i++){const a=P[Math.max(0,i-3)],b=P[Math.min(n-1,i+3)];const dt=Math.max(1,b.t-a.t);P[i].v=(b.alt-a.alt)/dt;P[i].gs=Math.hypot(b.x-a.x,b.y-a.y)/dt;}
   for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];P[i].h=Math.atan2(b.x-a.x,b.y-a.y);}
@@ -454,8 +482,16 @@ function computeScore(){
     add("Safety and landing","السلامة والهبوط",safety(40),40);
   }
   const total=parts.reduce((s,p)=>s+p.pts,0);
-  const tiers=en?[[90,"Sky legend"],[75,"Thermal hunter"],[60,"Cloud chaser"],[40,"Rising pilot"],[0,"Learning the air"]]:[[90,"أسطورة السماء"],[75,"صيّاد التيارات"],[60,"مطارد السحب"],[40,"طيّار صاعد"],[0,"يتعلّم الهواء"]];
-  const tier=tiers.find(t=>total>=t[0])[1];
+  // rank names fit the kind of flight: five ranks per flight type, best first (90, 75, 60, 40, 0 points)
+  const RANKS={
+    xc:{en:["Sky legend","Distance hunter","Cloud chaser","Rising pilot","Learning the air"],ar:["أسطورة السماء","صيّاد المسافات","مطارد السحب","طيّار صاعد","يتعلّم الهواء"]},
+    thermal:{en:["Thermal master","Thermal hunter","Core finder","Rising pilot","Learning the air"],ar:["سيّد التيارات","صيّاد التيارات","باحث عن القلب","طيّار صاعد","يتعلّم الهواء"]},
+    ridge:{en:["Ridge master","Ridge runner","Lift reader","Rising pilot","Learning the air"],ar:["سيّد المنحدر","عدّاء المنحدر","قارئ الرفع","طيّار صاعد","يتعلّم الهواء"]},
+    ppg:{en:["Sky cruiser","Smooth operator","Steady flyer","Rising pilot","Learning the air"],ar:["سيّد الأجواء","قائد سلس","طيّار ثابت","طيّار صاعد","يتعلّم الهواء"]},
+    speed:{en:["Speed legend","Line carver","Fast and clean","Rising pilot","Learning the air"],ar:["أسطورة السرعة","نحّات المسار","سريع ونظيف","طيّار صاعد","يتعلّم الهواء"]},
+    sled:{en:["Glide master","Smooth glider","Clean descender","Rising pilot","Learning the air"],ar:["سيّد الانزلاق","منزلق سلس","هبوط نظيف","طيّار صاعد","يتعلّم الهواء"]}};
+  const names=(RANKS[m]||RANKS.xc)[en?"en":"ar"];
+  const tier=names[[90,75,60,40,0].findIndex(t=>total>=t)];
   const best=parts.reduce((a,b)=>b.pts/b.max>a.pts/a.max?b:a),worst=parts.reduce((a,b)=>b.pts/b.max<a.pts/a.max?b:a);
   return {total,tier,parts,best,worst};
 }
@@ -608,7 +644,11 @@ function draw(){
   g.strokeStyle="rgba(242,140,40,.35)";g.lineWidth=1.5;g.beginPath();g.arc(0,0,18,0,7);g.stroke();g.restore();
   const nx=lang==="ar"?22:w-22;g.fillStyle="#8a96a6";g.font="500 11px Saira";g.textAlign="center";g.fillText("N",nx,24);g.beginPath();g.moveTo(nx,30);g.lineTo(nx-5,42);g.lineTo(nx+5,42);g.closePath();g.fill();
   const sbm=sc>0.25?100:1000,km=sbm*sc;g.strokeStyle="#8a96a6";g.lineWidth=1.5;g.beginPath();g.moveTo(16,h-16);g.lineTo(16+km,h-16);g.stroke();g.textAlign="start";g.fillText(sbm===100?"100 m":"1 km",20+km,h-12);
-  drawProfile();
+  drawProfile();hud(p,end);
+}
+/** Readouts, timeline and the highlighted tip: shared by the 2D and 3D views. */
+function hud(p,end){
+  const n=F.P.length;
   $("rAlt").textContent=Math.round(p.alt)+" m";$("rVar").textContent=(p.v>=0?"+":"")+f1(p.v);$("rVar").style.color=p.v>0.2?"var(--climb)":p.v<-1.5?"var(--sink)":"var(--text)";$("rTime").textContent=mmss(end);
   if(!scrubbing)$("scrub").value=Math.round(end/(n-1)*1000);
   F.ev.forEach(e=>e.el&&e.el.classList.toggle("now",end>=e.s&&end<=e.e+20));
@@ -631,6 +671,288 @@ function drawProfile(){
   g.strokeStyle="#e8edf3";g.lineWidth=1;g.beginPath();g.moveTo(X(Math.min(cur,n-1)),0);g.lineTo(X(Math.min(cur,n-1)),h);g.stroke();
 }
 
+// ---------- Real map (2D and 3D): MapLibre + OpenFreeMap basemap + Mapterhorn terrain + deck.gl track ----------
+// Nothing here loads until the visitor presses "Show real map" (remembered in memory for this visit only).
+// Pinned versions (all at least two weeks old when chosen, 2026-12-21), with subresource integrity.
+const LIBS=[
+  {css:"https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css",sri:"sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK"},
+  {js:"https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js",sri:"sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL"},
+  {js:"https://cdn.jsdelivr.net/npm/deck.gl@9.4.1/dist.min.js",sri:"sha384-MgmfghaFhzRlOya+lTLbCWa1NESjFsHp55UTFgT7doYqkH8cvOGK/V8+5SyeryGb"},
+  {js:"https://cdn.jsdelivr.net/npm/@deck.gl/mapbox@9.4.1/dist.min.js",sri:"sha384-+vPN5NJ9VYolhofvmTX9t5VECcrkUjlMB7PLr44nGVn8CEP4nOrPjri7ixWP2AFA"},
+  // contour lines made in the browser from the same Mapterhorn DEM tiles (0.2.0, 2026-11-22)
+  {js:"https://cdn.jsdelivr.net/npm/maplibre-contour@0.2.0/dist/index.min.js",sri:"sha384-tof7uhq/tluhorxY8y26FzPZxzCsiDFISkCIi6oZjlcL5F0RQoJRlWTT0wdps50A"}];
+// Arabic shaping for map labels; MapLibre fetches it lazily, only when a label needs it.
+const RTL_PLUGIN="https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js";
+// Basemap: OpenFreeMap's dark style (no key, no cookies), so the climb colours stand out.
+const BASE_STYLE="https://tiles.openfreemap.org/styles/liberty";
+// Satellite is OFF. It needs EOX's written permission or a paid EOX licence before it can go on xccore.uk
+// (2016 layer: CC BY 4.0; 2018-2025: non-commercial only). While false, no button shows and nothing loads from EOX.
+const SATELLITE_ENABLED=false;
+// Satellite source when enabled: EOX Sentinel-2 cloudless, newest year (2025).
+// Mapterhorn's imagery (tiles.mapterhorn.com/imagery) was tried first: it is blank white above zoom 9 in the test areas.
+const IMG="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg";
+const IMG_ATTR='<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)';
+// Fonts for contour labels (OpenMapTiles fonts, pinned to a commit), so the Terrain style needs no OpenFreeMap.
+const GLYPHS="https://cdn.jsdelivr.net/gh/openmaptiles/fonts@025ff2b2f84cc0fdf11f7b1d74b3a784595fe7a4/{fontstack}/{range}.pbf";
+const BASE_ATTR='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+// Mapterhorn terrain: Terrarium-encoded 512 px WebP tiles, one source for terrain and hillshade (each tile fetched once).
+const DEM="https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",EXAG=1.3;
+const DEM_ATTR='Terrain: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a> · produced using Copernicus WorldDEM-30 © DLR e.V., Airbus DS';
+const ML_ATTR='<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a>';
+const svgUrl=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+const GLIDER_ICON={id:"glider",url:svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round"><path d="M12 26 Q32 6 52 26" stroke="#10141a" stroke-width="10"/><path d="M12 26 Q32 6 52 26" stroke="#f28c28" stroke-width="6"/><path d="M16 26 L32 41 L48 26" stroke="#10141a" stroke-width="4"/><path d="M16 26 L32 41 L48 26" stroke="#f28c28" stroke-width="2"/></g><circle cx="32" cy="44" r="7" fill="#f28c28" stroke="#10141a" stroke-width="3"/></svg>'),width:64,height:64,anchorY:44};
+// the thermal core arrow: 26 px from the centre towards the stronger side, as on the plain map
+const CORE_ICON={id:"core",url:svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="M32 32 L32 6" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="5" fill="#ffe08a"/></svg>'),width:64,height:64,anchorX:32,anchorY:32};
+let mapStyle="terrain",realOn=false,asked=false,mode3d=false,mapOn=false,M3=null,libsP=null,userCam=false,noticeKey="",startTok=0,hintDone=false;
+const G3={};
+/** True when this browser can give MapLibre a WebGL2 context. */
+function hasWebGL2(){try{return !!(window.WebGL2RenderingContext&&document.createElement("canvas").getContext("webgl2"));}catch(e){return false;}}
+/** Adds one pinned library (script or stylesheet) to the page. */
+function addLib(l){return new Promise((ok,no)=>{const el=document.createElement(l.css?"link":"script");if(l.css){el.rel="stylesheet";el.href=l.css;}else el.src=l.js;if(l.sri){el.integrity=l.sri;el.crossOrigin="anonymous";}el.onload=ok;el.onerror=()=>no(new Error("library failed: "+(l.js||l.css)));document.head.appendChild(el);});}
+/** Loads MapLibre, deck.gl and its MapLibre overlay once, in order. */
+function loadLibs(){if(!libsP)libsP=LIBS.reduce((p,l)=>p.then(()=>addLib(l)),Promise.resolve()).catch(e=>{libsP=null;throw e;});return libsP;}
+function notice(key){noticeKey=key;const el=$("notice3d");el.hidden=!key;el.textContent=key?T[lang][key]:"";}
+/** The strip under the map: the opt-in button and its note, or the 2D / 3D switch once the real map is on. */
+function markView(){
+  $("vReal").hidden=realOn;$("t3dNote").hidden=realOn||asked&&!noticeKey;$("vSeg").hidden=!realOn;
+  $("vReal").textContent=T[lang].showReal;
+  $("v2").classList.toggle("on",!mode3d);$("v3").classList.toggle("on",mode3d);
+  $("styleSeg").hidden=!mapOn;$("st_sat").hidden=!SATELLITE_ENABLED;for(const k of ["sat","terrain","map"]){const b=$("st_"+k);b.classList.toggle("on",mapStyle===k);b.textContent=T[lang]["st_"+k];}
+}
+/** Back to the plain canvas map (the default, and the fallback). */
+function showPlain(){mapOn=false;$("styleSeg").hidden=true;$("map3d").hidden=true;map.style.visibility="";$("recentre").hidden=true;cam=null;}
+/** Turns the real map on: checks WebGL, loads the libraries, makes the map, prepares this flight. */
+async function startReal(){
+  const tok=++startTok;
+  if(!hasWebGL2()){failReal();return;}
+  try{await loadLibs();}catch(e){console.warn(e);if(tok===startTok)failReal();return;}
+  if(tok!==startTok||!F||!realOn)return;
+  if(!window.maplibregl||!window.deck||!deck.MapboxOverlay||!deck.TripsLayer){failReal();return;}
+  $("map3d").hidden=false;
+  try{if(!M3)makeMap();prepFlight();}catch(e){console.warn(e);failReal();return;}
+  map.style.visibility="hidden";mapOn=true;notice("");M3.resize();applyMode();markView();
+}
+/** The real map could not run: back to the plain canvas, with a short notice. */
+function failReal(){
+  startTok++;realOn=false;
+  if(M3){try{M3.remove();}catch(e){}M3=null;}G3.F=null;G3.ov=null;G3.styled=false;
+  showPlain();notice("no3d");markView();
+}
+/** Creates the map: OpenFreeMap style, then Mapterhorn hillshade (and terrain in 3D), sky, labels, deck.gl overlay. */
+function makeMap(){
+  const p=F.P[0];
+  try{if(maplibregl.getRTLTextPluginStatus&&maplibregl.getRTLTextPluginStatus()==="unavailable")maplibregl.setRTLTextPlugin(RTL_PLUGIN,true);}catch(e){console.warn(e);}
+  // one DEM cache for terrain, hillshade and contours: maplibre-contour serves the raster-dem tiles it fetched
+  if(window.mlcontour&&!G3.dem){G3.dem=new mlcontour.DemSource({url:DEM,encoding:"terrarium",maxzoom:12,worker:true});G3.dem.setupMaplibre(maplibregl);}
+  // all of MapLibre's own mouse and touch handlers stay on: drag pans, right/ctrl-drag rotates and tilts, wheel and double-click zoom, two-finger rotate/tilt/zoom
+  M3=new maplibregl.Map({container:"map3d",style:styleFor(mapStyle),center:[p.lon,p.lat],zoom:12,pitch:0,maxPitch:80,centerClampedToGround:false,fadeDuration:0,attributionControl:false,
+    dragPan:true,dragRotate:true,scrollZoom:true,doubleClickZoom:true,touchZoomRotate:true,touchPitch:true,keyboard:true,boxZoom:true});
+  // OpenFreeMap's TileJSON brings its own attribution; replace it (before the control reads it) with the agreed line
+  M3.on("sourcedata",e=>{if(e.sourceId&&!["dem","img","contours"].includes(e.sourceId)){const src=M3.getSource(e.sourceId);if(src&&src.attribution&&src.attribution!==BASE_ATTR)src.attribution=BASE_ATTR;}});
+  M3.addControl(new maplibregl.AttributionControl({compact:$("map3d").clientWidth<640,customAttribution:ML_ATTR}),"bottom-right");
+  M3.addControl(new maplibregl.ScaleControl({unit:"metric",maxWidth:110}),"bottom-left");
+  M3.addControl(new maplibregl.NavigationControl({showZoom:false,visualizePitch:true}),"bottom-right");
+  G3.ov=new deck.MapboxOverlay({interleaved:true,layers:[]});M3.addControl(G3.ov); // interleaved: deck draws into MapLibre's canvas and leaves the mouse to MapLibre
+  G3.filter=new deck.DataFilterExtension({filterSize:1});
+  M3.on("style.load",()=>{
+    if(mapStyle==="map"){ // OpenFreeMap liberty + the Mapterhorn hillshade at about 0.4
+      M3.addSource("dem",demSource());
+      const firstSym=(M3.getStyle().layers.find(l=>l.type==="symbol")||{}).id;
+      M3.addLayer({id:"hillshade",type:"hillshade",source:"dem",paint:{"hillshade-shadow-color":"rgba(40,40,40,0.4)","hillshade-highlight-color":"rgba(255,255,255,0.4)","hillshade-accent-color":"rgba(40,40,40,0.25)","hillshade-exaggeration":0.6,"hillshade-illumination-anchor":"map"}},firstSym);
+    }
+    M3.setSky({"sky-color":"#5d7fa8","horizon-color":"#c9d6e3","fog-color":"#9aa6b2","sky-horizon-blend":0.6,"horizon-fog-blend":0.6,"fog-ground-blend":0.3,"atmosphere-blend":0.6});
+    G3.styled=true;relabel();setTerrain();G3.key="";
+  });
+  M3.on("load",()=>{if(!hintDone){hintDone=true;const h=$("mapHint");h.textContent=T[lang].hint;h.hidden=false;setTimeout(()=>{h.hidden=true;},5000);}});
+  // tiles must arrive: a few errors before any tile, or nothing within 20 s, means the plain map
+  let tileOk=false,errs=0;const me=M3;
+  M3.on("data",e=>{if(e.dataType==="source"&&e.tile&&e.tile.state==="loaded")tileOk=true;});
+  M3.on("error",e=>{console.warn("map:",e&&e.error);if(!tileOk&&++errs>=3&&M3===me)failReal();});
+  M3.on("webglcontextlost",()=>{if(M3===me)failReal();});
+  setTimeout(()=>{if(!tileOk&&M3===me)failReal();},20000);
+  // the moment a hand touches the map, the follow camera lets go (its jumpTo would otherwise fight the gesture)
+  const takeOver=()=>{if(!userCam){userCam=true;$("recentre").hidden=false;}};
+  for(const ev of ["pointerdown","wheel","touchstart"])M3.getCanvasContainer().addEventListener(ev,takeOver,{capture:true,passive:true});
+  // the compass button counts too
+  M3.getContainer().querySelector(".maplibregl-ctrl-compass")?.addEventListener("pointerdown",takeOver,{capture:true});
+  M3.on("idle",calibrate);
+}
+/** The shared Mapterhorn DEM source (served through maplibre-contour's cache when it is loaded). */
+function demSource(){return {type:"raster-dem",tiles:[G3.dem?G3.dem.sharedDemProtocolUrl:DEM],tileSize:512,encoding:"terrarium",maxzoom:12,attribution:DEM_ATTR};}
+/** The three styles: Satellite (Mapterhorn imagery), Terrain (grey hillshade + contours), Map (OpenFreeMap liberty, URL). */
+function styleFor(name){
+  if(name==="map")return BASE_STYLE;
+  if(name==="sat"&&!SATELLITE_ENABLED)name="terrain";
+  const bg={id:"bg",type:"background",paint:{"background-color":name==="sat"?"#1b2027":"#b9bab5"}};
+  if(name==="sat")return {version:8,glyphs:GLYPHS,sources:{dem:demSource(),img:{type:"raster",tiles:[IMG],tileSize:256,maxzoom:14,attribution:IMG_ATTR}},
+    layers:[bg,{id:"img",type:"raster",source:"img",paint:{"raster-fade-duration":0}}]};
+  const L=[bg,{id:"hillshade",type:"hillshade",source:"dem",paint:{"hillshade-shadow-color":"rgba(30,30,30,0.7)","hillshade-highlight-color":"rgba(255,255,255,0.7)","hillshade-accent-color":"rgba(40,40,40,0.45)","hillshade-exaggeration":0.7,"hillshade-illumination-anchor":"map"}}];
+  const src={dem:demSource()};
+  if(G3.dem){
+    // minor lines and 100 m labelled lines (500 m when zoomed far out)
+    src.contours={type:"vector",maxzoom:15,tiles:[G3.dem.contourProtocolUrl({thresholds:{9:[100,500],11:[50,100],12:[20,100],14:[10,100]},contourLayer:"contours",elevationKey:"ele",levelKey:"level",extent:4096,buffer:1})]};
+    L.push({id:"contour-minor",type:"line",source:"contours","source-layer":"contours",filter:["!=",["%",["get","ele"],100],0],paint:{"line-color":"rgba(70,58,44,0.35)","line-width":0.7}},
+      {id:"contour-major",type:"line",source:"contours","source-layer":"contours",filter:["==",["%",["get","ele"],100],0],paint:{"line-color":"rgba(70,58,44,0.7)","line-width":1.2}},
+      {id:"contour-label",type:"symbol",source:"contours","source-layer":"contours",filter:["==",["%",["get","ele"],100],0],
+        layout:{"symbol-placement":"line","text-field":["concat",["number-format",["get","ele"],{}]," m"],"text-font":["Open Sans Regular"],"text-size":10.5,"symbol-spacing":200,"text-max-angle":60},
+        paint:{"text-color":"#3a3024","text-halo-color":"rgba(235,235,230,0.85)","text-halo-width":1.2}});
+  }
+  return {version:8,glyphs:GLYPHS,sources:src,layers:L};
+}
+/** Switches the basemap; the track, markers and camera stay as they are. */
+function setStyle(name){if(!M3||name===mapStyle||name==="sat"&&!SATELLITE_ENABLED)return;mapStyle=name;try{M3.setTerrain(null);}catch(e){}G3.styled=false;markView();
+  // deck's interleaved layers live inside the style, so the overlay is rebuilt for the new style
+  try{M3.removeControl(G3.ov);}catch(e){}G3.ov=new deck.MapboxOverlay({interleaved:true,layers:[]});
+  M3.setStyle(styleFor(name),{diff:false});M3.once("style.load",()=>{M3.addControl(G3.ov);G3.key="";});}
+/** 3D terrain on the current style (all styles have the dem source). */
+function setTerrain(){if(!M3||!G3.styled)return;try{M3.setTerrain(mode3d?{source:"dem",exaggeration:EXAG}:null);}catch(e){console.warn(e);}}
+/** Map labels in the page language where the data has it (OpenMapTiles name:xx), else the local name. */
+function relabel(){
+  if(!M3||!G3.styled)return;
+  const tf=lang==="ar"?["coalesce",["get","name:ar"],["get","name"]]:["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["get","name"]];
+  for(const l of M3.getStyle().layers){if(l.type!=="symbol"||!l.layout||!l.layout["text-field"])continue;if(!JSON.stringify(l.layout["text-field"]).includes("name"))continue;M3.setLayoutProperty(l.id,"text-field",tf);}
+}
+/** 2D: flat, north up, no terrain. 3D: Mapterhorn terrain ×1.3 and the follow camera at 60°. */
+function applyMode(){
+  if(!M3)return;markView();
+  setTerrain();
+  if(!mode3d)M3.jumpTo({elevation:0});
+  G3.key="";G3.c=null;G3.c2=null;G3.ovw=false;userCam=false;$("recentre").hidden=true;
+}
+/** Per-flight GPU data: positions (flat and at altitude), vario colours (the plain map's buckets), timestamps, markers. */
+function prepFlight(){
+  if(G3.F===F)return;
+  const P=F.P,n=P.length;G3.F=F;G3.off=0;G3.oL=null;G3.oE=null;G3.c=null;G3.c2=null;G3.orb=null;G3.key="";G3.ovw=false;G3.fit=null;userCam=false;$("recentre").hidden=true;
+  const rgb=BCOL.map(s=>s.match(/\d+/g).map(Number)),col=new Uint8Array(n*4),ts=new Float32Array(n);
+  for(let i=0;i<n;i++){const c=rgb[bucket(P[i].v)];col[i*4]=c[0];col[i*4+1]=c[1];col[i*4+2]=c[2];col[i*4+3]=255;ts[i]=i;}
+  G3.col=col;G3.ts=ts;
+  const gsAvg=(a,b)=>{let s=0,c=0;for(let i=a;i<b;i++){s+=P[i].gs;c++;}return c?s/c:99;};
+  G3.gL=gsAvg(0,Math.min(n,15))<3;G3.gE=gsAvg(Math.max(0,n-15),n)<3; // on the ground at the start / end?
+  let a=180,b=90,c=-180,d=-90;for(const q of P){a=Math.min(a,q.lon);b=Math.min(b,q.lat);c=Math.max(c,q.lon);d=Math.max(d,q.lat);}
+  G3.bounds=[[a,b],[c,d]];
+  // metres from launch back to lon/lat, for thermal centres
+  const k=Math.PI/180*6371000,cosL=Math.cos(P[0].lat*Math.PI/180),ll=(x,y)=>[P[0].lon+x/(k*cosL),P[0].lat+y/k];
+  G3.evs=F.ev.filter(e=>e.type==="thermal"||e.type==="sink"||e.type==="spiral").map(e=>{const mid=Math.floor((e.s+e.e)/2);
+    return {e,ll:e.type==="thermal"?ll(e.t.cx,e.t.cy):[P[mid].lon,P[mid].lat],alt:P[mid].alt,col:e.type==="thermal"?[242,140,40]:e.type==="spiral"?[255,90,90]:[79,143,232],arrow:e.type==="thermal"&&e.t.strength>=0.6?-e.t.coreBrg:null};});
+  buildPos();
+  M3.jumpTo({center:[P[0].lon,P[0].lat],zoom:13,pitch:mode3d?60:0,bearing:0});
+}
+function z3(alt){return (alt+G3.off)*EXAG;}
+/** (Re)builds the position buffers; in 3D altitudes are scaled like the terrain so heights above ground stay true. */
+function buildPos(){
+  const P=G3.F.P,n=P.length,pos=new Float64Array(n*3),flat=new Float64Array(n*2);
+  for(let i=0;i<n;i++){pos[i*3]=flat[i*2]=P[i].lon;pos[i*3+1]=flat[i*2+1]=P[i].lat;pos[i*3+2]=z3(P[i].alt);}
+  const path=(v,size)=>({all:{length:1,startIndices:[0],attributes:{getPath:{value:v,size}}},
+    flownOut:{length:1,startIndices:[0],attributes:{getPath:{value:v,size},getTimestamps:{value:G3.ts,size:1}}},
+    flown:{length:1,startIndices:[0],attributes:{getPath:{value:v,size},getColor:{value:G3.col,size:4,normalized:true},getTimestamps:{value:G3.ts,size:1}}}});
+  G3.d3=path(pos,3);G3.d2=path(flat,2);
+  const idx=[];for(let i=0;i<n;i+=3)idx.push(i);
+  const src=new Float64Array(idx.length*3),dst=new Float64Array(idx.length*3),fv=new Float32Array(idx.length);
+  idx.forEach((i,k)=>{src[k*3]=dst[k*3]=P[i].lon;src[k*3+1]=dst[k*3+1]=P[i].lat;src[k*3+2]=pos[i*3+2];dst[k*3+2]=0;fv[k]=i;});
+  G3.curt={length:idx.length,attributes:{getSourcePosition:{value:src,size:3},getTargetPosition:{value:dst,size:3},getFilterValue:{value:fv,size:1}}};
+  G3.key="";
+}
+/** Lines the track up with the terrain (3D): if the pilot was on the ground at launch or landing,
+ *  shift altitudes by the difference to the terrain there (pressure altitude can be off by a few hundred metres). */
+function calibrate(){
+  if(!M3||!G3.F||!mode3d)return;const P=G3.F.P,n=P.length;let ch=false;
+  const ground=i=>{const e=M3.queryTerrainElevation([P[i].lon,P[i].lat]);return e?e/EXAG:null;};
+  if(G3.oL===null&&G3.gL){const e=ground(0);if(e!==null){G3.oL=e-P[0].alt;ch=true;}}
+  if(G3.oE===null&&G3.gE){const e=ground(n-1);if(e!==null){G3.oE=e-P[n-1].alt;ch=true;}}
+  if(!ch)return;
+  const ok=[G3.oL,G3.oE].filter(o=>o!==null&&Math.abs(o)<=300),off=ok.length?Math.max(...ok):0;
+  if(Math.abs(off-G3.off)>1){G3.off=off;buildPos();}
+}
+/** One frame of the real map: layers when something changed, then the camera. */
+function drawReal(dt){
+  const P=F.P,n=P.length,end=Math.min(cur,n-1),p=P[end];
+  const nearE=F.ev.find(e=>e.s<e.e&&e.type!=="landing"&&cur>=e.s-25&&cur<=e.e+15);
+  const fol=$("follow").checked,focus=fol&&!!nearE,trail=focus?Math.max(10,Math.round(3*curSpeed)):1e9;
+  const key=end+"|"+trail+"|"+G3.off+"|"+mode3d+"|"+(nearE?nearE.no:"");
+  if(key!==G3.key){G3.key=key;G3.ov.setProps({layers:mapLayers(end,trail,focus,nearE)});}
+  if(mode3d)camera3d(dt||0,end,nearE,fol);else camera2d(dt||0,end,nearE,fol);
+  drawProfile();hud(p,end);
+}
+/** The deck.gl layers: grey whole track, vario-coloured flown track (short trail while circling), curtain (3D),
+ *  numbered thermal / sink / spiral markers, core arrows, start dot and the glider. */
+function mapLayers(end,trail,focus,nearE){
+  const P=F.P,p=P[end],d=mode3d?G3.d3:G3.d2,at=(ll,alt)=>mode3d?[ll[0],ll[1],z3(alt)]:ll;
+  const evs=G3.evs.filter(v=>!focus||v.e===nearE),reached=v=>end>=v.e.s;
+  const L=[
+    // a thin dark outline under the track keeps the climb colours readable on imagery and light maps
+    new deck.PathLayer({id:"track-all-out",data:d.all,_pathType:"open",getColor:[10,12,16,150],getWidth:mode3d?4:3.5,widthUnits:"pixels",visible:!focus}),
+    new deck.TripsLayer({id:"track-flown-out",data:d.flownOut,_pathType:"open",getColor:[10,12,16,220],currentTime:end,trailLength:trail,fadeTrail:true,getWidth:mode3d?6.5:5,widthUnits:"pixels",capRounded:true,jointRounded:true}),
+    new deck.PathLayer({id:"track-all",data:d.all,_pathType:"open",getColor:[214,222,232,mode3d?110:90],getWidth:mode3d?2:1.5,widthUnits:"pixels",visible:!focus}),
+    new deck.TripsLayer({id:"track-flown",data:d.flown,_pathType:"open",currentTime:end,trailLength:trail,fadeTrail:true,getWidth:mode3d?4:2.8,widthUnits:"pixels",capRounded:true,jointRounded:true}),
+    new deck.IconLayer({id:"core",data:evs.filter(v=>v.arrow!==null&&reached(v)),getPosition:v=>at(v.ll,v.alt),getIcon:()=>CORE_ICON,getSize:52,sizeUnits:"pixels",getAngle:v=>v.arrow,billboard:false}),
+    new deck.TextLayer({id:"markers",data:evs,getPosition:v=>at(v.ll,v.alt),getText:v=>String(v.e.no),getPixelOffset:[18,-18],getSize:11,sizeUnits:"pixels",fontFamily:"Saira, system-ui, sans-serif",fontWeight:600,characterSet:"0123456789",
+      background:true,backgroundPadding:[6,4,6,4],backgroundBorderRadius:10,getBackgroundColor:v=>reached(v)?[...v.col,255]:[58,70,86,255],getColor:v=>reached(v)?[16,20,26,255]:[201,211,223,255],
+      updateTriggers:{getBackgroundColor:end,getColor:end}}),
+    new deck.ScatterplotLayer({id:"launch",data:[at([P[0].lon,P[0].lat],P[0].alt)],getPosition:x=>x,getFillColor:[92,196,138],getRadius:4.5,radiusUnits:"pixels",billboard:true}),
+    new deck.ScatterplotLayer({id:"glider-ring",data:[at([p.lon,p.lat],p.alt)],getPosition:x=>x,stroked:true,filled:false,getLineColor:[242,140,40,90],getRadius:18,radiusUnits:"pixels",getLineWidth:1.5,lineWidthUnits:"pixels",billboard:true}),
+    new deck.IconLayer({id:"glider",data:[at([p.lon,p.lat],p.alt)],getPosition:x=>x,getIcon:()=>GLIDER_ICON,getSize:mode3d?40:34,sizeUnits:"pixels",billboard:true})];
+  if(mode3d)L.splice(1,0,new deck.LineLayer({id:"curtain",data:G3.curt,getColor:[242,170,90,48],getWidth:1,widthUnits:"pixels",extensions:[G3.filter],filterRange:[Math.max(0,end-trail),end]}));
+  return L;
+}
+/** Zoom level at which one pixel covers mpp metres at latitude lat (512 px tiles). */
+function zoomFor(mpp,lat){return Math.log2(40075016.686*Math.cos(lat*Math.PI/180)/(512*Math.max(0.05,mpp)));}
+const ease=(dt,rate)=>1-Math.exp(-dt*rate);
+/** 2D camera, like the plain map's: the whole flight, or with Follow near an event a ~1.1 km view of the last 22 s; north up, flat. */
+function camera2d(dt,end,nearE,fol){
+  if(userCam)return;
+  const P=F.P,w=M3.getContainer().clientWidth,h=M3.getContainer().clientHeight,fk=w+"x"+h;
+  if(!G3.fit||G3.fit.k!==fk){const c=M3.cameraForBounds(G3.bounds,{padding:60,bearing:0,pitch:0});if(!c)return;const cc=maplibregl.LngLat.convert(c.center);G3.fit={k:fk,lon:cc.lng,lat:cc.lat,zoom:c.zoom};}
+  let tLon=G3.fit.lon,tLat=G3.fit.lat,tZoom=G3.fit.zoom;
+  if(fol&&nearE){let a=0,b=0,q=0;for(let i=Math.max(0,cur-22);i<=Math.min(P.length-1,cur);i++){a+=P[i].lon;b+=P[i].lat;q++;}tLon=a/q;tLat=b/q;tZoom=Math.max(G3.fit.zoom,zoomFor(1100/Math.min(w,h),tLat));}
+  const c=G3.c2||(G3.c2=camNow());
+  const k=ease(dt,4.2);c.lon+=(tLon-c.lon)*k;c.lat+=(tLat-c.lat)*k;c.zoom+=(tZoom-c.zoom)*k;
+  let db=-c.bear;db=((db%360)+540)%360-180;c.bear+=db*k;c.pitch+=(0-c.pitch)*k;
+  M3.jumpTo({center:[c.lon,c.lat],zoom:c.zoom,bearing:c.bear,pitch:c.pitch});
+}
+/** Where the camera is now, so following resumes smoothly from there. */
+function camNow(){const ce=M3.getCenter();return {lon:ce.lng,lat:ce.lat,zoom:M3.getZoom(),bear:M3.getBearing(),pitch:M3.getPitch(),z:M3.getCenterElevation?M3.getCenterElevation():0};}
+/** 3D follow camera: behind the glider at 60° pitch, bearing easing along the track (28° off it on glides);
+ *  inside a thermal it closes in and orbits the circle's centre at about 3.5× the circle's diameter. */
+function camera3d(dt,end,nearE,fol){
+  if(!fol){ // overview of the whole flight, then free
+    if(!G3.ovw){G3.ovw=true;$("recentre").hidden=true;
+      const P=F.P;let s=0;for(let i=0;i<P.length;i+=10)s+=P[i].alt;const za=z3(s/Math.ceil(P.length/10));
+      const c=M3.cameraForBounds(G3.bounds,{padding:{top:70,bottom:30,left:40,right:40},bearing:0});
+      if(c)M3.easeTo({center:c.center,zoom:c.zoom-0.35,bearing:0,pitch:50,elevation:za,duration:900});}
+    return;
+  }
+  if(G3.ovw){G3.ovw=false;userCam=false;$("recentre").hidden=true;G3.c=null;}
+  if(userCam)return;
+  const P=F.P,p=P[end];
+  let tLon=p.lon,tLat=p.lat,tZ=z3(p.alt),tZoom=13.4,tBear;
+  const c=G3.c||(G3.c=camNow());
+  if(nearE&&nearE.type==="thermal"&&end>=nearE.s&&end<=nearE.e){
+    // orbit the circle's centre (mean of the last ~25 s), turning slowly; camera distance ≈ 3.5 × circle diameter
+    let a=0,b=0,h=0,k=0;for(let q=Math.max(nearE.s,end-25);q<=end;q++){a+=P[q].lon;b+=P[q].lat;h+=P[q].alt;k++;}
+    // aim halfway between the circle centre and the glider, so the glider stays near the middle while the camera orbits
+    tLon=(a/k+p.lon)/2;tLat=(b/k+p.lat)/2;tZ=(z3(h/k)+z3(p.alt))/2;
+    const dia=Math.max(40,Math.min(400,2*nearE.t.radius)),H=M3.getContainer().clientHeight,camPx=0.5*H/Math.tan(36.87/2*Math.PI/180);
+    tZoom=zoomFor(3.5*dia/camPx,tLat);
+    if(G3.orb===null)G3.orb=c.bear;
+    if(playing&&!talking)G3.orb+=dt*9;
+    tBear=G3.orb;
+  }else{
+    G3.orb=null;const q=P[Math.max(0,end-25)],dx=p.x-q.x,dy=p.y-q.y;
+    tBear=Math.hypot(dx,dy)>25?Math.atan2(dx,dy)*180/Math.PI-28:c.bear; // a little off the track line, so the track reads in depth
+  }
+  const kp=ease(dt,6),kb=ease(dt,1.4),kz=ease(dt,1.3);
+  c.lon+=(tLon-c.lon)*kp;c.lat+=(tLat-c.lat)*kp;c.z+=(tZ-c.z)*kp;c.zoom+=(tZoom-c.zoom)*kz;c.pitch+=(60-c.pitch)*kz;
+  let db=tBear-c.bear;db=((db%360)+540)%360-180;c.bear+=db*kb;
+  M3.jumpTo({center:[c.lon,c.lat],zoom:c.zoom,bearing:c.bear,pitch:c.pitch,elevation:c.z});
+}
+for(const k of ["sat","terrain","map"])$("st_"+k).onclick=()=>setStyle(k);
+$("vReal").onclick=()=>{asked=true;realOn=true;notice("");markView();if(F)startReal();};
+$("v2").onclick=()=>{if(!mode3d)return;mode3d=false;applyMode();};
+$("v3").onclick=()=>{if(mode3d)return;mode3d=true;applyMode();};
+// Recentre: following resumes from where the camera is now, easing back to the glider (Play never does this by itself)
+$("recentre").onclick=()=>{userCam=false;$("recentre").hidden=true;if(M3){G3.c=camNow();G3.c2=camNow();}};
+$("follow").addEventListener("change",()=>{userCam=false;$("recentre").hidden=true;if(M3){G3.c=camNow();G3.c2=camNow();}});
+
 // ---------- replay ----------
 let curSpeed=1,cur=0,playing=false,lastTs=0,acc=0,talking=false,scrubbing=false,talkTimer=0;const spoken=new Set();
 function slowZone(i){return F.ev.find(e=>e.s<e.e&&i>=e.s&&i<=e.e);}
@@ -644,7 +966,8 @@ function loop(ts){
     while(step-->0&&cur<F.P.length-1){cur++;const e=F.ev.find(e=>e.s===cur);if(e&&!spoken.has(e.no)){spoken.add(e.no);say(e);if(talking){acc=0;break;}}}
     if(cur>=F.P.length-1&&!talking){const o=F.ev[F.ev.length-1];if(!spoken.has("★")){spoken.add("★");say(o);}else{playing=false;setPlayBtn();}}
   }
-  if(F)draw();
+  // a map error must never stop the replay loop
+  try{if(F){if(mapOn&&M3){if(G3.styled)drawReal(dt);else hud(F.P[Math.min(cur,F.P.length-1)],Math.min(cur,F.P.length-1));}else draw();}}catch(e){console.warn(e);}
   requestAnimationFrame(loop);
 }
 function setPlayBtn(){$("play").textContent=playing?"❚❚":"▶";}
@@ -676,8 +999,9 @@ function say(e){
 function load(pts){
   if(!pts){$("tips").innerHTML=`<h3>${T[lang].coach}</h3><div class="empty">${T[lang].badFile}</div>`;return;}
   F=analyse(pts);F.date=parsedDate;modeOverride=null;$("cardWrap").style.display="none";cur=0;cam=null;profCache=null;spoken.clear();playing=false;stopTalk();setPlayBtn();
-  $("drop").classList.add("hide");$("bar").style.display="flex";$("readout").style.display="flex";$("legend").style.display="block";
+  $("drop").classList.add("hide");$("bar").style.display="flex";$("t3d").style.display="flex";markView();$("readout").style.display="flex";$("legend").style.display="block";
   renderStats();renderTips();draw();
+  if(realOn)startReal();else showPlain();
 }
 $("pick").onclick=()=>$("file").click();
 function readFile(f){const r=new FileReader();r.onload=()=>load(parseIGC(String(r.result)));r.readAsText(f);}
@@ -689,8 +1013,9 @@ const dz=$("mapcard");
 dz.addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over");});
 dz.addEventListener("dragleave",()=>$("drop").classList.remove("over"));
 dz.addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");const f=e.dataTransfer.files[0];if(f)readFile(f);});
-function clearAll(){stopTalk();F=null;cur=0;playing=false;setPlayBtn();$("drop").classList.remove("hide");$("bar").style.display="none";$("readout").style.display="none";$("legend").style.display="none";
+function clearAll(){stopTalk();F=null;cur=0;playing=false;setPlayBtn();$("drop").classList.remove("hide");$("bar").style.display="none";$("t3d").style.display="none";$("readout").style.display="none";$("legend").style.display="none";
   $("stats").innerHTML=`<h3>${T[lang].summary}</h3><div class="empty" style="grid-column:1/-1">${T[lang].noFlight}</div>`;$("tips").innerHTML=`<h3>${T[lang].coach}</h3>`;
+  if(G3.ov)G3.ov.setProps({layers:[]});G3.F=null;
   map.getContext("2d").clearRect(0,0,map.width,map.height);prof.getContext("2d").clearRect(0,0,prof.width,prof.height);}
 window.addEventListener("pagehide",clearAll);
 window.addEventListener("resize",()=>{profCache=null;});

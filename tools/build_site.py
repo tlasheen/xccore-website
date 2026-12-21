@@ -658,10 +658,32 @@ def policy_page(lang):
             "ar": 'هذه الصفحة ترجمة للوثيقة التي يشير إليها التطبيق؛ <a href="/privacy/" hreflang="en" '
                   'lang="en">English (binding)</a>. للاستفسار: <a href="/ar/contact/">نموذج التواصل</a>.'}[lang]
     coach = {"en": "<p><strong>Flight Coach.</strong> The <a href=\"/coach/\">Flight Coach</a> page "
-                   "reads IGC files inside your browser only. Nothing is uploaded or stored, and "
-                   "everything is cleared when you leave the page.</p>",
+                   "reads IGC files inside your browser only. The file is never uploaded or stored, "
+                   "and everything is cleared when you leave the page. The page starts with a plain "
+                   "map drawn in your browser and loads nothing from other sites. Only if you press "
+                   "\u201cShow real map\u201d does it load the map code and fonts from jsDelivr "
+                   "(<a href=\"https://www.jsdelivr.com/terms/privacy-policy\" rel=\"noopener\">privacy policy</a>) "
+                   "and terrain for the area shown from Mapterhorn "
+                   "(<a href=\"https://mapterhorn.com/privacy-policy/\" rel=\"noopener\">privacy policy</a>). "
+                   "If you choose the Map style, the basemap also comes from OpenFreeMap "
+                   "(<a href=\"https://openfreemap.org/privacy/\" rel=\"noopener\">privacy policy</a>). "
+                   "Each of these services sees your IP address. Mapterhorn logs it with the map area "
+                   "viewed for up to 30 days. OpenFreeMap keeps no IP addresses in its access logs; its "
+                   "error logs may include them and are deleted after 7 days (at most 30 days during a "
+                   "security incident). Your IGC file itself never leaves your browser.</p>",
              "ar": "<p><strong>مدرّب الرحلة.</strong> تقرأ صفحة <a href=\"/coach/\">مدرّب الرحلة</a> "
-                   "ملفات IGC داخل متصفحك فقط. لا يُرفع شيء ولا يُخزَّن، ويُمسح كل شيء عند مغادرتك الصفحة.</p>"}[lang]
+                   "ملفات IGC داخل متصفحك فقط. لا يُرفع الملف ولا يُخزَّن، ويُمسح كل شيء عند مغادرتك الصفحة. "
+                   "تبدأ الصفحة بخريطة بسيطة تُرسم في متصفحك ولا تحمّل شيئاً من مواقع أخرى. فقط إذا ضغطت "
+                   "\u201cاعرض الخريطة الحقيقية\u201d تحمّل شيفرة الخريطة والخطوط من jsDelivr "
+                   "(<a href=\"https://www.jsdelivr.com/terms/privacy-policy\" rel=\"noopener\" hreflang=\"en\">سياسة الخصوصية</a>) "
+                   "والتضاريس للمنطقة المعروضة من Mapterhorn "
+                   "(<a href=\"https://mapterhorn.com/privacy-policy/\" rel=\"noopener\" hreflang=\"en\">سياسة الخصوصية</a>). "
+                   "وإذا اخترت نمط «خريطة» تأتي الخريطة الأساسية أيضاً من OpenFreeMap "
+                   "(<a href=\"https://openfreemap.org/privacy/\" rel=\"noopener\" hreflang=\"en\">سياسة الخصوصية</a>). "
+                   "ترى كل خدمة من هذه عنوان IP الخاص بك. يسجّله Mapterhorn مع منطقة الخريطة المعروضة لمدة "
+                   "تصل إلى 30 يوماً. لا يحتفظ OpenFreeMap بعناوين IP في سجلات الوصول؛ وقد تتضمنها سجلات "
+                   "الأخطاء لديه، وتُحذف بعد 7 أيام (30 يوماً كحد أقصى أثناء حادث أمني). "
+                   "ملف IGC نفسه لا يغادر متصفحك أبداً.</p>"}[lang]
     return ('<div class="narrow legal section">\n%s\n%s\n<p class="note">%s</p>\n</div>'
             % (markdown(md), coach, note))
 
