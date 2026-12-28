@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 10 December 2026
+Effective date: 28 December 2026
 
 ---
 
@@ -10,8 +10,9 @@ Effective date: 10 December 2026
 
 - XC Core has **no accounts, no analytics, no advertising and no
   tracking**. We don't sell or share data about you.
-- **Your flights, your location and your settings stay on your phone.**
-  We have no server that receives them. **When you claim a flight on
+- **Your flights, your location and your settings stay on your phone**,
+  apart from what *What leaves your phone* below lists. We have no
+  server that receives them. **When you claim a flight on
   XContest**, its IGC file and your XContest login go to XContest, over
   an encrypted connection (HTTPS); see *Claiming a flight on XContest*
   below.
@@ -20,6 +21,8 @@ Effective date: 10 December 2026
   map area is asked for. Terrain is also downloaded by itself where you
   are, so the terrain server learns roughly where you are (you can switch
   this off).
+- **Satellite maps**, only if you choose them, come from Esri, which sees
+  your IP address and which map area is asked for.
 - **My Sites' wind forecasts:** for each flying site you save, the app
   sends the site's coordinates to Open-Meteo to get its forecast; nothing
   else, and no account.
@@ -37,17 +40,26 @@ Effective date: 10 December 2026
   on your watch and your phone, in that flight's IGC file, and leaves
   them only in the IGC files you choose to share. It is **never sent to
   us**, and nothing is written to Apple Health.
+- **Mesh chat** (Google Play and iPhone, in the versions of the app that
+  have it; off by default) lets pilots nearby talk and see each other on
+  the map, straight from phone to phone over Bluetooth. While it is on,
+  XC Core phones near you get the name you chose, your position and
+  height, and what you say. Nothing of it goes to us or to any server.
+  Only for Mesh chat does the app use the **microphone** and the
+  **camera**; see *Mesh chat* below.
 - **3D replay videos** (since 1.0.22) are made on your phone; for them
-  the app downloads the terrain and the topo map of the flight's area
-  (see *What leaves your phone*). The video leaves your phone only when
-  you save or share it.
+  the app downloads the terrain of the flight's area (in newer versions from
+  Mapterhorn, which it asks you about first) and, for the Topo look, the
+  topo map (see *What leaves your phone*). The video leaves your phone
+  only when you save or share it.
 - **Update check:** the app fetches a small version file from xccore.uk
   and asks the store it came from (Google Play, the App Store, or the
   version file for AppGallery) whether a newer version is out; **only
   version numbers are fetched, nothing about you is sent.**
-- **The app is free, with no purchases.** Every mode, XC included, is
-  free; XC mode, satellite maps, My Sites, heart rate from the watch and
-  the 3D replay video are free for a limited time.
+- **The app is free to download, with no ads and no account. Some parts
+  of it will be paid later:** XC mode, satellite maps, My Sites, heart
+  rate from the watch, the 3D replay video and the watch apps are free
+  for a limited time and will become paid features.
 
 ### Who is responsible
 
@@ -65,7 +77,8 @@ All of this is processed **on your phone only** and never sent to us.
   the screen off or locked so the vario and the recording go on in your
   pocket: on Android a notification shows it ("XC Core is running" or
   "Recording flight"), on iPhone the location sign does. It does not use
-  your location once the app is closed, and asks for no permission to
+  your location once the app is closed, except on Android while a flight
+  is being recorded (see "Your choices"), and asks for no permission to
   use it in the background.
 - **Motion and pressure sensors** (barometer, accelerometer, gyroscope, at
   a high rate): the vario's climb and sink. On iPhone, iOS asks for
@@ -107,8 +120,24 @@ All of this is processed **on your phone only** and never sent to us.
 - **Sound and headsets:** the app plays the vario's beeps, warnings and
   spoken calls. It checks whether a headset is connected (its type and
   name) to choose the volume for a headset or the phone's speaker, and it
-  reads the headset's button while the app is in use. The app does not
-  use the microphone.
+  reads the headset's button while the app is in use. The app uses the
+  microphone only for Mesh chat (see below).
+- **Microphone** (only for Mesh chat; the AppGallery version never uses
+  it): it is on only while Mesh chat is on and XC Core is on the screen,
+  and only for the few seconds after you press the M button (you choose
+  how many, 5 at most), while you have switched hands-free
+  on and somebody is in range, or while you use "Train my voice". In
+  hands-free the app listens for speech and sends a message when it hears
+  you; wind or another voice may set it off. Training keeps a few loudness
+  numbers, never the sound. The microphone is never on in the background
+  or with Mesh chat off.
+- **Camera** (only for Mesh chat; never in the AppGallery version): only
+  when you tap "Scan a code", to read a channel's QR code on the phone. No
+  picture is kept or sent.
+- **Bluetooth for Mesh chat:** while Mesh chat is on, the app looks for
+  other XC Core phones and lets them find yours. The signal that does this
+  says only that a phone is using Mesh chat; the app puts no name and no
+  position in it.
 - **Speech:** the calls are spoken by your phone's own text-to-speech
   engine (on iPhone, Apple's voices on the phone). The app prefers a voice stored on the phone. If the engine uses
   an online voice instead, the text of each call (for example "Tighten.")
@@ -217,6 +246,18 @@ All of this is processed **on your phone only** and never sent to us.
 - A raw sensor log, only if you switch it on (Menu → Settings → Sensors and devices →
   Phone sensors), and a replay flag log, only if you use the flag button in a
   replay.
+- Mesh chat, if you use it: the name you chose, your private channel's
+  name and password, your key for each channel, the pilots you blocked and
+  your talk settings, in the phone's secure storage and in no backup or
+  settings export. Voice messages in General are not saved. In a private
+  channel, the messages sent while you record a flight are saved with that
+  flight, but only those of pilots who ticked "My messages may be saved";
+  yours only if you ticked it. They are in the app's own files, not in
+  the IGC file or the flights folder, and go when you delete the flight.
+  Android's backup leaves them out; a backup of your iPhone includes them.
+  Any other message is gone after about 20 seconds, except that up to 8
+  wait in memory during a phone call. Other pilots' positions are shown for at most
+  2 minutes after the last one and are written to no file.
 - The last version file of the update check, and when it was checked.
 - Heart rate (only with Record heart rate from the watch on): in the
   IGC files of the flights recorded with it, and the flight log's graph
@@ -297,6 +338,14 @@ only on this device.
   you are looking at, usually near where you are. Your watch's map page
   (since 1.0.20) asks the same map provider for the tiles around you,
   through its own or the phone's connection, with the same details.
+- **Satellite maps**, only if you choose them (Menu → Settings → Screen
+  layout → Map → Map type): the pictures come from Esri (ArcGIS World
+  Imagery) over HTTPS. Each request contains your IP address, the app's
+  name, XC Core's own key and the map tile asked for, which shows which
+  area you are looking at, often where you are (the closer you zoom, the
+  more exactly). They are never downloaded for offline use; like other
+  map tiles, the ones you have looked at may stay for a while in the
+  app's cache on your phone.
 - **Thermals and Skyways overlays** (since 1.0.24), only if you switch
   them on (Menu → Settings → Screen layout → Map → Overlays; both off by
   default): tiles from [thermal.kk7.ch](https://thermal.kk7.ch), drawn
@@ -323,14 +372,20 @@ only on this device.
   IP address and the area downloaded, so the terrain server learns
   roughly where you are: which area of one degree, not your position.
 - **Terrain and map for 3D replay videos** (since 1.0.22): when the
-  flight's area isn't on your phone yet, the SRTM terrain and the
-  OpenTopoMap tiles of the flight's area (plus a margin) are downloaded
-  from the same servers as Offline areas, by themselves on Wi-Fi, on
-  mobile data only when you tap Download; areas already on the phone are
-  used first. Those servers see your IP address and the area asked for,
+  flight's area isn't on your phone yet, the app downloads it. In newer
+  versions of the app the terrain comes from
+  [Mapterhorn](https://mapterhorn.com/privacy-policy/)
+  (tiles.mapterhorn.com, over HTTPS): XC Core says so and asks before the
+  first download, and Mapterhorn keeps a log of each request (your IP
+  address and the tiles of the flight's area) for up to 30 days. The
+  tiles stay on your phone, so the same area isn't asked for again. With
+  the Topo look, the OpenTopoMap tiles and SRTM terrain of the area (plus
+  a margin) are also downloaded from the same servers as Offline areas,
+  and listed there, where you can delete them. Downloads start by
+  themselves on Wi-Fi; on mobile data only when you tap Download or make
+  the video. Those servers see your IP address and the area asked for,
   that is roughly where the flight was. Satellite pictures are never
-  downloaded for videos. The area is then listed under Offline areas,
-  where you can delete it.
+  downloaded for videos.
 - **Update check:** when the app starts and each time it comes back to
   the screen on the ground (never in flight), it downloads a small
   version file and its signature from xccore.uk (`version.json`), which
@@ -392,8 +447,9 @@ only on this device.
 - **Claiming a flight on XContest**, only when you tap Claim on XContest:
   - **Directly from the app** (where your version offers it): the app
     sends to XContest (www.xcontest.org, over HTTPS) the flight's IGC file
-    (your track with its positions, times and altitudes, and your name and
-    wing if you entered them under Pilot & equipment); what you choose on
+    (your track with its positions, times and altitudes, your name and
+    wing if you entered them under Pilot & equipment, and your heart rate
+    if it was recorded); what you choose on
     the claim screen (public or not, the class, the glider and its
     category, the engine, and XContest's own questions); your XContest
     username and password, over an encrypted connection (HTTPS) and to
@@ -415,6 +471,40 @@ only on this device.
   - **Or by sharing the file** through the share menu and claiming it on
     XContest's own website, which the app opens for you; then the app
     itself sends nothing to XContest.
+- **Mesh chat**, only while you have it switched on. It works over
+  Bluetooth between phones, with no internet and no server; we receive
+  nothing.
+  - **What your phone sends:** the name you chose (nobody checks it, so it
+    needn't be your real one), your position and height about every
+    5 seconds, and your voice messages of at most 5 seconds each.
+  - **Who gets it:** a **private channel** is encrypted with its name and
+    password, so only phones that have both can read and hear it. Anyone
+    you give them to, or who sees the QR code or the invite link, can
+    join; nobody can be removed, so make a new channel instead. **General**
+    (where your version offers it) is open: every XC Core pilot nearby can
+    hear you and see your name and position. The app asks you to agree
+    before you first use it. Treat General as public.
+  - **How far it goes:** about 100 m from phone to phone, but phones with
+    Mesh chat on pass messages on: a voice message goes at most 3 such
+    steps, a position at most 7, so pilots further away can get them. A phone
+    that is not in your private channel can pass a message on but not read
+    or play it.
+  - **Saved messages:** when you join a private channel you choose whether
+    your messages may be saved (the box is empty at first). If you tick
+    it, pilots of the channel who record a flight keep what you say with
+    it and can use it in videos they export. For 24 hours after a flight,
+    phones of the channel that are near each other give one another the
+    saved messages of that flight that they missed, over Bluetooth. If
+    you don't tick it, XC Core saves your messages on no phone. You can
+    change your choice in Menu → Mesh chat at any time; it counts from
+    your next message. Messages already saved stay on those phones.
+  - Whoever gets a message or a position can record it by other means, and we can't take
+    it back. No encryption is perfect: choose a long password that is hard
+    to guess.
+  - **Report** opens your own e-mail app with the other pilot's name and
+    mark, whether it was General or a private channel, and the time. It
+    goes to us only if you send it; we use it only to look into the
+    report, and delete it when it is no longer needed.
 - **Between your phone and your watch**, only if you use XC Core's
   watch app. Everything goes over the phone's own watch connection,
   never to a server of ours:
@@ -475,7 +565,13 @@ may complain to your data protection authority.
   start.
 - To stop XC Core (and its use of your location) with the screen off,
   close it: swipe it away from the recent apps (on iPhone, swipe up and
-  hold, then swipe XC Core away).
+  hold, then swipe XC Core away). On Android this does not end a flight
+  that is being recorded: the recording, and with it the use of your
+  location, goes on until you end the flight, in the notification that
+  shows it or in the app, so that no flight is lost by accident. A flight
+  that the app started by itself at takeoff also ends by itself after the
+  landing. After the flight the location can stay on for up to 30 minutes
+  for a quick relaunch; its notification has a "Stop GPS" button.
 - You can switch the app's notifications off in your phone's settings;
   the app keeps working.
 - You can switch off full brightness, Do Not Disturb and the volume in
@@ -494,9 +590,15 @@ may complain to your data protection authority.
 - Menu → Settings → Language sets the app's language (and its watch
   app's); choose "Phone language" to follow your phone again.
 - On iPhone, Settings → XC Core in the Settings app is where each
-  permission (Location, Motion & Fitness, Bluetooth, Photos) is changed.
+  permission (Location, Motion & Fitness, Bluetooth, Photos, Microphone,
+  Camera) is changed.
 - You can switch off the automatic terrain download (Menu → Settings → Offline areas
   ), and then download terrain yourself for the areas you choose.
+- Mesh chat is off until you switch it on (Menu → Mesh chat), and nothing
+  of it is sent while it is off. Tap a pilot there to mute, block or
+  report them; mute and block work on your phone only. You can take back
+  the microphone, camera and Bluetooth permissions in your phone's
+  settings.
 - In Menu → My Sites you can switch a site's alerts off or delete
   the site; with no sites, nothing is sent to Open-Meteo. The alerts'
   notifications can also be switched off in your phone's settings. On a
@@ -514,7 +616,8 @@ may complain to your data protection authority.
   Its files stay when XC Core is uninstalled: delete them in your phone's
   Files app if you want them gone.
 - You can delete map areas, terrain and logs in the app, or everything
-  kept inside the app by uninstalling it.
+  kept inside the app by uninstalling it (the 3D videos' Mapterhorn
+  terrain tiles go only by uninstalling).
 
 ### Children
 
@@ -553,6 +656,9 @@ obstacles or other aircraft, or for any other safety-critical purpose.
   phone can run out of battery, overheat or close the app.
 - The vario, the heights, the thermal picture, the warnings and the voice
   coach's advice are estimates. They can be wrong, late or missing.
+- **Mesh chat** is incomplete and delayed: pilots, positions and messages
+  can be missing, late or wrong. Never use it to avoid a collision, and
+  never rely on it to call for help: it is not an emergency service.
 - **You are the pilot in command.** You alone decide whether and how to
   fly, and you are responsible for your flight, your equipment, the
   weather, airspace and the rules that apply to you. Keep your eyes
@@ -560,14 +666,14 @@ obstacles or other aircraft, or for any other safety-critical purpose.
 - Carry the instruments that the law, your club or your competition
   requires. Use XC Core in addition to them, not instead.
 
-### 3. The app is free
+### 3. Price
 
-The app is free to download and use, with no purchases inside it. Every
-mode is free: Speed, Soaring, XC and PPG, and all safety features. XC
-mode is free for a limited time. If we ever decide to charge for a
-feature, we will say so in the app and update these terms first;
-nothing is ever charged without you choosing to buy it, and the safety
-features stay free.
+The app is free to download. These features are free for a limited time
+and will be paid later: XC mode, satellite maps, My Sites, heart rate
+from the watch, the 3D replay video and the watch apps. Before we charge
+for them, or for any other feature, we will say so in the app and update
+these terms; nothing is ever charged without you choosing to buy it, and
+the safety features stay free.
 
 ### 4. Your licence to use the app
 
@@ -577,6 +683,12 @@ the store you got it from. XC Core includes open-source software under its
 own licences, listed in the app (Menu → About). Apart from
 what those licences or the law allow, you may not copy, modify or
 redistribute the app.
+
+**Mesh chat:** you are responsible for what you say and for the name you
+choose. Don't threaten, insult or harass anyone, don't pretend to be
+somebody else, don't share anything unlawful, and don't disturb others in
+flight. You can block and report a pilot in the app. As messages go
+straight from phone to phone, we don't see them and can't delete them.
 
 ### 5. Maps, terrain and other services
 
