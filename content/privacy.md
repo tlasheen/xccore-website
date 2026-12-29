@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 28 December 2026
+Effective date: 29 December 2026
 
 ---
 
@@ -123,14 +123,14 @@ All of this is processed **on your phone only** and never sent to us.
   reads the headset's button while the app is in use. The app uses the
   microphone only for Mesh chat (see below).
 - **Microphone** (only for Mesh chat; the AppGallery version never uses
-  it): it is on only while Mesh chat is on and XC Core is on the screen,
-  and only for the few seconds after you press the M button (you choose
-  how many, 5 at most), while you have switched hands-free
+  it): it is on only while XC Core is on the screen, and only for the few
+  seconds after you press the M button (you choose how many, 5 at most,
+  and a moment for the beep before), while you have switched hands-free
   on and somebody is in range, or while you use "Train my voice". In
   hands-free the app listens for speech and sends a message when it hears
   you; wind or another voice may set it off. Training keeps a few loudness
-  numbers, never the sound. The microphone is never on in the background
-  or with Mesh chat off.
+  numbers, never the sound. The microphone is never on in the background,
+  and with Mesh chat off only while you use "Train my voice".
 - **Camera** (only for Mesh chat; never in the AppGallery version): only
   when you tap "Scan a code", to read a channel's QR code on the phone. No
   picture is kept or sent.
@@ -252,9 +252,14 @@ All of this is processed **on your phone only** and never sent to us.
   settings export. Voice messages in General are not saved. In a private
   channel, the messages sent while you record a flight are saved with that
   flight, but only those of pilots who ticked "My messages may be saved";
-  yours only if you ticked it. They are in the app's own files, not in
-  the IGC file or the flights folder, and go when you delete the flight.
-  Android's backup leaves them out; a backup of your iPhone includes them.
+  yours only if you ticked it. They are saved with the channel's name and
+  the names of the pilots who spoke, in the app's own files, not in the
+  IGC file or the flights folder, and go when you delete the flight (when
+  another saved flight covers the same time, once that is deleted too).
+  The channel's password and keys are not among them. Android's cloud
+  backup leaves the messages and these names out; a backup of your iPhone
+  includes them, and so does the move of your apps to a new phone
+  (Android 12 or later).
   Any other message is gone after about 20 seconds, except that up to 8
   wait in memory during a phone call. Other pilots' positions are shown for at most
   2 minutes after the last one and are written to no file.
@@ -619,6 +624,21 @@ may complain to your data protection authority.
   kept inside the app by uninstalling it (the 3D videos' Mapterhorn
   terrain tiles go only by uninstalling).
 
+### The website xccore.uk
+
+- The website sets no cookies and uses no analytics or advertising. It
+  keeps one entry in your browser, on your device only, to remember that
+  you closed the language hint.
+- As with every website, the companies that deliver it (GitHub Pages and
+  Cloudflare) receive your IP address and technical details of the request.
+- **Contact form:** your message, and the contact details you enter, go
+  through Web3Forms to us. We use them only to answer you.
+- **Flight Coach page:** the flight file you open is read in your browser
+  and not sent to us. Only when you press "Show real map" does your browser
+  load map software and maps from jsDelivr, Mapterhorn, OpenFreeMap and EOX.
+  They receive your IP address and which part of the map you look at, which
+  shows roughly where the flight was.
+
 ### Children
 
 XC Core is a tool for paragliding pilots. It is not directed at children
@@ -665,6 +685,12 @@ obstacles or other aircraft, or for any other safety-critical purpose.
   outside and never let the app distract you from flying.
 - Carry the instruments that the law, your club or your competition
   requires. Use XC Core in addition to them, not instead.
+- **Speed mode's height above ground and low-height alert** depend on GPS
+  and terrain data, which can be wrong by many metres and do not show trees,
+  cables or buildings. "GPS and height above ground are working" means only
+  that the app has these data, not that it is safe to fly.
+- **You use XC Core at your own risk**, to the extent the law allows.
+  Section 8 says what this does not limit.
 
 ### 3. Price
 

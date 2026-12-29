@@ -63,6 +63,10 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 .tips h3,.stats h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:10px 10px 6px;font-weight:500;grid-column:1/-1}
 .tip{display:flex;gap:10px;padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
 .tip:hover{background:var(--panel2)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--orange);color:#1b1004;padding:10px 16px;border-radius:10px;font-weight:600}
+.skip:focus{left:12px}
+#main:focus{outline:none}
 .tip.now{border-color:var(--orange);background:#1e1912}
 .tip .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:600}
 .score{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;background:linear-gradient(135deg,#2a1a08,#1a212b);border:1px solid #4a3418;border-radius:12px;padding:14px}
@@ -100,6 +104,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <div class="wrap">
 <header>
   <a class="brand" href="/">
@@ -112,7 +117,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
   <div class="seg" role="group" aria-label="Language"><button id="lEN" class="on">English</button><button id="lAR">العربية</button></div>
 </header>
 
-<div class="grid">
+<main class="grid" id="main" tabindex="-1">
   <div class="card mapcard" id="mapcard">
     <canvas id="map"></canvas>
     <div id="map3d" hidden></div>
@@ -138,7 +143,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
           <button class="btn primary" id="pick" data-t="pick">Choose file</button>
           <button class="btn" id="sample" data-t="sample">Try a sample flight</button>
         </div>
-        <input type="file" id="file" accept=".igc,.IGC" hidden>
+        <input type="file" id="file" accept=".igc,.IGC" aria-label="IGC file" hidden>
       </div>
     </div>
     <div class="bar" id="bar" style="display:none">
@@ -161,7 +166,7 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
       <div class="note"><span data-t="disc">These are hints, not verdicts. A track shows where you flew, not the clouds, wind or traffic you saw. Never let a hint take you closer to terrain or weather than you are comfortable with.</span> <span id="voiceWarn"></span></div>
     </div>
   </div>
-</div>
+</main>
 
 <section class="card" id="cardWrap" style="display:none;margin-top:14px;padding:16px">
   <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
@@ -183,12 +188,12 @@ select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;p
 "use strict";
 // ---------- i18n ----------
 const T={
- en:{title:"Flight Coach",sub:"XC Core · beta",privacy1:"Your flight file never leaves this browser.",privacy2:"Cleared when you leave.",alt:"Altitude",vario:"Vario",time:"Flight time",sink:"sink",climb:"climb",dropH:"Drop your IGC file here",dropP:"From XC Core, XCTrack, a Syride, an Ultrabip or any logger. It is read right here in your browser, never uploaded.",recentre:"Recentre",showReal:"Show real map",st_sat:"Satellite",st_terrain:"Terrain",st_map:"Map",hint:"Drag to move · right-drag to rotate · scroll to zoom",t3dNote:"Pressing it loads map code and fonts from jsDelivr and terrain from Mapterhorn, so both see your IP address; the Map style also loads from OpenFreeMap. Mapterhorn logs your IP address with the map area viewed for up to 30 days. OpenFreeMap keeps no IP addresses in its access logs, though its error logs may hold them for up to 7 days. Your IGC file itself never leaves your browser.",no3d:"The real map isn't available here (no WebGL, or the map didn't load), so this is the plain map.",pick:"Choose file",sample:"Try a sample flight",speed:"Speed",smart:"Smart speed",voiceL:"Voice coach",pauseL:"Pause to talk",followL:"Follow",replay:"Replay",shareCard:"Make my share card",cardH:"Your score card",cardP:"A 1080 × 1350 image, the size Instagram and Facebook use for portrait posts. It shows the shape of your track but no map or coordinates.",pilotL:"Your name on the card (optional)",savePng:"Download image",close:"Close",noDl:"Saving isn't available in this view. Open the page on claude.ai to download, or take a screenshot of the card.",savedOk:"Saved. Now share it!",tryAgain:"Please try again in a moment.",another:"Upload another",upload:"Upload IGC",summary:"Flight summary",noFlight:"Load a flight to see the analysis.",coach:"Coaching",disc:"These are hints, not verdicts. A track shows where you flew, not the clouds, wind or traffic you saw. Never let a hint take you closer to terrain or weather than you are comfortable with.",
+ en:{skip:"Skip to content",title:"Flight Coach",sub:"XC Core · beta",privacy1:"Your flight file never leaves this browser.",privacy2:"Cleared when you leave.",alt:"Altitude",vario:"Vario",time:"Flight time",sink:"sink",climb:"climb",dropH:"Drop your IGC file here",dropP:"From XC Core, XCTrack, a Syride, an Ultrabip or any logger. It is read right here in your browser, never uploaded.",recentre:"Recentre",showReal:"Show real map",st_sat:"Satellite",st_terrain:"Terrain",st_map:"Map",hint:"Drag to move · right-drag to rotate · scroll to zoom",t3dNote:"Pressing it loads map code and fonts from jsDelivr and terrain from Mapterhorn, so both see your IP address; the Map style also loads from OpenFreeMap. Mapterhorn logs your IP address with the map area viewed for up to 30 days. OpenFreeMap keeps no IP addresses in its access logs, though its error logs may hold them for up to 7 days. Your IGC file itself never leaves your browser.",no3d:"The real map isn't available here (no WebGL, or the map didn't load), so this is the plain map.",pick:"Choose file",sample:"Try a sample flight",speed:"Speed",smart:"Smart speed",voiceL:"Voice coach",pauseL:"Pause to talk",followL:"Follow",replay:"Replay",shareCard:"Make my share card",cardH:"Your score card",cardP:"A 1080 × 1350 image, the size Instagram and Facebook use for portrait posts. It shows the shape of your track but no map or coordinates.",pilotL:"Your name on the card (optional)",savePng:"Download image",close:"Close",noDl:"Saving isn't available in this view. Open the page on claude.ai to download, or take a screenshot of the card.",savedOk:"Saved. Now share it!",tryAgain:"Please try again in a moment.",another:"Upload another",upload:"Upload IGC",summary:"Flight summary",noFlight:"Load a flight to see the analysis.",coach:"Coaching",disc:"These are hints, not verdicts. A track shows where you flew, not the clouds, wind or traffic you saw. Never let a hint take you closer to terrain or weather than you are comfortable with.",
   sDur:"Duration",sGain:"Total climb",sAvg:"Avg climb in thermals",sCirc:"Time circling",sTh:"Thermals",sMax:"Max altitude",sGlide:"Avg glide ratio",sDist:"Track distance",sWind:"Wind (est.)",sMaxG:"Max G (est.)",sSink:"Avg descent",sSpd:"Avg ground speed",sPow:"Climbing straight",sFar:"Furthest from launch",sBeats:"Ridge beats",
   thermal:"Thermal",sinkC:"Circling in sink",spiral:"Spiral",landing:"Landing",introN:"Your flight",scoreN:"XC Core score",launch:"Launch",at:"at",type:"Flight type",detected:"detected",
   noVoice:"No Arabic voice found on this device; tips will show as text.",badFile:"That file has no track points (B records). Is it an IGC file?",
   modes:{xc:"Cross-country",thermal:"Local thermalling",ridge:"Ridge soaring",ppg:"Paramotor",speed:"Speed flying",sled:"Sled ride"}},
- ar:{title:"مدرّب الرحلة",sub:"XC Core · نسخة تجريبية",privacy1:"ملف رحلتك لا يغادر هذا المتصفح.",privacy2:"تُمسح عند مغادرتك.",alt:"الارتفاع",vario:"الفاريو",time:"زمن الرحلة",sink:"هبوط",climb:"صعود",dropH:"أسقط ملف IGC هنا",dropP:"من XC Core أو XCTrack أو Syride أو Ultrabip أو أي مسجّل. يُقرأ هنا داخل متصفحك ولا يُرفع أبداً.",recentre:"إعادة التمركز",showReal:"اعرض الخريطة الحقيقية",st_sat:"قمر صناعي",st_terrain:"تضاريس",st_map:"خريطة",hint:"اسحب للتحريك · اسحب بالزر الأيمن للتدوير · مرّر للتكبير",t3dNote:"يؤدي الضغط إلى تحميل شيفرة الخريطة والخطوط من jsDelivr والتضاريس من Mapterhorn، فيرى كلاهما عنوان IP الخاص بك؛ ونمط «خريطة» يحمّل أيضاً من OpenFreeMap. يسجّل Mapterhorn عنوان IP مع منطقة الخريطة المعروضة لمدة تصل إلى 30 يوماً. لا يحتفظ OpenFreeMap بعناوين IP في سجلات الوصول، لكن سجلات الأخطاء لديه قد تحتفظ بها حتى 7 أيام. ملف IGC نفسه لا يغادر متصفحك أبداً.",no3d:"الخريطة الحقيقية غير متاحة هنا (لا يوجد WebGL أو لم تُحمَّل الخريطة)، لذا تظهر الخريطة البسيطة.",pick:"اختر ملفاً",sample:"جرّب رحلة نموذجية",speed:"السرعة",smart:"سرعة ذكية",voiceL:"المدرّب الصوتي",pauseL:"توقّف أثناء الكلام",followL:"تتبّع",replay:"العرض",shareCard:"اصنع بطاقة المشاركة",cardH:"بطاقة نتيجتك",cardP:"صورة بحجم 1080 × 1350، المقاس الذي يستخدمه إنستغرام وفيسبوك للمنشورات العمودية. تُظهر شكل مسارك دون خريطة أو إحداثيات.",pilotL:"اسمك على البطاقة (اختياري)",savePng:"نزّل الصورة",close:"إغلاق",noDl:"الحفظ غير متاح في هذا العرض. افتح الصفحة على claude.ai للتنزيل، أو التقط صورة للبطاقة.",savedOk:"تم الحفظ. شاركها الآن!",tryAgain:"حاول مجدداً بعد لحظة.",another:"ارفع ملفاً آخر",upload:"ارفع ملف IGC",summary:"ملخص الرحلة",noFlight:"حمّل رحلة لترى التحليل.",coach:"التدريب",disc:"هذه تلميحات وليست أحكاماً. المسار يُظهر أين طرت، لا السحب ولا الرياح ولا الحركة التي رأيتها. لا تدع أي تلميح يقرّبك من التضاريس أو الطقس أكثر مما ترتاح له.",
+ ar:{skip:"انتقل إلى المحتوى",title:"مدرّب الرحلة",sub:"XC Core · نسخة تجريبية",privacy1:"ملف رحلتك لا يغادر هذا المتصفح.",privacy2:"تُمسح عند مغادرتك.",alt:"الارتفاع",vario:"الفاريو",time:"زمن الرحلة",sink:"هبوط",climb:"صعود",dropH:"أسقط ملف IGC هنا",dropP:"من XC Core أو XCTrack أو Syride أو Ultrabip أو أي مسجّل. يُقرأ هنا داخل متصفحك ولا يُرفع أبداً.",recentre:"إعادة التمركز",showReal:"اعرض الخريطة الحقيقية",st_sat:"قمر صناعي",st_terrain:"تضاريس",st_map:"خريطة",hint:"اسحب للتحريك · اسحب بالزر الأيمن للتدوير · مرّر للتكبير",t3dNote:"يؤدي الضغط إلى تحميل شيفرة الخريطة والخطوط من jsDelivr والتضاريس من Mapterhorn، فيرى كلاهما عنوان IP الخاص بك؛ ونمط «خريطة» يحمّل أيضاً من OpenFreeMap. يسجّل Mapterhorn عنوان IP مع منطقة الخريطة المعروضة لمدة تصل إلى 30 يوماً. لا يحتفظ OpenFreeMap بعناوين IP في سجلات الوصول، لكن سجلات الأخطاء لديه قد تحتفظ بها حتى 7 أيام. ملف IGC نفسه لا يغادر متصفحك أبداً.",no3d:"الخريطة الحقيقية غير متاحة هنا (لا يوجد WebGL أو لم تُحمَّل الخريطة)، لذا تظهر الخريطة البسيطة.",pick:"اختر ملفاً",sample:"جرّب رحلة نموذجية",speed:"السرعة",smart:"سرعة ذكية",voiceL:"المدرّب الصوتي",pauseL:"توقّف أثناء الكلام",followL:"تتبّع",replay:"العرض",shareCard:"اصنع بطاقة المشاركة",cardH:"بطاقة نتيجتك",cardP:"صورة بحجم 1080 × 1350، المقاس الذي يستخدمه إنستغرام وفيسبوك للمنشورات العمودية. تُظهر شكل مسارك دون خريطة أو إحداثيات.",pilotL:"اسمك على البطاقة (اختياري)",savePng:"نزّل الصورة",close:"إغلاق",noDl:"الحفظ غير متاح في هذا العرض. افتح الصفحة على claude.ai للتنزيل، أو التقط صورة للبطاقة.",savedOk:"تم الحفظ. شاركها الآن!",tryAgain:"حاول مجدداً بعد لحظة.",another:"ارفع ملفاً آخر",upload:"ارفع ملف IGC",summary:"ملخص الرحلة",noFlight:"حمّل رحلة لترى التحليل.",coach:"التدريب",disc:"هذه تلميحات وليست أحكاماً. المسار يُظهر أين طرت، لا السحب ولا الرياح ولا الحركة التي رأيتها. لا تدع أي تلميح يقرّبك من التضاريس أو الطقس أكثر مما ترتاح له.",
   sDur:"المدة",sGain:"مجموع الصعود",sAvg:"متوسط الصعود في التيارات",sCirc:"وقت الدوران",sTh:"التيارات الحرارية",sMax:"أقصى ارتفاع",sGlide:"متوسط نسبة الانزلاق",sDist:"مسافة المسار",sWind:"الرياح (تقديري)",sMaxG:"أقصى تسارع G (تقديري)",sSink:"متوسط الهبوط",sSpd:"متوسط السرعة الأرضية",sPow:"صعود مستقيم",sFar:"أبعد مسافة عن الإقلاع",sBeats:"مرّات على المنحدر",
   thermal:"تيار",sinkC:"دوران في هبوط",spiral:"لولب",landing:"الهبوط",introN:"رحلتك",scoreN:"نتيجة XC Core",launch:"الإقلاع",at:"عند",type:"نوع الرحلة",detected:"مكتشف",
   noVoice:"لا يوجد صوت عربي على هذا الجهاز؛ ستظهر التلميحات كنص.",badFile:"هذا الملف لا يحتوي على نقاط مسار (B). هل هو ملف IGC؟",
@@ -587,7 +592,7 @@ function renderStats(){
 }
 function renderTips(){
   const L=T[lang];const box=$("tips");box.innerHTML=`<h3>${L.coach}</h3>`;
-  const mk=(n,sub,txt,cls,onclick)=>{const d=document.createElement("div");d.className="tip "+(cls||"");d.innerHTML=`<div class="n"></div><div><small></small><p></p></div>`;d.querySelector(".n").textContent=n;d.querySelector("small").textContent=sub;d.querySelector("p").textContent=txt;if(onclick)d.onclick=onclick;box.appendChild(d);return d;};
+  const mk=(n,sub,txt,cls,onclick)=>{const d=document.createElement("div");d.className="tip "+(cls||"");d.innerHTML=`<div class="n"></div><div><small></small><p></p></div>`;d.querySelector(".n").textContent=n;d.querySelector("small").textContent=sub;d.querySelector("p").textContent=txt;if(onclick){d.onclick=onclick;d.tabIndex=0;d.setAttribute("role","button");d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onclick();}};}box.appendChild(d);return d;};
   mk("★",L.summary,summaryTip(),"sum");
   F.ev.forEach(e=>{e.el=mk(e.no,`${evName(e)} · ${L.at} ${mmss(e.s)}`,tipEv(e),e.type==="thermal"?"":e.type==="intro"||e.type==="outro"?"sum":"alt",()=>{cur=Math.max(0,e.s-5);spoken.delete(e.no);});});
 }
