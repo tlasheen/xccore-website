@@ -1,6 +1,6 @@
 # XC Core: Privacy Policy and Terms of Service
 
-Effective date: 29 December 2026
+Effective date: 31 December 2026
 
 ---
 
@@ -40,13 +40,13 @@ Effective date: 29 December 2026
   on your watch and your phone, in that flight's IGC file, and leaves
   them only in the IGC files you choose to share. It is **never sent to
   us**, and nothing is written to Apple Health.
-- **Mesh chat** (Google Play and iPhone, in the versions of the app that
-  have it; off by default) lets pilots nearby talk and see each other on
-  the map, straight from phone to phone over Bluetooth. While it is on,
-  XC Core phones near you get the name you chose, your position and
-  height, and what you say. Nothing of it goes to us or to any server.
-  Only for Mesh chat does the app use the **microphone** and the
-  **camera**; see *Mesh chat* below.
+- **Mesh chat** (in the versions of the app that have it; off by
+  default) lets pilots nearby talk and see each other on the map,
+  straight from phone to phone over Bluetooth. While it is on, XC Core
+  phones near you get the name you chose, your position and height, and
+  what you say. Nothing of it goes to us or to any server. Only for Mesh
+  chat does the app use the **microphone** and the **camera**; see *Mesh
+  chat* below.
 - **3D replay videos** (since 1.0.22) are made on your phone; for them
   the app downloads the terrain of the flight's area (in newer versions from
   Mapterhorn, which it asks you about first) and, for the Topo look, the
@@ -122,18 +122,17 @@ All of this is processed **on your phone only** and never sent to us.
   name) to choose the volume for a headset or the phone's speaker, and it
   reads the headset's button while the app is in use. The app uses the
   microphone only for Mesh chat (see below).
-- **Microphone** (only for Mesh chat; the AppGallery version never uses
-  it): it is on only while XC Core is on the screen, and only for the few
-  seconds after you press the M button (you choose how many, 5 at most,
-  and a moment for the beep before), while you have switched hands-free
-  on and somebody is in range, or while you use "Train my voice". In
-  hands-free the app listens for speech and sends a message when it hears
-  you; wind or another voice may set it off. Training keeps a few loudness
-  numbers, never the sound. The microphone is never on in the background,
-  and with Mesh chat off only while you use "Train my voice".
-- **Camera** (only for Mesh chat; never in the AppGallery version): only
-  when you tap "Scan a code", to read a channel's QR code on the phone. No
-  picture is kept or sent.
+- **Microphone** (only for Mesh chat): it is on only while XC Core is on
+  the screen, and only for the few seconds after you press the M button
+  (you choose how many, 5 at most, and a moment for the beep before),
+  while you have switched hands-free on and somebody is in range, or
+  while you use "Train my voice". In hands-free the app listens for
+  speech and sends a message when it hears you; wind or another voice
+  may set it off. Training keeps a few loudness numbers, never the
+  sound. The microphone is never on in the background, and with Mesh
+  chat off only while you use "Train my voice".
+- **Camera** (only for Mesh chat): only when you tap "Scan a code", to
+  read a channel's QR code on the phone. No picture is kept or sent.
 - **Bluetooth for Mesh chat:** while Mesh chat is on, the app looks for
   other XC Core phones and lets them find yours. The signal that does this
   says only that a phone is using Mesh chat; the app puts no name and no
